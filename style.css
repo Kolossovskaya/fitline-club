@@ -343,13 +343,15 @@ header.scrolled{border-color:var(--line)}
 .video-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px;color:var(--ink-2)}
 
 /* faq */
-.faq-list{max-width:860px;display:flex;flex-direction:column;gap:10px}
-details{background:var(--alt);border-radius:18px;overflow:hidden}
-summary{list-style:none;cursor:pointer;padding:20px 24px;font-weight:700;font-size:17px;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.faq-list{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;align-items:start}
+@media (max-width:900px){.faq-list{grid-template-columns:1fr}}
+details{background:var(--alt);border-radius:14px;overflow:hidden;border:1px solid transparent;transition:border-color .2s,background .2s}
+details:hover,details[open]{border-color:var(--line);background:#fff}
+summary{list-style:none;cursor:pointer;padding:13px 18px;font-weight:700;font-size:16px;line-height:1.35;display:flex;justify-content:space-between;gap:20px;align-items:center}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:26px;font-weight:400;color:var(--red);transition:transform .3s;flex:none}
+summary::after{content:"+";font-size:22px;line-height:1;font-weight:400;color:var(--red);transition:transform .3s;flex:none}
 details[open] summary::after{transform:rotate(45deg)}
-details p{padding:0 24px 22px;color:var(--ink-2)}
+details p{padding:0 18px 16px;color:var(--ink-2);font-size:15.5px}
 
 /* cta */
 .cta{background:var(--red);color:#fff}
