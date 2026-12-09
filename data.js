@@ -416,6 +416,13 @@ const HEALTH = [
   am:[["powercocktail","1 порция"],["hd","35 капель"],["prob4","200 мл йогурта"]],
   noon:[["zellschutz","1 порция (или Activize)"],["hd","35 капель"],["prob4","200 мл йогурта"]],
   pm:[["restorate","1 порция"]]},
+ {id:"wilson",ic:"🧪",c:"#eef6ee",name:"Болезнь Вильсона–Коновалова",sub:"Обмен меди, печень",
+  about:"Наследственное нарушение обмена меди. Лечит врач — питание лишь поддерживает общее самочувствие.",
+  tips:["Избегайте продуктов с медью: печень, почки, шоколад, какао, орехи, грибы, бобовые, изюм, морепродукты","Продукты ProShape подходят только частично — уточните у консультанта"],
+  warn:"Не принимайте FitLine Restorate, Gelenk-Fit и Junior — в них есть медь.",
+  am:[["powercocktail","1 порция"],["hd","35 капель"]],
+  noon:[["activize","1 порция"],["hd","35 капель"]],
+  pm:[]},
  {id:"itp",ic:"🩹",c:"#fdecee",name:"Тромбоцитопения (ИТП)",sub:"Кровь",
   about:"Питание не лечит ИТП, но поддерживает общее самочувствие.",
   am:[["powercocktail","1 порция"],["hd","35 капель"]],
@@ -449,7 +456,7 @@ const HEALTH = [
   warn:"Обязательно согласуйте приём с вашим гинекологом."}
 ];
 /* (старый порядок по частоте, сейчас не используется) */
-const HEALTH_ORDER = ["arthrosis","spine","pressure","vessels","diabetes","thyroid","migraine","tinnitus","constipation","asthma","autoimmune","brain","epilepsy","psoriasis","rosacea","vitiligo","antiage","itp","oncology","pregnancy"];
+const HEALTH_ORDER = ["arthrosis","spine","pressure","vessels","diabetes","thyroid","migraine","tinnitus","constipation","asthma","autoimmune","brain","epilepsy","psoriasis","rosacea","vitiligo","antiage","itp","oncology","pregnancy","wilson"];
 HEALTH.sort((a,b)=>a.name.localeCompare(b.name,"ru")); /* по алфавиту */
 
 /* ================= ТЕСТ НА ЗДОРОВЬЕ (по анкете PM-International) =================

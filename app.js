@@ -188,7 +188,7 @@ function openHealth(id){
    <div class="hm-head" style="--hc:${h.c}"><span class="hic">${h.ic}</span><div><small>Схема на день</small><h3>${h.name}</h3></div></div>
    <div class="hm"><p class="about">${h.about}</p>${h.warn?`<p class="warn">⚠️ ${h.warn}</p>`:""}
    ${h.tips?`<div class="tips">${h.tips.map(t=>`<span>✓ ${t}</span>`).join("")}</div>`:""}
-   <div class="day">${slot("am","☀️","Утром",h.am,0)}${h.noon.length?slot("noon","🌤️","Днём",h.noon,1):""}${slot("pm","🌙","Вечером",h.pm,2)}</div>
+   <div class="day">${slot("am","☀️","Утром",h.am,0)}${h.noon.length?slot("noon","🌤️","Днём",h.noon,1):""}${h.pm.length?slot("pm","🌙","Вечером",h.pm,2):""}</div>
    ${h.extra?`<h5>Дополнительно</h5>${h.extra.map(prRow).join("")}`:""}
    ${h.note?`<p class="note">💡 ${h.note}</p>`:""}
    <p class="disc">Это не лекарство и не замена лечению. Перед приёмом посоветуйтесь с врачом.</p>
@@ -294,6 +294,28 @@ document.addEventListener("keydown",e=>{
   if(e.key==="1"||e.key.toLowerCase()==="д"||e.key.toLowerCase()==="y") quizAnswer("1");
   if(e.key==="2"||e.key.toLowerCase()==="н"||e.key.toLowerCase()==="n") quizAnswer("0");
 });
+
+/* ---------- premium quiz banner demo ---------- */
+(function(){
+  const qb=$("#qb"); if(!qb) return;
+  const bar=$("#qgBar"), num=$("#qgN"), orb=[...qb.querySelectorAll(".qo")], C=502.65, N=22;
+  const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const set=n=>{bar.style.strokeDashoffset=C*(1-n/N);num.textContent=Math.max(1,n);orb.forEach((o,i)=>o.classList.toggle("lit",n>=(i+1)*N/7-0.01))};
+  let t=null, started=false;
+  function cycle(){
+    qb.classList.remove("done"); let n=0; set(0);
+    t=setInterval(()=>{ n++; set(n); if(n>=N){clearInterval(t); qb.classList.add("done"); t=setTimeout(cycle,4200)} },150);
+  }
+  function counters(){
+    qb.querySelectorAll("[data-cnt]").forEach(b=>{const to=+b.dataset.cnt,t0=performance.now();
+      (function f(now){const p=Math.min(1,(now-t0)/1200);b.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)});
+  }
+  if(reduce){set(N);qb.classList.add("done");qb.querySelectorAll("[data-cnt]").forEach(b=>b.textContent=b.dataset.cnt);return}
+  new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting&&!started){started=true;counters();cycle()}
+    else if(!e.isIntersecting&&started){started=false;clearInterval(t);clearTimeout(t)}
+  }),{threshold:.35}).observe(qb);
+})();
 
 /* ---------- global clicks ---------- */
 document.addEventListener("click",e=>{
