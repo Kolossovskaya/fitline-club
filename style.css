@@ -77,12 +77,13 @@ header.scrolled{border-color:var(--line)}
 .stat span{color:var(--ink-2);font-size:15px}
 
 /* reasons */
-.reasons{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.reason{background:var(--alt);border-radius:var(--radius);padding:28px 24px;transition:transform .3s,background .3s}
-.reason:hover{transform:translateY(-4px);background:var(--red-soft)}
-.reason i{font-style:normal;font-family:var(--head);font-weight:800;font-size:36px;color:var(--red);display:block;margin-bottom:12px;letter-spacing:-.04em}
-.reason p{font-size:15px;color:var(--ink-2)}
-.reason b{display:block;color:var(--ink);font-size:16px;margin-bottom:6px}
+.reasons{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.reason{display:grid;grid-template-columns:40px 1fr;column-gap:12px;align-items:start;background:var(--alt);border-radius:16px;padding:16px 16px;transition:transform .25s,background .25s}
+.reason:hover{transform:translateY(-3px);background:var(--red-soft)}
+.reason i{grid-row:span 2;width:40px;height:40px;border-radius:12px;background:var(--red);color:#fff;display:grid;place-items:center;font-style:normal;font-family:var(--head);font-weight:800;font-size:16px;letter-spacing:-.02em;transition:transform .3s}
+.reason:hover i{transform:rotate(-8deg) scale(1.08)}
+.reason b{display:block;color:var(--ink);font-size:16px;line-height:1.25;margin:2px 0 4px}
+.reason p{font-size:14.5px;line-height:1.45;color:var(--ink-2)}
 
 /* tabs */
 .tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
@@ -549,7 +550,8 @@ footer a:hover{color:#fff}
   .hero::after{background:linear-gradient(180deg,rgba(10,10,12,.55),rgba(10,10,12,.85))}
   .hero-actions .btn{flex:1}
   .stat{padding:22px 14px}
-  .reasons,.quality,.club-grid,.club-steps,.natural{grid-template-columns:1fr}
+  .quality,.club-grid,.club-steps,.natural{grid-template-columns:1fr}
+  .reasons{grid-template-columns:1fr;gap:8px}
   .ntc-grid{grid-template-columns:1fr 1fr;gap:8px}
   .ntc-card{grid-template-columns:1fr;padding:12px}
   .ntc-card .ic{grid-row:auto;width:32px;height:32px;font-size:16px;margin-bottom:6px}
