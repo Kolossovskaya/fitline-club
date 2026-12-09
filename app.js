@@ -174,7 +174,10 @@ $("#woGrid").innerHTML=WORKOUTS.map(([ic,t,c,m])=>`<a class="wo" href="${off("/w
 $("#blogGrid").innerHTML=BLOG.map(([c,t])=>`<a class="post" href="${off("/blogs")}" target="_blank" rel="noopener"><span>${c}</span><b>${t}</b><em>Читать на fitline.com ↗</em></a>`).join("");
 
 /* ---------- health ---------- */
-const renderHealth=q=>{const r=HEALTH.filter(h=>!q||(h.name+" "+h.sub).toLowerCase().includes(q));$("#healthGrid").innerHTML=r.map((h,i)=>`<button class="h-card" style="--i:${i};--hc:${h.c}" data-health="${h.id}"><span class="hic">${h.ic}</span><span><b>${h.name}</b><small>${h.sub}</small></span><span class="go">›</span></button>`).join("")||`<p class="h-none">Ничего не нашлось. Напишите нам в WhatsApp — подскажем.</p>`};
+/* мягкие переносы: длинное слово переносится по слогам и с дефисом, только если не помещается */
+const SHY={"Тромбоцитопения":"Тромбо­цито­пения","Аутоиммунные":"Ауто­иммунные","Беременность":"Беремен­ность","Атеросклероз":"Атеро­склероз","Щитовидная":"Щито­видная","Коновалова":"Коно­валова","химиотерапия":"химио­терапия","Альцгеймер":"Альц­геймер"};
+const shy=s=>s.replace(/[А-Яа-яЁё]+/g,w=>SHY[w]||w);
+const renderHealth=q=>{const r=HEALTH.filter(h=>!q||(h.name+" "+h.sub).toLowerCase().includes(q));$("#healthGrid").innerHTML=r.map((h,i)=>`<button class="h-card" style="--i:${i};--hc:${h.c}" data-health="${h.id}"><span class="hic">${h.ic}</span><span><b>${shy(h.name)}</b><small>${h.sub}</small></span><span class="go">›</span></button>`).join("")||`<p class="h-none">Ничего не нашлось. Напишите нам в WhatsApp — подскажем.</p>`};
 renderHealth("");
 $("#healthQ").oninput=e=>renderHealth(e.target.value.trim().toLowerCase());
 const prName=id=>id==="hd"?"Heart DUO":"FitLine "+byId[id].name;
