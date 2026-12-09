@@ -763,6 +763,16 @@ footer a:hover{color:#fff}
 }
 @media (prefers-reduced-motion:reduce){.hs-c,.hs-c img,.hs-badge,.hs-ring,.hs-glow{animation:none!important;opacity:1}}
 
+.h-or{text-align:center;margin:44px auto 26px;max-width:640px}
+.h-or-line{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.h-or-line::before,.h-or-line::after{content:"";flex:1;height:1.5px;background:linear-gradient(90deg,transparent,rgba(200,16,46,.35))}
+.h-or-line::after{background:linear-gradient(90deg,rgba(200,16,46,.35),transparent)}
+.h-or-line span{padding:7px 18px;border-radius:999px;background:#fff;border:1.5px solid rgba(200,16,46,.25);color:var(--red);font-weight:800;font-size:14px;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 8px 20px -12px rgba(200,16,46,.5)}
+.h-or h3{font-size:clamp(22px,2.4vw,28px);margin-bottom:8px}
+.h-or p{font-size:clamp(16px,1.4vw,18px);color:var(--ink-2);line-height:1.5}
+.h-or p b{color:var(--ink)}
+@media (max-width:600px){.h-or{margin:32px auto 20px}}
+
 /* horizontal scrollers */
 .hscroll{position:relative;min-width:0}
 .hscroll>.tabs,.hscroll>.chips,.hscroll>.prog-tabs{position:relative;scroll-behavior:smooth}
