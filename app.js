@@ -369,6 +369,15 @@ document.addEventListener("keydown",e=>{
   document.addEventListener("visibilitychange",()=>{if(document.hidden){clearTimeout(timer)}else{clearTimeout(timer);timer=setTimeout(tick,300)}});
 })();
 
+/* ---------- золотые галочки на плашках с цифрами: одна в секунду, один раз ---------- */
+(function(){
+  const box=document.querySelector(".stats"); if(!box) return;
+  const ok=[...box.querySelectorAll(".st-ok")];
+  const io=new IntersectionObserver(es=>{ if(!es.some(e=>e.isIntersecting)) return; io.disconnect();
+    ok.forEach((o,i)=>setTimeout(()=>{o.classList.add("on");o.parentElement.classList.add("done")},400+i*1000)); },{threshold:.5});
+  io.observe(box);
+})();
+
 /* ---------- global clicks ---------- */
 document.addEventListener("click",e=>{
   const bf=e.target.closest("[data-bigfont]"); if(bf){const on=modal.classList.toggle("big");bf.textContent=on?"A−":"A+";return}
