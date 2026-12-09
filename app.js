@@ -326,6 +326,16 @@ document.addEventListener("keydown",e=>{
   }),{threshold:.35}).observe(qb);
 })();
 
+/* ---------- hero product stage: параллакс за мышкой ---------- */
+(function(){
+  const st=$("#heroStage"), hero=document.querySelector(".hero"); if(!st||!hero||matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const cs=[...st.querySelectorAll(".hs-c")]; let raf=0;
+  hero.addEventListener("mousemove",e=>{ if(innerWidth<1100) return; cancelAnimationFrame(raf);
+    raf=requestAnimationFrame(()=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      cs.forEach(c=>{const d=+c.dataset.depth;c.style.setProperty("--mx",(-x*d).toFixed(1)+"px");c.style.setProperty("--my",(-y*d).toFixed(1)+"px")})})});
+  hero.addEventListener("mouseleave",()=>cs.forEach(c=>{c.style.setProperty("--mx","0px");c.style.setProperty("--my","0px")}));
+})();
+
 /* ---------- global clicks ---------- */
 document.addEventListener("click",e=>{
   const bf=e.target.closest("[data-bigfont]"); if(bf){const on=modal.classList.toggle("big");bf.textContent=on?"A−":"A+";return}
