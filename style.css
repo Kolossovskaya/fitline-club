@@ -586,7 +586,7 @@ footer a:hover{color:#fff}
 }
 
 /* ===== premium quiz banner ===== */
-.qb{position:relative;overflow:hidden;isolation:isolate;margin-top:30px;border-radius:32px;padding:44px 48px;display:grid;grid-template-columns:1fr 1.2fr;gap:30px;align-items:center;color:#fff;
+.qb{position:relative;overflow:hidden;isolation:isolate;margin-top:0;border-radius:32px;padding:44px 48px;display:grid;grid-template-columns:1fr 1.2fr;gap:30px;align-items:center;color:#fff;
  background:radial-gradient(120% 140% at 0% 0%,#5a0716 0%,#25070d 45%,#0d0a0f 100%);box-shadow:0 40px 80px -40px rgba(120,8,28,.75),inset 0 0 0 1px rgba(255,255,255,.07)}
 .qb::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.2px);background-size:22px 22px;mask-image:radial-gradient(70% 80% at 80% 50%,#000,transparent)}
 .qb::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;z-index:-1;background:conic-gradient(from var(--qbA,0deg),transparent 0 60%,#ffd76a 72%,#ff5c74 80%,transparent 92%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:qbBorder 6s linear infinite}
@@ -774,12 +774,13 @@ footer a:hover{color:#fff}
 }
 @media (prefers-reduced-motion:reduce){.hs-c,.hs-c img,.hs-badge,.hs-ring,.hs-glow{animation:none!important;opacity:1}}
 
-.h-or{text-align:center;margin:44px auto 26px;max-width:640px}
+.h-or{text-align:center;margin:44px auto 26px;max-width:680px;scroll-margin-top:90px}
 .h-or-line{display:flex;align-items:center;gap:16px;margin-bottom:18px}
 .h-or-line::before,.h-or-line::after{content:"";flex:1;height:1.5px;background:linear-gradient(90deg,transparent,rgba(200,16,46,.35))}
 .h-or-line::after{background:linear-gradient(90deg,rgba(200,16,46,.35),transparent)}
 .h-or-line span{padding:7px 18px;border-radius:999px;background:#fff;border:1.5px solid rgba(200,16,46,.25);color:var(--red);font-weight:800;font-size:14px;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 8px 20px -12px rgba(200,16,46,.5)}
-.h-or h3{font-size:clamp(22px,2.4vw,28px);margin-bottom:8px}
+.h-or h2{margin:6px 0 10px}
+.h-or .eyebrow{display:block}
 .h-or p{font-size:clamp(16px,1.4vw,18px);color:var(--ink-2);line-height:1.5}
 .h-or p b{color:var(--ink)}
 @media (max-width:600px){.h-or{margin:32px auto 20px}}

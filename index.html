@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=40">
+<link rel="stylesheet" href="style.css?v=41">
 </head>
 <body>
 
@@ -57,7 +57,7 @@
     <h1 class="h1-read" id="heroTitle" aria-label="Здоровье — ваша лучшая инвестиция в будущее">Здоровье — ваша лучшая <em>инвестиция</em> в будущее</h1>
     <p class="hero-lead">Больше энергии, крепкий иммунитет и активное долголетие — с немецким микропитанием FitLine. Начните заботиться о себе вместе с FitLine-Club уже сегодня.</p>
     <div class="hero-actions">
-      <a href="#health" class="btn btn-primary btn-health">🩺 Подбор по здоровью</a>
+      <a href="#health-pick" class="btn btn-primary btn-health">🩺 Подбор по здоровью</a>
       <button class="btn btn-light" data-quiz>📝 Тест на здоровье</button>
       <a class="btn btn-reg" data-reg href="#" target="_blank" rel="noopener">✨ Зарегистрироваться</a>
     </div>
@@ -82,9 +82,6 @@
 <!-- HEALTH -->
 <section id="health" class="health">
   <div class="wrap">
-    <span class="eyebrow">Подбор по здоровью</span>
-    <h2>Ваша схема здоровья на день — за 1 минуту</h2>
-    <p class="lead">Нажмите, что вас беспокоит. Без сложных слов: <b>картинка продукта</b>, <b>доза</b> и <b>время приёма</b> — утром, днём и вечером.</p>
     <div class="qb" id="qb">
       <div class="qb-aur" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="qb-l">
@@ -118,10 +115,11 @@
         </div>
       </div>
     </div>
-    <div class="h-or rv">
+    <div class="h-or rv" id="health-pick">
       <div class="h-or-line"><span>или</span></div>
-      <h3>Выберите, что вас беспокоит</h3>
-      <p>и получите готовую схему FitLine на каждый день — <b>утром</b>, <b>днём</b> и <b>вечером</b> 👇</p>
+      <span class="eyebrow">Подбор по здоровью</span>
+      <h2>Выберите, что вас беспокоит</h2>
+      <p>Нажмите на карточку — и получите рекомендации на весь день: <b>утром</b>, <b>днём</b> и <b>вечером</b> 👇</p>
     </div>
     <label class="h-search"><span>🔍</span><input id="healthQ" type="search" placeholder="Начните вводить, например: давление, суставы, кожа" aria-label="Поиск по состояниям"></label>
     <div class="h-grid" id="healthGrid"></div>
@@ -575,7 +573,7 @@
 <a class="wa-float" data-wa href="#" target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.5-.3z"/></svg></a>
 <div class="toast" id="toast"></div>
 
-<script src="data.js?v=40"></script>
-<script src="app.js?v=40"></script>
+<script src="data.js?v=41"></script>
+<script src="app.js?v=41"></script>
 </body>
 </html>
