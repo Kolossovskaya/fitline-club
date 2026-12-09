@@ -174,7 +174,9 @@ $("#woGrid").innerHTML=WORKOUTS.map(([ic,t,c,m])=>`<a class="wo" href="${off("/w
 $("#blogGrid").innerHTML=BLOG.map(([c,t])=>`<a class="post" href="${off("/blogs")}" target="_blank" rel="noopener"><span>${c}</span><b>${t}</b><em>Читать на fitline.com ↗</em></a>`).join("");
 
 /* ---------- health ---------- */
-$("#healthGrid").innerHTML=HEALTH.map((h,i)=>`<button class="h-card" style="--i:${i};--hc:${h.c}" data-health="${h.id}"><span class="hic">${h.ic}</span><span><b>${h.name}</b><small>${h.sub}</small></span><span class="go">›</span></button>`).join("");
+const renderHealth=q=>{const r=HEALTH.filter(h=>!q||(h.name+" "+h.sub).toLowerCase().includes(q));$("#healthGrid").innerHTML=r.map((h,i)=>`<button class="h-card" style="--i:${i};--hc:${h.c}" data-health="${h.id}"><span class="hic">${h.ic}</span><span><b>${h.name}</b><small>${h.sub}</small></span><span class="go">›</span></button>`).join("")||`<p class="h-none">Ничего не нашлось. Напишите нам в WhatsApp — подскажем.</p>`};
+renderHealth("");
+$("#healthQ").oninput=e=>renderHealth(e.target.value.trim().toLowerCase());
 const prName=id=>id==="hd"?"Heart DUO":"FitLine "+byId[id].name;
 const prImg=id=>id==="hd"?`<span class="pi duo"><img src="img/omega.jpg" alt=""><img src="img/q10.jpg" alt=""></span>`:`<span class="pi"><img src="img/${id}.jpg" alt=""></span>`;
 const prRow=([id,dose])=>`<div class="pr">${prImg(id)}<div><b>${prName(id)}${id==="hd"?" <small style=\"font-weight:500;color:var(--muted)\">(Омега 3+E + Q10)</small>":""}</b><span>${dose}</span></div></div>`;
@@ -184,11 +186,11 @@ function openHealth(id){
   const slot=(cls,ic,t,arr,i)=>`<div class="slot ${cls}" style="--i:${i}"><h4><i>${ic}</i>${t}</h4>${arr.map(prRow).join("")}</div>`;
   openModal(`<button class="close" data-close aria-label="Закрыть">×</button><button class="font-btn" data-bigfont aria-label="Крупнее шрифт">A+</button>
    <div class="hm-head" style="--hc:${h.c}"><span class="hic">${h.ic}</span><div><small>Схема на день</small><h3>${h.name}</h3></div></div>
-   <div class="hm"><p class="about">${h.about}</p>
+   <div class="hm"><p class="about">${h.about}</p>${h.warn?`<p class="warn">⚠️ ${h.warn}</p>`:""}
    ${h.tips?`<div class="tips">${h.tips.map(t=>`<span>✓ ${t}</span>`).join("")}</div>`:""}
-   <div class="day">${slot("am","☀️","Утром",h.am,0)}${slot("noon","🌤️","Днём",h.noon,1)}${slot("pm","🌙","Вечером",h.pm,2)}</div>
+   <div class="day">${slot("am","☀️","Утром",h.am,0)}${h.noon.length?slot("noon","🌤️","Днём",h.noon,1):""}${slot("pm","🌙","Вечером",h.pm,2)}</div>
    ${h.extra?`<h5>Дополнительно</h5>${h.extra.map(prRow).join("")}`:""}
-   ${h.note?`<p class="note">💡 ${h.note}</p>`:""}${h.warn?`<p class="warn">⚠️ ${h.warn}</p>`:""}
+   ${h.note?`<p class="note">💡 ${h.note}</p>`:""}
    <p class="disc">Это не лекарство и не замена лечению. Перед приёмом посоветуйтесь с врачом.</p>
    <div class="m-actions"><a class="btn btn-primary" href="${waLink("Здравствуйте! Пишу с сайта FitLine-Club. Интересует схема: «"+h.name+"».")}" target="_blank" rel="noopener" data-wa-h>💬 Спросить в WhatsApp</a>
    <button class="btn btn-ghost" data-addall="${h.id}">🛍 Всё в мой список</button><button class="btn btn-ghost" onclick="print()">🖨 Распечатать</button></div></div>`,true);
