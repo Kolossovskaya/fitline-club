@@ -73,7 +73,7 @@ document.querySelector("[data-diet-go]").onclick=e=>setDiet(e.currentTarget.data
 
 /* ---------- product modal ---------- */
 const modal=$("#modal"), overlay=$("#overlay"), drawer=$("#drawer");
-function openModal(html,wide){modal.innerHTML=html;modal.classList.toggle("wide",!!wide);modal.scrollTop=0;modal.classList.add("on");overlay.classList.add("on");document.body.style.overflow="hidden";modal.querySelector(".close").focus()}
+function openModal(html,wide){modal.innerHTML=html;modal.classList.remove("health-m","big");modal.classList.toggle("wide",!!wide);modal.scrollTop=0;modal.classList.add("on");overlay.classList.add("on");document.body.style.overflow="hidden";modal.querySelector(".close").focus()}
 function openP(id){
   const p=byId[id]; if(!p) return;
   const inL=list.includes(id);
@@ -173,8 +173,33 @@ document.querySelector("[data-recipes-veg]").onclick=()=>{showLife("recipes");re
 $("#woGrid").innerHTML=WORKOUTS.map(([ic,t,c,m])=>`<a class="wo" href="${off("/workouts")}" target="_blank" rel="noopener"><div class="top"><span class="ic">${ic}</span><span class="min">${m} мин</span></div><b>${t}</b><span>${c}</span></a>`).join("");
 $("#blogGrid").innerHTML=BLOG.map(([c,t])=>`<a class="post" href="${off("/blogs")}" target="_blank" rel="noopener"><span>${c}</span><b>${t}</b><em>Читать на fitline.com ↗</em></a>`).join("");
 
+/* ---------- health ---------- */
+$("#healthGrid").innerHTML=HEALTH.map((h,i)=>`<button class="h-card" style="--i:${i};--hc:${h.c}" data-health="${h.id}"><span class="hic">${h.ic}</span><span><b>${h.name}</b><small>${h.sub}</small></span><span class="go">›</span></button>`).join("");
+const prName=id=>id==="hd"?"Heart DUO":"FitLine "+byId[id].name;
+const prImg=id=>id==="hd"?`<span class="pi duo"><img src="img/omega.jpg" alt=""><img src="img/q10.jpg" alt=""></span>`:`<span class="pi"><img src="img/${id}.jpg" alt=""></span>`;
+const prRow=([id,dose])=>`<div class="pr">${prImg(id)}<div><b>${prName(id)}${id==="hd"?" <small style=\"font-weight:500;color:var(--muted)\">(Омега 3+E + Q10)</small>":""}</b><span>${dose}</span></div></div>`;
+function healthProducts(h){return [...new Set([...h.am,...h.noon,...h.pm,...(h.extra||[])].flatMap(([id])=>id==="hd"?["omega","q10"]:[id]))]}
+function openHealth(id){
+  const h=HEALTH.find(x=>x.id===id);
+  const slot=(cls,ic,t,arr,i)=>`<div class="slot ${cls}" style="--i:${i}"><h4><i>${ic}</i>${t}</h4>${arr.map(prRow).join("")}</div>`;
+  openModal(`<button class="close" data-close aria-label="Закрыть">×</button><button class="font-btn" data-bigfont aria-label="Крупнее шрифт">A+</button>
+   <div class="hm-head" style="--hc:${h.c}"><span class="hic">${h.ic}</span><div><small>Схема на день</small><h3>${h.name}</h3></div></div>
+   <div class="hm"><p class="about">${h.about}</p>
+   ${h.tips?`<div class="tips">${h.tips.map(t=>`<span>✓ ${t}</span>`).join("")}</div>`:""}
+   <div class="day">${slot("am","☀️","Утром",h.am,0)}${slot("noon","🌤️","Днём",h.noon,1)}${slot("pm","🌙","Вечером",h.pm,2)}</div>
+   ${h.extra?`<h5>Дополнительно</h5>${h.extra.map(prRow).join("")}`:""}
+   ${h.note?`<p class="note">💡 ${h.note}</p>`:""}${h.warn?`<p class="warn">⚠️ ${h.warn}</p>`:""}
+   <p class="disc">Это не лекарство и не замена лечению. Перед приёмом посоветуйтесь с врачом.</p>
+   <div class="m-actions"><a class="btn btn-primary" href="${waLink("Здравствуйте! Пишу с сайта FitLine-Club. Интересует схема: «"+h.name+"».")}" target="_blank" rel="noopener" data-wa-h>💬 Спросить в WhatsApp</a>
+   <button class="btn btn-ghost" data-addall="${h.id}">🛍 Всё в мой список</button><button class="btn btn-ghost" onclick="print()">🖨 Распечатать</button></div></div>`,true);
+  modal.classList.add("health-m");
+}
+$("#healthGrid").onclick=e=>{const b=e.target.closest(".h-card");if(b)openHealth(b.dataset.health)};
+
 /* ---------- global clicks ---------- */
 document.addEventListener("click",e=>{
+  const bf=e.target.closest("[data-bigfont]"); if(bf){const on=modal.classList.toggle("big");bf.textContent=on?"A−":"A+";return}
+  const aa=e.target.closest("[data-addall]"); if(aa){const ids=healthProducts(HEALTH.find(x=>x.id===aa.dataset.addall));ids.forEach(id=>{if(!list.includes(id))list.push(id)});syncList();toast("Продукты схемы добавлены в список");return}
   const add=e.target.closest("[data-add]"); if(add){e.stopPropagation();toggle(add.dataset.add);return}
   const rm=e.target.closest("[data-rm]"); if(rm){toggle(rm.dataset.rm);return}
   const pr=e.target.closest("[data-prog]"); if(pr){showProg(+pr.dataset.prog)}
