@@ -15,7 +15,7 @@ document.querySelectorAll("[data-official]").forEach(a=>a.href=off("/"+a.dataset
 /* contacts */
 document.querySelectorAll("[data-tel]").forEach(a=>a.href="tel:"+PHONE);
 document.querySelectorAll("[data-phone-txt]").forEach(e=>e.textContent=PHONE_TXT);
-document.querySelectorAll("[data-wa]").forEach(a=>a.href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Здравствуйте! Хочу получить консультацию по продуктам FitLine.")}`);
+document.querySelectorAll("[data-wa]").forEach(a=>a.href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Здравствуйте! Пишу с сайта FitLine-Club, хочу получить консультацию по продуктам FitLine.")}`);
 
 /* ---------- 8 reasons ---------- */
 $("#reasons").innerHTML=REASONS.map(([t,d],i)=>`<div class="reason rv"><i>${String(i+1).padStart(2,"0")}</i><b>${t}</b><p>${d}</p></div>`).join("");
@@ -90,7 +90,7 @@ overlay.onclick=closeAll;
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll();if(e.key==="Enter"&&e.target.matches(".p-card"))openP(e.target.dataset.open)});
 
 /* ---------- my list ---------- */
-function msg(){return "Здравствуйте! Хочу узнать подробнее о продуктах FitLine:\n"+list.map((id,i)=>`${i+1}. ${byId[id].name}`).join("\n")}
+function msg(){return "Здравствуйте! Пишу с сайта FitLine-Club. Хочу узнать подробнее о продуктах FitLine:\n"+list.map((id,i)=>`${i+1}. ${byId[id].name}`).join("\n")}
 function waLink(text){return WHATSAPP?`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`:"#"}
 function syncList(){
   localStorage.setItem("fl-list",JSON.stringify(list));
@@ -107,7 +107,7 @@ $("#openList").onclick=openDrawer; $("#ctaList").onclick=openDrawer; $("#closeDr
 $("#copyList").onclick=()=>{if(!list.length)return toast("Список пуст");navigator.clipboard.writeText(msg()).then(()=>toast("Скопировано"))};
 function noWa(e){if(!WHATSAPP){e.preventDefault();toast("Номер WhatsApp ещё не указан")}}
 $("#sendList").addEventListener("click",e=>{if(!list.length){e.preventDefault();return toast("Сначала добавьте продукты")}noWa(e)});
-$("#waBtn").href=waLink("Здравствуйте! Хочу получить консультацию по продуктам FitLine.");
+$("#waBtn").href=waLink("Здравствуйте! Пишу с сайта FitLine-Club, хочу получить консультацию по продуктам FitLine.");
 $("#waBtn").addEventListener("click",noWa);
 
 /* ---------- programs ---------- */
