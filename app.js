@@ -301,21 +301,25 @@ document.addEventListener("keydown",e=>{
 /* ---------- premium quiz banner demo ---------- */
 (function(){
   const qb=$("#qb"); if(!qb) return;
-  const bar=$("#qgBar"), num=$("#qgN"), orb=[...qb.querySelectorAll(".qo")], C=502.65, N=22;
+  const bar=$("#qgBar"), num=$("#qgN"), orb=[...qb.querySelectorAll(".qo")], rows=[...qb.querySelectorAll(".qm-row")], C=502.65, N=22;
   const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
-  const set=n=>{bar.style.strokeDashoffset=C*(1-n/N);num.textContent=Math.max(1,n);orb.forEach((o,i)=>o.classList.toggle("lit",n>=(i+1)*N/7-0.01))};
+  // результаты заполняются вместе с кругом: каждая строка — свой отрезок пути
+  const set=n=>{
+    bar.style.strokeDashoffset=C*(1-n/N); num.textContent=Math.max(1,Math.floor(n));
+    orb.forEach((o,i)=>o.classList.toggle("lit",n>=(i+1)*N/7-0.01));
+    rows.forEach((r,i)=>{const a=1+i*N/rows.length*0.85, len=N*0.38, f=Math.max(0,Math.min(1,(n-a)/len)), to=+r.querySelector("em").dataset.p;
+      r.classList.toggle("on",f>0); r.style.setProperty("--f",(to*f).toFixed(1)+"%"); r.querySelector("em").textContent=Math.round(to*f)+"%"});
+  };
   let t=null, started=false;
   function cycle(){
     qb.classList.remove("done"); let n=0; set(0);
-    t=setInterval(()=>{ n++; set(n); if(n>=N){clearInterval(t); qb.classList.add("done"); pct(); t=setTimeout(cycle,4600)} },150);
+    t=setInterval(()=>{ n+=0.5; set(n); if(n>=N){clearInterval(t); qb.classList.add("done"); t=setTimeout(cycle,4200)} },90);
   }
-  function pct(){qb.querySelectorAll("[data-p]").forEach((e,i)=>{const to=+e.dataset.p,t0=performance.now()+400+i*150;
-    (function f(now){const p=Math.max(0,Math.min(1,(now-t0)/1100));e.textContent=Math.round(to*(1-Math.pow(1-p,3)))+"%";if(p<1)requestAnimationFrame(f)})(performance.now())})}
   function counters(){
     qb.querySelectorAll("[data-cnt]").forEach(b=>{const to=+b.dataset.cnt,t0=performance.now();
       (function f(now){const p=Math.min(1,(now-t0)/1200);b.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)});
   }
-  if(reduce){set(N);qb.classList.add("done");qb.querySelectorAll("[data-p]").forEach(e=>e.textContent=e.dataset.p+"%");qb.querySelectorAll("[data-cnt]").forEach(b=>b.textContent=b.dataset.cnt);return}
+  if(reduce){set(N);qb.classList.add("done");qb.querySelectorAll("[data-cnt]").forEach(b=>b.textContent=b.dataset.cnt);return}
   new IntersectionObserver(es=>es.forEach(e=>{
     if(e.isIntersecting&&!started){started=true;counters();cycle()}
     else if(!e.isIntersecting&&started){started=false;clearInterval(t);clearTimeout(t)}
