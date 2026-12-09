@@ -680,6 +680,8 @@ footer a:hover{color:#fff}
 .flag.lu{background:linear-gradient(#ed2939 0 33.3%,#fff 0 66.6%,#00a1de 0)}
 .flag.at{background:linear-gradient(#ed2939 0 33.3%,#fff 0 66.6%,#ed2939 0)}
 .flag.nl{background:linear-gradient(#ae1c28 0 33.3%,#fff 0 66.6%,#21468b 0)}
+.flag.de{background:linear-gradient(#111 0 33.3%,#dd0000 0 66.6%,#ffce00 0)}
+.flag.big{width:36px;height:24px;margin:4px 0 2px}
 .flag.be{background:linear-gradient(90deg,#111 0 33.3%,#fdda24 0 66.6%,#ef3340 0)}
 
 /* vegan block (4 photo cards) */
@@ -772,6 +774,52 @@ footer a:hover{color:#fff}
 .h-or p{font-size:clamp(16px,1.4vw,18px);color:var(--ink-2);line-height:1.5}
 .h-or p b{color:var(--ink)}
 @media (max-width:600px){.h-or{margin:32px auto 20px}}
+
+/* business */
+.biz{padding:90px 0;background:linear-gradient(180deg,#fff,#fff7ee)}
+.biz-hero{position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:1.25fr .75fr;gap:30px;align-items:center;padding:50px 52px;border-radius:32px;color:#fff;
+ background:radial-gradient(110% 130% at 100% 0%,#6b0a1c,#1d0a10 55%,#0c0a0e);box-shadow:0 40px 80px -40px rgba(120,8,28,.7)}
+.biz-hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(255,215,106,.18) 1px,transparent 1.3px);background-size:24px 24px;mask-image:radial-gradient(60% 80% at 85% 40%,#000,transparent)}
+.biz-hero h2{font-size:clamp(30px,3.6vw,46px);margin:10px 0 14px}
+.biz-hero .lead{color:rgba(255,255,255,.8);max-width:600px}
+.biz-acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.biz-orb{position:relative;width:300px;height:300px;justify-self:center}
+.bo-core{position:absolute;left:50%;top:50%;width:104px;height:104px;margin:-52px;border-radius:50%;display:grid;place-content:center;text-align:center;background:linear-gradient(135deg,#ffe08a,#f59e0b);color:#3a0a12;box-shadow:0 0 0 10px rgba(255,215,106,.12),0 0 50px rgba(255,190,60,.55);animation:boPulse 3s ease-in-out infinite}
+.bo-core b{font-family:var(--head);font-size:26px;line-height:1}.bo-core span{font-size:12px;font-weight:700}
+@keyframes boPulse{50%{box-shadow:0 0 0 18px rgba(255,215,106,.06),0 0 70px rgba(255,190,60,.7)}}
+.bo-ring{position:absolute;inset:30px;border-radius:50%;border:1.5px dashed rgba(255,215,106,.4);animation:qbSpin 30s linear infinite}
+.bo-ring.r2{inset:-4px;border-style:solid;border-color:rgba(255,255,255,.08)}
+.bo-n{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;display:grid;place-items:center;font-size:26px;background:rgba(255,255,255,.1);border:1px solid rgba(255,215,106,.4);backdrop-filter:blur(6px);
+ transform:rotate(var(--a)) translate(120px) rotate(calc(-1*var(--a)));animation:boOrbit 24s linear infinite}
+@keyframes boOrbit{from{transform:rotate(var(--a)) translate(120px) rotate(calc(-1*var(--a)))}to{transform:rotate(calc(var(--a) + 360deg)) translate(120px) rotate(calc(-1*var(--a) - 360deg))}}
+.biz-sub{margin:56px 0 20px}.biz-sub h3{font-size:clamp(22px,2.4vw,30px);margin-top:6px}
+.biz-ways{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.bw{position:relative;background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:26px 24px;transition:transform .3s,box-shadow .3s,border-color .3s;overflow:hidden}
+.bw:hover{transform:translateY(-6px);border-color:#f2c94c;box-shadow:0 24px 44px -24px rgba(200,140,20,.55)}
+.bw-ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:28px;background:linear-gradient(135deg,#fff4d6,#ffe2a8);margin-bottom:16px}
+.bw-n{position:absolute;right:20px;top:14px;font-family:var(--head);font-size:44px;font-weight:800;color:#f6eee0}
+.bw h4{font-family:var(--head);font-size:20px;margin-bottom:8px}
+.bw p{color:var(--ink-2);font-size:16px;line-height:1.5}
+.biz-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.biz-steps,.biz-who{background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:28px}
+.biz-steps h3,.biz-who h3{font-size:22px;margin-bottom:18px}
+.biz-steps ol{list-style:none;counter-reset:s;display:grid;gap:14px}
+.biz-steps li{counter-increment:s;position:relative;padding-left:56px;min-height:42px}
+.biz-steps li::before{content:counter(s);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--red);color:#fff;font-family:var(--head);font-weight:800;font-size:18px}
+.biz-steps li:not(:last-child)::after{content:"";position:absolute;left:19px;top:44px;bottom:-14px;width:2px;background:linear-gradient(var(--red),transparent)}
+.biz-steps b{display:block;font-size:17px}.biz-steps span{display:block;color:var(--ink-2);font-size:15.5px;margin-top:2px}
+.who-tags{display:flex;flex-wrap:wrap;gap:8px}
+.who-tags span{padding:9px 14px;border-radius:999px;background:#f7f7f8;font-weight:600;font-size:15px}
+.who-perks{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+.who-perks div{text-align:center;padding:14px 8px;border-radius:16px;background:linear-gradient(160deg,#fff7e6,#fff)}
+.who-perks i{display:block;font-style:normal;font-size:26px}.who-perks b{display:block;font-size:13.5px;margin-top:6px;line-height:1.25}
+.biz-disc{margin-top:22px;font-size:14px;color:var(--muted);line-height:1.5;max-width:900px}
+.menu a.menu-biz{color:#a86f00}
+@media (max-width:980px){.biz-hero{grid-template-columns:1fr;padding:38px 30px}.biz-orb{width:240px;height:240px}.bo-n{width:46px;height:46px;margin:-23px;font-size:22px;transform:rotate(var(--a)) translate(96px) rotate(calc(-1*var(--a)));animation-name:boOrbitS}
+ @keyframes boOrbitS{from{transform:rotate(var(--a)) translate(96px) rotate(calc(-1*var(--a)))}to{transform:rotate(calc(var(--a) + 360deg)) translate(96px) rotate(calc(-1*var(--a) - 360deg))}}
+ .biz-ways,.biz-grid{grid-template-columns:1fr}}
+@media (max-width:600px){.biz{padding:60px 0}.biz-hero{padding:28px 20px;border-radius:24px}.biz-acts .btn{width:100%}.biz-orb{display:none}.who-perks{grid-template-columns:repeat(2,1fr)}.biz-steps,.biz-who{padding:22px 18px}}
+@media (prefers-reduced-motion:reduce){.bo-n,.bo-ring,.bo-core{animation:none}}
 
 /* horizontal scrollers */
 .hscroll{position:relative;min-width:0}

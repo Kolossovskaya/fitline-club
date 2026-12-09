@@ -16,7 +16,7 @@ document.querySelectorAll("[data-official]").forEach(a=>a.href=off("/"+a.dataset
 /* contacts */
 document.querySelectorAll("[data-tel]").forEach(a=>a.href="tel:"+PHONE);
 document.querySelectorAll("[data-phone-txt]").forEach(e=>e.textContent=PHONE_TXT);
-document.querySelectorAll("[data-wa]").forEach(a=>a.href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Здравствуйте! Пишу с сайта FitLine-Club, хочу получить консультацию по продуктам FitLine.")}`);
+document.querySelectorAll("[data-wa]").forEach(a=>a.href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(a.dataset.waMsg||"Здравствуйте! Пишу с сайта FitLine-Club, хочу получить консультацию по продуктам FitLine.")}`);
 
 /* ---------- 8 reasons ---------- */
 $("#reasons").innerHTML=REASONS.map(([t,d],i)=>`<div class="reason rv"><i>${String(i+1).padStart(2,"0")}</i><b>${t}</b><p>${d}</p></div>`).join("");
