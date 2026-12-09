@@ -406,6 +406,14 @@ footer a:hover{color:#fff}
 .call-btn{color:var(--red);text-decoration:none}
 .call-btn:hover{border-color:var(--red)}
 
+.btn-reg{position:relative;overflow:hidden;isolation:isolate;color:#fff;background:linear-gradient(120deg,#e3a008,#f5c542 45%,#d97706);box-shadow:0 8px 22px -8px rgba(217,119,6,.7);text-shadow:0 1px 2px rgba(0,0,0,.25);animation:regGlow 2.8s ease-in-out infinite}
+.btn-reg::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-130%);animation:regShine 3.2s ease-in-out infinite}
+.btn-reg:hover{transform:translateY(-2px);box-shadow:0 12px 26px -8px rgba(217,119,6,.85);color:#fff}
+@keyframes regShine{0%,55%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+@keyframes regGlow{0%,100%{box-shadow:0 8px 22px -8px rgba(217,119,6,.7)}50%{box-shadow:0 8px 30px -4px rgba(245,197,66,.9)}}
+@media (prefers-reduced-motion:reduce){.btn-reg,.btn-reg::after{animation:none}}
+.club-btns{display:flex;gap:10px;flex-wrap:wrap}
+
 /* horizontal scrollers */
 .hscroll{position:relative;min-width:0}
 .hscroll>.tabs,.hscroll>.chips,.hscroll>.prog-tabs{position:relative;scroll-behavior:smooth}
@@ -461,6 +469,14 @@ footer a:hover{color:#fff}
 }
 @media (max-width:600px){
   .shop-link{display:none}
+  .reg-link{padding:8px 12px;font-size:12.5px}
+  .call-btn{display:none}
+  .logo-mark{white-space:nowrap;font-size:19px}
+  .logo small{font-size:8px;white-space:nowrap}
+  .nav-cta{gap:6px}
+  .hero-actions{flex-wrap:wrap}
+  .hero-actions .btn.btn-reg{flex:1 1 100%}
+  .club-btns .btn{flex:1}
   .hero{min-height:auto;padding:90px 0 80px}
   .hero::after{background:linear-gradient(180deg,rgba(10,10,12,.55),rgba(10,10,12,.85))}
   .hero-actions .btn{flex:1}

@@ -8,6 +8,7 @@ const goTo = sel=>document.querySelector(sel)?.scrollIntoView({behavior:"smooth"
 let list = JSON.parse(localStorage.getItem("fl-list")||"[]").filter(id=>byId[id]);
 
 /* official links */
+document.querySelectorAll("[data-reg]").forEach(a=>a.href=REG_URL);
 document.querySelectorAll("[data-shop]").forEach(a=>a.href=off("/products"));
 document.querySelectorAll("[data-club]").forEach(a=>a.href=off("/fitline-club"));
 document.querySelectorAll("[data-official]").forEach(a=>a.href=off("/"+a.dataset.official));
