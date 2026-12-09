@@ -336,6 +336,39 @@ document.addEventListener("keydown",e=>{
   hero.addEventListener("mouseleave",()=>cs.forEach(c=>{c.style.setProperty("--mx","0px");c.style.setProperty("--my","0px")}));
 })();
 
+/* ---------- hero title: буквы окрашиваются со скоростью чтения, по кругу ---------- */
+(function(){
+  const t=$("#heroTitle"); if(!t) return;
+  const chars=[];
+  const wrap=node=>{
+    [...node.childNodes].forEach(n=>{
+      if(n.nodeType===3){
+        const frag=document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(part=>{
+          if(!part) return;
+          if(/^\s+$/.test(part)){frag.appendChild(document.createTextNode(" "));return}
+          const w=document.createElement("span");w.className="w";w.setAttribute("aria-hidden","true");
+          [...part].forEach(ch=>{const s=document.createElement("span");s.className="ch";s.textContent=ch;w.appendChild(s);chars.push(s)});
+          frag.appendChild(w);
+        });
+        n.replaceWith(frag);
+      } else if(n.nodeType===1) wrap(n);
+    });
+  };
+  wrap(t);
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches){chars.forEach(c=>c.classList.add("on"));return}
+  const STEP=75, HOLD=3000; let i=0, timer=null, prev=null;
+  function tick(){
+    if(prev) prev.classList.remove("cur");
+    if(i<chars.length){const c=chars[i++];c.classList.add("on","cur");prev=c;
+      const pause=/[—,.]/.test(c.textContent)?STEP*4:(c.nextSibling?STEP:STEP*2.2); timer=setTimeout(tick,pause)}
+    else{prev=null;timer=setTimeout(()=>{t.classList.add("fade");chars.forEach(c=>c.classList.remove("on"));
+      timer=setTimeout(()=>{t.classList.remove("fade");i=0;tick()},1300)},HOLD)}
+  }
+  timer=setTimeout(tick,500);
+  document.addEventListener("visibilitychange",()=>{if(document.hidden){clearTimeout(timer)}else{clearTimeout(timer);timer=setTimeout(tick,300)}});
+})();
+
 /* ---------- global clicks ---------- */
 document.addEventListener("click",e=>{
   const bf=e.target.closest("[data-bigfont]"); if(bf){const on=modal.classList.toggle("big");bf.textContent=on?"A−":"A+";return}

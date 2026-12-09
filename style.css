@@ -821,6 +821,17 @@ footer a:hover{color:#fff}
 @media (max-width:600px){.biz{padding:60px 0}.biz-hero{padding:28px 20px;border-radius:24px}.biz-acts .btn{width:100%}.biz-orb{display:none}.who-perks{grid-template-columns:repeat(2,1fr)}.biz-steps,.biz-who{padding:22px 18px}}
 @media (prefers-reduced-motion:reduce){.bo-n,.bo-ring,.bo-core{animation:none}}
 
+/* hero title: elegant serif + "reading" color animation */
+.hero h1.h1-read{font-family:'Playfair Display',Georgia,serif;font-weight:700;letter-spacing:-.01em;line-height:1.08}
+.h1-read em{font-style:italic;font-weight:600}
+.h1-read .w{display:inline-block;white-space:nowrap}
+.h1-read .ch{color:rgba(255,255,255,.26);transition:color .35s ease,text-shadow .6s ease}
+.h1-read .ch.on{color:#fff}
+.h1-read em .ch.on{color:#ffd76a}
+.h1-read .ch.cur{color:#ffe7a3;text-shadow:0 0 18px rgba(255,200,90,.85),0 0 2px rgba(255,230,160,.9)}
+.h1-read.fade .ch{transition:color 1s ease}
+@media (prefers-reduced-motion:reduce){.h1-read .ch{color:#fff}.h1-read em .ch{color:#ffd76a}}
+
 /* horizontal scrollers */
 .hscroll{position:relative;min-width:0}
 .hscroll>.tabs,.hscroll>.chips,.hscroll>.prog-tabs{position:relative;scroll-behavior:smooth}
