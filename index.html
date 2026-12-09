@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
 
@@ -52,14 +52,15 @@
 <section class="hero">
   <img class="hero-bg" src="img/bg-natural.jpg" alt="" fetchpriority="high">
   <div class="wrap hero-in">
-    <span class="eyebrow light">FitLine · Сделано в Германии</span>
-    <h1>Чувствуйте себя<br>на высоте каждый день</h1>
-    <p class="hero-lead">Премиальное микропитание для здоровья, фитнеса, красоты и долголетия — просто и удобно. Наука, инновации и качественные ингредиенты, которые работают изнутри.</p>
+    <span class="eyebrow light">FitLine-Club · Немецкое качество с 1993 года</span>
+    <h1>Подберу витамины лично<br>под ваше здоровье</h1>
+    <p class="hero-lead">Ответьте на простые вопросы — и получите понятную схему: что принимать утром, днём и вечером. Без сложных слов и лишних трат.</p>
     <div class="hero-actions">
-      <a href="#health" class="btn btn-primary btn-health">🩺 Подбор по здоровью</a>
-      <a href="#catalog" class="btn btn-light">Все продукты</a>
+      <a href="#health" class="btn btn-primary btn-health">🩺 Подобрать мою схему</a>
+      <button class="btn btn-light" data-quiz>📝 Тест на здоровье</button>
       <a class="btn btn-reg" data-reg href="#" target="_blank" rel="noopener">✨ Зарегистрироваться</a>
     </div>
+    <ul class="hero-trust"><li>✓ Сделано в Германии</li><li>✓ Гарантия 30 дней*</li><li>✓ Бесплатная консультация</li></ul>
   </div>
 </section>
 
@@ -76,8 +77,13 @@
 <section id="health" class="health">
   <div class="wrap">
     <span class="eyebrow">Подбор по здоровью</span>
-    <h2>Что вас беспокоит?</h2>
-    <p class="lead">Нажмите на нужную карточку — покажем простую схему: <b>что</b> принимать <b>утром</b>, <b>днём</b> и <b>вечером</b>.</p>
+    <h2>Ваша схема здоровья на день — за 1 минуту</h2>
+    <p class="lead">Нажмите, что вас беспокоит. Без сложных слов: <b>картинка продукта</b>, <b>доза</b> и <b>время приёма</b> — утром, днём и вечером.</p>
+    <div class="quiz-banner">
+      <div class="qb-ic">📝</div>
+      <div class="qb-txt"><b>Не знаете, что выбрать? Пройдите тест на здоровье</b><span>22 простых вопроса «да / нет» · 3 минуты · личные рекомендации и советы</span></div>
+      <button class="btn btn-primary" data-quiz>Пройти тест</button>
+    </div>
     <label class="h-search"><span>🔍</span><input id="healthQ" type="search" placeholder="Начните вводить, например: давление, суставы, кожа" aria-label="Поиск по состояниям"></label>
     <div class="h-grid" id="healthGrid"></div>
     <p class="h-disc">ⓘ Продукты FitLine — это питание, а не лекарство. Они не заменяют лечение. Перед приёмом посоветуйтесь с вашим врачом.</p>
@@ -88,9 +94,9 @@
 <section id="about">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">Почему FitLine</span>
-      <h2>8 причин выбрать FitLine</h2>
-      <p class="lead">Впервые слышите о FitLine? Вот почему люди выбирают эти продукты — от того, как они работают, до того, как обеспечивается их безопасность.</p>
+      <span class="eyebrow">8 причин выбрать FitLine</span>
+      <h2>1 миллиард продуктов FitLine уже выбрали люди по всему миру</h2>
+      <p class="lead">Впервые слышите о FitLine? Вот почему ему доверяют — от того, как работают продукты, до того, как проверяется их безопасность.</p>
     </div>
     <div class="reasons" id="reasons"></div>
   </div>
@@ -100,9 +106,9 @@
 <section class="alt" id="system">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">Почувствуйте результат</span>
-      <h2>Ваша модульная система микропитания</h2>
-      <p class="lead">Просто, гибко и под вас: соберите ежедневный ритуал из биоактивных нутриентов и средств красоты — под свои цели и образ жизни.</p>
+      <span class="eyebrow">Модульная система FitLine</span>
+      <h2>Здоровье в одном стакане утром</h2>
+      <p class="lead">Растворили, выпили — и на весь день витамины, минералы и растительные вещества. Начните с базы и добавляйте то, что нужно именно вам.</p>
     </div>
     <div class="tabs" id="sysTabs" role="tablist"></div>
     <div class="sys-panel" id="sysPanel"></div>
@@ -113,9 +119,9 @@
 <section id="science">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">Инновации и качество</span>
-      <h2>Меняем мир нутриентов и косметики с 1993 года</h2>
-      <p class="lead">FitLine — полный ассортимент для здоровья, фитнеса и красоты. Тщательно отобранные биоактивные микронутриенты, многолетний опыт исследований и передовые технологии — ради вашего самочувствия.</p>
+      <span class="eyebrow">Наука и качество</span>
+      <h2>Более 30 лет создаём премиальное питание</h2>
+      <p class="lead">С 1993 года: собственный научный совет, более 100 патентов и производство в Германии. Тщательно отобранные нутриенты и передовые технологии — ради вашего самочувствия.</p>
     </div>
     <div class="quality">
       <article class="q-card rv"><div class="q-ic">📜</div><span class="q-k">Инновационные разработки</span><h3>Более 100 патентов</h3><p>Патенты защищают уникальность продуктов. Это гарантия эксклюзивности и стремление к самым высоким стандартам.</p></article>
@@ -123,6 +129,7 @@
       <article class="q-card rv"><div class="q-ic">🔬</div><span class="q-k">ELAB</span><h3>Независимые проверки</h3><p>Качество регулярно и независимо проверяет лаборатория ELAB Analytik GmbH. Результаты прослеживаются по QR-коду на каждом продукте.</p></article>
       <article class="q-card rv"><div class="q-ic">🏅</div><span class="q-k">Кельнский список®</span><h3>Безопасно для спорта</h3><p>Продукты FitLine внесены в Кельнский список® — базу добавок, проверенных на запрещённые допинговые вещества.</p></article>
     </div>
+    <div class="proof rv"><span class="pf-ic de" aria-hidden="true"></span><div><b>Сделано в Германии. Проверено независимыми лабораториями</b><p>Отсканируйте QR-код на упаковке и посмотрите результаты проверки сами.</p></div><span class="pf-qr" aria-hidden="true"></span></div>
 
     <div class="ntc">
       <div class="ntc-head">
@@ -231,6 +238,7 @@
       <h2>Каталог FitLine</h2>
       <p class="lead">Выберите направление или найдите продукт по названию. Нажмите на карточку — увидите описание, состав и способ применения.</p>
     </div>
+    <div class="guarantee"><span class="g-badge"><b>30</b>дней</span><div><b>Попробуйте без риска — 30 дней гарантии</b><p>Не подойдёт — вернём деньги*. Решение за вами.</p></div></div>
     <div class="tools">
       <label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Поиск: Omega, суставы, кожа…" autocomplete="off"></label>
       <div class="chips" id="cats"></div>
@@ -240,6 +248,15 @@
     <p class="empty" id="empty">Ничего не нашлось — попробуйте другой запрос или сбросьте фильтры.</p>
   </div>
 </section>
+
+<!-- REG BAND -->
+<div class="reg-band">
+  <div class="wrap rb-in">
+    <div class="rb-ic">⏱</div>
+    <div class="rb-txt"><b>Регистрация за 2 минуты — выгода каждый месяц</b><span>Клубные цены для зарегистрированных клиентов и поддержка консультанта на каждом шаге.</span></div>
+    <a class="btn btn-reg" data-reg href="#" target="_blank" rel="noopener">✨ Зарегистрироваться</a>
+  </div>
+</div>
 
 <!-- PROGRAMS -->
 <section id="programs">
@@ -262,8 +279,8 @@
     <img src="img/bg-sport.jpg" alt="" loading="lazy">
     <div class="wrap">
       <span class="eyebrow light">FitLine в спорте</span>
-      <h2>Топ-спортсмены и федерации доверяют FitLine</h2>
-      <p class="lead">Спортсмены, клубы и спортивные ассоциации выбирают FitLine. Широкий ассортимент продуктов помогает выкладываться на максимум — каждому.</p>
+      <h2>Питание чемпионов — теперь и для вашей семьи</h2>
+      <p class="lead">Олимпийские чемпионы и сборные выбирают FitLine. Продукты внесены в Кельнский список® — их чистоту проверяют для большого спорта. То же качество — в каждой упаковке для вас.</p>
     </div>
   </div>
   <div class="wrap">
@@ -310,7 +327,7 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">Образ жизни</span>
-      <h2>Питание, движение и знания</h2>
+      <h2>Двигайтесь легко. Живите активно</h2>
       <p class="lead">Рецепты рекомендует д-р Маркус Икен — эксперт по питанию, член IFBB и научного совета: до 600 ккал, много белка, мало углеводов, минимум обработки.</p>
     </div>
     <div class="tabs" id="lifeTabs" role="tablist">
@@ -339,9 +356,9 @@
     <div class="club">
       <div class="club-top">
         <div>
-          <span class="eyebrow light">FitLine Club</span>
-          <h2>Вступайте в FitLine Club — это бесплатно</h2>
-          <p class="lead">Мир бонусов и преимуществ для постоянных клиентов: скидки, рассрочка, бесплатная доставка и эксклюзивный контент.</p>
+          <span class="eyebrow light">Регистрация · FitLine Club</span>
+          <h2>Станьте клиентом FitLine-Club — это бесплатно</h2>
+          <p class="lead">Зарегистрируйтесь — и покупайте по клубным ценам: выгодные пакеты, бонусы, оплата частями* и личный консультант на каждом шаге.</p>
         </div>
         <div class="club-btns"><a class="btn btn-reg" data-reg href="#" target="_blank" rel="noopener">✨ Зарегистрироваться</a><a class="btn btn-light" data-club href="#" target="_blank" rel="noopener">О клубе ↗</a></div>
       </div>
@@ -405,8 +422,8 @@
   <div class="wrap cta-grid">
     <div class="rv">
       <span class="eyebrow light">Консультация</span>
-      <h2>Поможем подобрать программу именно для вас</h2>
-      <p class="lead">Добавьте интересующие продукты в список (значок ＋ на карточке) и отправьте его консультанту — получите рекомендации по приёму и условия заказа.</p>
+      <h2>Не знаете, с чего начать? Я помогу</h2>
+      <p class="lead">Бесплатная консультация в WhatsApp: подберу продукты под вас и ваш возраст. Пришлите результат теста или список продуктов — отвечу лично.</p>
       <div class="hero-actions">
         <a class="btn btn-light" id="waBtn" href="#" target="_blank" rel="noopener">💬 Написать в WhatsApp</a>
         <a class="btn btn-outline-light" data-tel href="#">📞 <span data-phone-txt></span></a>
@@ -461,7 +478,7 @@
 <a class="wa-float" data-wa href="#" target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.5-.3z"/></svg></a>
 <div class="toast" id="toast"></div>
 
-<script src="data.js?v=12"></script>
-<script src="app.js?v=12"></script>
+<script src="data.js?v=16"></script>
+<script src="app.js?v=16"></script>
 </body>
 </html>

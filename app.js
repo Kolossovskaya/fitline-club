@@ -73,7 +73,7 @@ document.querySelector("[data-diet-go]").onclick=e=>setDiet(e.currentTarget.data
 
 /* ---------- product modal ---------- */
 const modal=$("#modal"), overlay=$("#overlay"), drawer=$("#drawer");
-function openModal(html,wide){modal.innerHTML=html;modal.classList.remove("health-m","big");modal.classList.toggle("wide",!!wide);modal.scrollTop=0;modal.classList.add("on");overlay.classList.add("on");document.body.style.overflow="hidden";modal.querySelector(".close").focus()}
+function openModal(html,wide){modal.innerHTML=html;modal.classList.remove("health-m","quiz-m","big");modal.classList.toggle("wide",!!wide);modal.scrollTop=0;modal.classList.add("on");overlay.classList.add("on");document.body.style.overflow="hidden";modal.querySelector(".close").focus()}
 function openP(id){
   const p=byId[id]; if(!p) return;
   const inL=list.includes(id);
@@ -197,6 +197,103 @@ function openHealth(id){
   modal.classList.add("health-m");
 }
 $("#healthGrid").onclick=e=>{const b=e.target.closest(".h-card");if(b)openHealth(b.dataset.health)};
+
+/* ---------- health quiz ---------- */
+const QS=["пищеварение","непереносимость продуктов","частые простуды","аллергия","усталость","концентрация и память","головные боли","нервы и настроение","сон","суставы и мышцы","кожа, волосы, ногти","высыпания на коже","усталость глаз","мало овощей","готовая еда","мало воды","много кофе","курение или алкоголь","вес","мало движения","возраст","лекарства"];
+const quiz={i:0,ans:[],done:false};
+function openQuiz(restart){
+  if(restart||!quiz.done&&quiz.i===0){quiz.i=0;quiz.ans=[];quiz.done=false}
+  if(quiz.done) return showQuizResult();
+  openModal(`<button class="close" data-close aria-label="Закрыть">×</button><div class="qz" id="qz"></div>`,true);
+  modal.classList.add("quiz-m"); renderQ(false);
+}
+function renderQ(back){
+  const q=QUIZ[quiz.i], n=QUIZ.length, cur=quiz.ans[quiz.i];
+  const btns=q.age?[["40","до 40"],["55","40–55"],["99","старше 55"]].map(([v,t])=>`<button class="age ${cur===v?"sel":""}" data-qa="${v}">${t}</button>`).join("")
+    :`<button class="yes ${cur===true?"sel":""}" data-qa="1">Да</button><button class="no ${cur===false?"sel":""}" data-qa="0">Нет</button>`;
+  $("#qz").innerHTML=`<div class="qz-top"><span>${q.part}</span><span>Вопрос <b>${quiz.i+1}</b> из ${n}</span></div>
+   <div class="qz-bar"><i style="width:${quiz.i/n*100}%"></i></div>
+   <div class="qz-q ${back?"back":""}"><div class="qz-ic">${q.ic}</div><h3>${q.q}</h3><div class="qz-ans">${btns}</div></div>
+   <button class="qz-back" data-qback ${quiz.i?"":"hidden"}>← Назад</button>`;
+  requestAnimationFrame(()=>{const i=$("#qz .qz-bar i");if(i)i.style.width=`${quiz.i/n*100}%`});
+}
+function quizAnswer(v){
+  const q=QUIZ[quiz.i]; quiz.ans[quiz.i]=q.age?v:v==="1";
+  $("#qz").querySelectorAll("[data-qa]").forEach(b=>b.classList.toggle("sel",b.dataset.qa===v));
+  setTimeout(()=>{ if(quiz.i<QUIZ.length-1){quiz.i++;renderQ(false)} else {quiz.done=true;showQuizResult()} },220);
+}
+function quizCalc(){
+  const yes=i=>quiz.ans[i]===true, score={}, why={};
+  const add=(id,pts,i)=>{score[id]=(score[id]||0)+pts;(why[id]=why[id]||new Set()).add(QUIZ[i].good?"занимаетесь спортом":QS[i])};
+  QUIZ.forEach((q,i)=>{
+    const hit=q.good?quiz.ans[i]===true:yes(i);
+    if(hit&&q.p) Object.entries(q.p).forEach(([id,pts])=>add(id,pts,i));
+  });
+  const ageI=QUIZ.findIndex(q=>q.age), age=+(quiz.ans[ageI]||0);
+  if(age>=55){add("gen50",5,ageI);add("q10",2,ageI);add("omega",2,ageI);add("gelenk",1,ageI)}
+  else if(age>=40){add("q10",2,ageI);add("omega",2,ageI)}
+  let extras=Object.keys(score).filter(id=>byId[id]&&!["powercocktail","restorate","basics"].includes(id)&&score[id]>=2).sort((x,y)=>score[y]-score[x]);
+  if(extras.includes("gen50")){ // Generation 50+ уже содержит омегу, Q10 и лютеин
+    ["omega","q10","lutein"].forEach(id=>{(why[id]||[]).forEach(w=>why.gen50.add(w))});
+    extras=["gen50",...extras.filter(id=>!["gen50","omega","q10","lutein"].includes(id))];
+  }
+  extras=extras.slice(0,4);
+  const areas=Object.entries(QUIZ_AREAS).map(([k,a])=>{
+    const qs=QUIZ.map((q,i)=>[q,i]).filter(([q])=>q.area===k), n=qs.length, y=qs.filter(([q,i])=>yes(i)).length;
+    const r=n?y/n:0; return {k,...a,r,lv:r===0?"ok":r<.5?"mid":"hi"};
+  });
+  const schemes=[...new Set(QUIZ.map((q,i)=>yes(i)&&q.scheme).filter(Boolean))];
+  const tips=Object.entries(QUIZ_TIPS).filter(([i])=>yes(+i)).map(([,t])=>t);
+  const sportI=QUIZ.findIndex(q=>q.good); if(quiz.ans[sportI]===false) tips.push("Начните с 15 минут ходьбы в день и постепенно увеличивайте до 30–40 минут.");
+  const meds=quiz.ans[QUIZ.findIndex(q=>q.meds)]===true;
+  const yesCount=quiz.ans.filter(v=>v===true).length;
+  return {extras,why,areas,schemes,tips,meds,yesCount,age};
+}
+function showQuizResult(){
+  const r=quizCalc(), lvT={ok:"в порядке",mid:"стоит поддержать",hi:"нужна поддержка"};
+  const need=r.areas.filter(a=>a.lv!=="ok").length;
+  const card=(id,i,txt,small)=>`<div class="qp" style="--i:${i}"><img src="img/${id}.jpg" alt=""><div><b>FitLine ${byId[id].name}</b><span>${txt}</span>${small?`<small>${small}</small>`:""}</div></div>`;
+  openModal(`<button class="close" data-close aria-label="Закрыть">×</button><div class="qr">
+   <div class="qr-head"><div class="big">${need?"🌱":"🎉"}</div><h3>Ваш результат</h3>
+   <p>${need?`Вашему организму стоит уделить внимание в ${need} ${need===1?"области":need<5?"областях":"областях"} из ${r.areas.length}. Ниже — что поможет.`:"Отличное самочувствие! Поддерживайте его правильным питанием и образом жизни."}</p></div>
+   <h4>📊 Ваше самочувствие</h4>
+   <div class="areas">${r.areas.map(a=>`<div class="ar ${a.lv}"><span class="ic">${a.ic}</span><div>${a.n}<div class="tr"><i data-w="${a.lv==="ok"?100:a.lv==="mid"?55:25}"></i></div></div><span class="lv">${lvT[a.lv]}</span></div>`).join("")}</div>
+   ${r.meds?`<p class="warn">⚠️ Вы принимаете лекарства — обсудите приём продуктов с вашим врачом и принимайте их отдельно от лекарств.</p>`:""}
+   <h4>⭐ Ваша основа — Оптимальный сет</h4>
+   <div class="base">${card("powercocktail",0,QUIZ_WHY.powercocktail,"☀️ Утром")}${card("restorate",1,QUIZ_WHY.restorate,"🌙 Вечером")}</div>
+   ${r.extras.length?`<h4>➕ Дополнительно для вас</h4><div class="extras">${r.extras.map((id,i)=>card(id,i+2,QUIZ_WHY[id]||byId[id].tag,"Вы отметили: "+[...r.why[id]].join(", "))).join("")}</div>`:""}
+   ${r.schemes.length?`<h4>🩺 Подробные схемы для вас</h4><div class="schemes">${r.schemes.map(id=>`<button data-qscheme="${id}">Схема: ${HEALTH.find(h=>h.id===id).name} →</button>`).join("")}</div>`:""}
+   ${r.tips.length?`<h4>💚 Советы лично для вас</h4><ul class="tips-l">${r.tips.map(t=>`<li>${t}</li>`).join("")}</ul>`:""}
+   <h4>🌟 6 простых правил здоровья</h4>
+   <div class="basics">${QUIZ_BASICS.map(([i,b,s])=>`<div><i>${i}</i><b>${b}</b><span>${s}</span></div>`).join("")}</div>
+   <p class="disc">Тест не является медицинской диагностикой. Продукты FitLine — это питание, а не лекарство. При заболеваниях посоветуйтесь с врачом.</p>
+   <div class="m-actions"><a class="btn btn-primary" href="${waLink(quizMsg(r))}" target="_blank" rel="noopener">💬 Отправить результат в WhatsApp</a>
+   <button class="btn btn-reg" data-qreg>✨ Зарегистрироваться</button>
+   <button class="btn btn-ghost" data-qall>🛍 Всё в мой список</button><button class="btn btn-ghost" data-qrestart>↺ Пройти заново</button></div></div>`,true);
+  modal.classList.add("quiz-m");
+  setTimeout(()=>modal.querySelectorAll(".ar .tr i").forEach(i=>i.style.width=i.dataset.w+"%"),120);
+  quiz.last=r;
+}
+function quizMsg(r){
+  return "Здравствуйте! Я прошёл(а) тест на здоровье на сайте FitLine-Club.\n"+
+   "Нужна поддержка: "+(r.areas.filter(a=>a.lv!=="ok").map(a=>a.n).join(", ")||"всё в порядке")+"\n"+
+   "Рекомендации: Оптимальный сет"+(r.extras.length?", "+r.extras.map(id=>byId[id].name).join(", "):"")+"\nХочу получить консультацию.";
+}
+document.addEventListener("click",e=>{
+  if(e.target.closest("[data-quiz]")){openQuiz(false);return}
+  const qa=e.target.closest("[data-qa]"); if(qa){quizAnswer(qa.dataset.qa);return}
+  if(e.target.closest("[data-qback]")){if(quiz.i>0){quiz.i--;renderQ(true)}return}
+  if(e.target.closest("[data-qrestart]")){openQuiz(true);return}
+  if(e.target.closest("[data-qreg]")){open(REG_URL,"_blank","noopener");return}
+  if(e.target.closest("[data-qall]")){["powercocktail","restorate",...quiz.last.extras].forEach(id=>{if(!list.includes(id))list.push(id)});syncList();toast("Рекомендации добавлены в список");return}
+  const qs=e.target.closest("[data-qscheme]"); if(qs){openHealth(qs.dataset.qscheme);modal.insertAdjacentHTML("afterbegin",`<button class="back-res" data-quiz>← Вернуться к результату теста</button>`);return}
+});
+document.addEventListener("keydown",e=>{
+  if(!modal.classList.contains("quiz-m")||!$("#qz")) return;
+  const q=QUIZ[quiz.i]; if(q.age) return;
+  if(e.key==="1"||e.key.toLowerCase()==="д"||e.key.toLowerCase()==="y") quizAnswer("1");
+  if(e.key==="2"||e.key.toLowerCase()==="н"||e.key.toLowerCase()==="n") quizAnswer("0");
+});
 
 /* ---------- global clicks ---------- */
 document.addEventListener("click",e=>{
