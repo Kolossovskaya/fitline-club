@@ -685,6 +685,42 @@ footer a:hover{color:#fff}
 .flag.nl{background:linear-gradient(#ae1c28 0 33.3%,#fff 0 66.6%,#21468b 0)}
 .flag.be{background:linear-gradient(90deg,#111 0 33.3%,#fdda24 0 66.6%,#ef3340 0)}
 
+/* vegan block (4 photo cards) */
+.veg2{background:linear-gradient(160deg,#f3fbef,#fffaf0);border-radius:32px;padding:38px;border:1.5px solid #e4f2dc}
+.veg2-head{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;margin-bottom:28px}
+.veg2-head h3{font-size:clamp(24px,2.6vw,32px);margin:6px 0 10px}
+.veg2-head p{color:var(--ink-2);max-width:640px}
+.veg2-btns{display:flex;gap:10px;flex-wrap:wrap;flex:none}
+.veg2-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.vc{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 14px 34px -22px rgba(40,90,30,.45);display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.vc:hover{transform:translateY(-6px);box-shadow:0 26px 46px -22px rgba(40,90,30,.55)}
+.vc-img{position:relative;aspect-ratio:4/3;overflow:hidden}
+.vc-img>img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.vc:hover .vc-img>img{transform:scale(1.08)}
+.vc-tag{position:absolute;left:12px;top:12px;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);font-weight:800;font-size:14px;color:#1d3b22;box-shadow:0 6px 16px -6px rgba(0,0,0,.35)}
+.vc-body{padding:18px 20px 20px}
+.vc-body b{display:block;font-family:var(--head);font-size:19px;margin-bottom:6px}
+.vc-body p{font-size:15.5px;color:var(--ink-2);line-height:1.5}
+.vc-line .vc-img>img{filter:blur(2px) saturate(1.2);transform:scale(1.08)}
+.vc-line .vc-img::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(46,125,50,.55),rgba(245,158,11,.35))}
+.vp-grid{position:absolute;inset:50px 10px 10px;z-index:1;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;align-content:center}
+.vp{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 6px 14px -6px rgba(0,0,0,.5);animation:vpBob 3.6s ease-in-out infinite;animation-delay:var(--d);transition:transform .2s}
+.vp img{width:100%;height:100%;object-fit:cover}
+.vp span{position:absolute;inset:auto 0 0;font-size:8.5px;font-weight:700;line-height:1.1;padding:3px 2px;background:rgba(255,255,255,.9);color:#1d3b22;text-align:center;opacity:0;transition:opacity .2s}
+.vp:hover{transform:scale(1.15)!important;z-index:2;animation-play-state:paused}
+.vp:hover span{opacity:1}
+@keyframes vpBob{50%{transform:translateY(-4px)}}
+@media (max-width:1100px){.veg2-grid{grid-template-columns:repeat(2,1fr)}.veg2-head{flex-direction:column;align-items:flex-start}}
+@media (max-width:600px){
+  .veg2{padding:22px 16px;border-radius:24px}
+  .veg2-btns,.veg2-btns .btn{width:100%}
+  .veg2-grid{grid-template-columns:1fr;gap:14px}
+  .vc-img{aspect-ratio:16/9}
+  .vc-line .vc-img{aspect-ratio:4/3}
+  .vp span{opacity:1;font-size:8px}
+}
+@media (prefers-reduced-motion:reduce){.vp{animation:none}}
+
 /* horizontal scrollers */
 .hscroll{position:relative;min-width:0}
 .hscroll>.tabs,.hscroll>.chips,.hscroll>.prog-tabs{position:relative;scroll-behavior:smooth}
