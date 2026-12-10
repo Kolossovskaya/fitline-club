@@ -204,11 +204,18 @@ $("#healthGrid").onclick=e=>{const b=e.target.closest(".h-card");if(b)openHealth
 /* ---------- health quiz ---------- */
 const QS=["пищеварение","непереносимость продуктов","частые простуды","аллергия","усталость","концентрация и память","головные боли","нервы и настроение","сон","суставы и мышцы","кожа, волосы, ногти","высыпания на коже","усталость глаз","мало овощей","готовая еда","мало воды","много кофе","курение или алкоголь","вес","мало движения","возраст","лекарства"];
 const quiz={i:0,ans:[],done:false};
-function openQuiz(restart){
+function openQuiz(restart,intro){
   if(restart||!quiz.done&&quiz.i===0){quiz.i=0;quiz.ans=[];quiz.done=false}
   if(quiz.done) return showQuizResult();
   openModal(`<button class="close" data-close aria-label="Закрыть">×</button><div class="qz" id="qz"></div>`,true);
-  modal.classList.add("quiz-m"); renderQ(false);
+  modal.classList.add("quiz-m"); intro?quizIntro():renderQ(false);
+}
+function quizIntro(){
+  $("#qz").innerHTML=`<div class="qz-q qz-intro"><span class="qz-tag">FitLine-Club</span>
+   <div class="qz-ic">🩺</div><h3>Тест на здоровье</h3>
+   <p>Ответьте «да» или «нет» на простые вопросы — и получите персональные рекомендации на&nbsp;весь&nbsp;день.</p>
+   <div class="qz-chips"><span>⏱ 3 минуты</span><span>✅ 22 вопроса</span><span>🎁 Бесплатно</span></div>
+   <button class="qz-go" data-qstart>Пройти тест →</button></div>`;
 }
 function renderQ(back){
   const q=QUIZ[quiz.i], n=QUIZ.length, cur=quiz.ans[quiz.i];
@@ -287,6 +294,7 @@ document.addEventListener("click",e=>{
   const qa=e.target.closest("[data-qa]"); if(qa){quizAnswer(qa.dataset.qa);return}
   if(e.target.closest("[data-qback]")){if(quiz.i>0){quiz.i--;renderQ(true)}return}
   if(e.target.closest("[data-qrestart]")){openQuiz(true);return}
+  if(e.target.closest("[data-qstart]")){renderQ(false);return}
   if(e.target.closest("[data-qreg]")){open(REG_URL,"_blank","noopener");return}
   if(e.target.closest("[data-qall]")){["powercocktail","restorate",...quiz.last.extras].forEach(id=>{if(!list.includes(id))list.push(id)});syncList();toast("Рекомендации добавлены в список");return}
   const qs=e.target.closest("[data-qscheme]"); if(qs){openHealth(qs.dataset.qscheme);modal.insertAdjacentHTML("afterbegin",`<button class="back-res" data-quiz>← Вернуться к результату теста</button>`);return}
@@ -455,7 +463,7 @@ render(); showSys(0); showProg(0); renderAth(); renderRec(); syncList();
 function quizFromLink(){
   if(location.hash==="#test"){
     document.getElementById("qb")?.scrollIntoView({behavior:"instant",block:"center"});
-    setTimeout(()=>openQuiz(true),300);
+    setTimeout(()=>openQuiz(true,true),300);
   }
 }
 quizFromLink(); addEventListener("hashchange",quizFromLink);

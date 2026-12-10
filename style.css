@@ -506,6 +506,14 @@ footer a:hover{color:#fff}
 .qz-ans .yes:hover,.qz-ans .yes.sel{border-color:#c8102e;background:#c8102e;color:#fff}
 .qz-ans .no:hover,.qz-ans .no.sel{border-color:#2e7d32;background:#2e7d32;color:#fff}
 .qz-ans .age:hover,.qz-ans .age.sel{border-color:var(--red);background:var(--red-soft);color:var(--red)}
+.qz-intro p{font-size:19px;line-height:1.5;color:var(--ink-2);max-width:460px;margin:12px 0 0}
+.qz-intro h3{font-size:clamp(28px,4.2vw,36px)}
+.qz-tag{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:18px}
+.qz-chips{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+.qz-chips span{background:#f6f3ee;border-radius:99px;padding:8px 16px;font-size:16px;font-weight:600}
+.qz-go{margin-top:30px;background:linear-gradient(135deg,#e2334f,#c8102e);color:#fff;font-family:var(--head);font-size:21px;font-weight:800;padding:18px 44px;border-radius:99px;box-shadow:0 12px 28px rgba(200,16,46,.3);transition:transform .15s,box-shadow .2s;animation:qzPulse 2.4s ease-in-out infinite}
+.qz-go:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(200,16,46,.38)}
+@keyframes qzPulse{0%,100%{box-shadow:0 12px 28px rgba(200,16,46,.3)}50%{box-shadow:0 12px 28px rgba(200,16,46,.3),0 0 0 10px rgba(200,16,46,.1)}}
 .qz-back{align-self:flex-start;margin-top:22px;font-size:17px;color:var(--ink-2);font-weight:600;padding:8px 4px}
 .qz-back:hover{color:var(--red)}
 .qz-back[hidden]{display:none}
