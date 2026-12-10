@@ -53,7 +53,7 @@ function card(p){
   const inL=list.includes(p.id);
   const tags=[...p.diet].map(d=>`<i>${{v:"Vegan",g:"GF",l:"LF"}[d]}</i>`).join("");
   return `<article class="p-card" data-open="${p.id}" tabindex="0" role="button" aria-label="${esc(p.name)}">
-    <div class="img"><img src="img/${p.id}.jpg" alt="${esc(p.name)}" loading="lazy"></div>
+    <div class="img">${p.badge?`<b class="p-badge${p.badge==="Лимитировано"?" lim":""}">${p.badge}</b>`:""}<img src="img/${p.id}.jpg" alt="${esc(p.name)}" loading="lazy"></div>
     <div class="body"><span class="cat">${CATS[p.cats[0]]}</span><h3>${esc(p.name)}</h3><p>${esc(p.tag)}</p>
     <div class="row"><div class="diet-tags">${tags}</div><button class="add ${inL?"in":""}" data-add="${p.id}" aria-label="В список">${inL?"✓":"＋"}</button></div></div></article>`;
 }
