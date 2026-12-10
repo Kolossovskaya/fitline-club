@@ -450,3 +450,12 @@ const rvObs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){e
 document.querySelectorAll(".rv,.ntc,.study").forEach(el=>rvObs.observe(el));
 
 render(); showSys(0); showProg(0); renderAth(); renderRec(); syncList();
+
+/* прямая ссылка на тест: fitline-club.asia/test или /#test */
+function quizFromLink(){
+  if(location.hash==="#test"){
+    document.getElementById("qb")?.scrollIntoView({behavior:"instant",block:"center"});
+    setTimeout(()=>openQuiz(true),300);
+  }
+}
+quizFromLink(); addEventListener("hashchange",quizFromLink);
