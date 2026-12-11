@@ -345,6 +345,14 @@ header.scrolled{border-color:var(--line)}
 .play{position:absolute;inset:0;display:grid;place-items:center;width:100%}
 .play span{width:92px;height:92px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 0 0 14px rgba(200,16,46,.25);transition:transform .25s}
 .video-box:hover .play span{transform:scale(1.08)}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px}
+.vid{display:flex;flex-direction:column;gap:8px}
+.vid .video-box{cursor:pointer;border-radius:22px;margin-bottom:10px}
+.vid-k{font-size:13px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.05em}
+.vid h3{font-size:22px;line-height:1.3}
+.vid p{color:var(--ink-2);margin:0}
+.vid-note{font-size:13px;color:var(--ink-2);opacity:.8}
+.vid .link{margin-top:4px}
 .video-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px;color:var(--ink-2)}
 
 /* faq */

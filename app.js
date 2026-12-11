@@ -443,7 +443,7 @@ new IntersectionObserver(es=>orbitVisible=es[0].isIntersecting).observe(orbit);
 })(performance.now());
 
 /* ---------- video ---------- */
-$("#playBtn").onclick=()=>{$("#videoBox").innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/GmEKKDF1YJ8?autoplay=1&rel=0" title="Бизнес-презентация PM-International" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`};
+document.querySelectorAll(".video-box[data-yt]").forEach(b=>b.onclick=()=>{if(b.querySelector("iframe"))return;const s=b.dataset.start?`&start=${b.dataset.start}`:"";b.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0${s}" title="${b.dataset.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`});
 
 /* ---------- nav ---------- */
 $("#burger").onclick=()=>$("#menu").classList.toggle("open");
