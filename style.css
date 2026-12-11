@@ -627,7 +627,7 @@ footer a:hover{color:#fff}
 }
 
 /* ===== premium quiz banner ===== */
-.qb{position:relative;overflow:hidden;isolation:isolate;margin-top:0;border-radius:26px;padding:26px 34px;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;color:#fff;
+.qb{position:relative;overflow:hidden;isolation:isolate;margin-top:0;border-radius:26px;padding:26px 34px 24px;display:grid;grid-template-columns:1fr;gap:18px;align-items:center;color:#fff;
  background:radial-gradient(120% 140% at 0% 0%,#5a0716 0%,#25070d 45%,#0d0a0f 100%);box-shadow:0 40px 80px -40px rgba(120,8,28,.75),inset 0 0 0 1px rgba(255,255,255,.07)}
 .qb::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.2px);background-size:22px 22px;mask-image:radial-gradient(70% 80% at 80% 50%,#000,transparent)}
 .qb::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;z-index:-1;background:conic-gradient(from var(--qbA,0deg),transparent 0 60%,#ffd76a 72%,#ff5c74 80%,transparent 92%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:qbBorder 6s linear infinite}
@@ -669,9 +669,6 @@ footer a:hover{color:#fff}
 @keyframes qbBreath{50%{box-shadow:0 22px 54px -10px rgba(255,190,60,.85),inset 0 1px 0 rgba(255,255,255,.7)}}
 .qb-note{display:block;font-size:13.5px;line-height:1.35;color:rgba(255,255,255,.7)}
 /* gauge */
-.qb-r{position:relative;width:410px;height:262px}
-.qb-r .qg{position:absolute;right:0;top:6px;z-index:2}
-.qb-r .qr-mini{position:absolute;left:0;bottom:0;z-index:1}
 .qg{--R:64px;position:relative;flex:none;width:146px;height:146px}
 .qg-halo{position:absolute;inset:30px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,127,.45),transparent 70%);animation:qbHalo 3s ease-in-out infinite}
 @keyframes qbHalo{50%{transform:scale(1.15);opacity:.6}}
@@ -738,6 +735,36 @@ footer a:hover{color:#fff}
   .qo{width:26px;height:26px;margin:-13px;font-size:13px;border-radius:8px;transform:rotate(var(--a)) translate(var(--R)) rotate(calc(-1*var(--a)))}
   .qo.lit{transform:rotate(var(--a)) translate(var(--R)) rotate(calc(-1*var(--a))) scale(1.1)}
   .qg-c b{font-size:28px}.qg-c span{font-size:9.5px;margin-top:2px}.qg-ok span{display:none}
+}
+/* компоновка: список · круг · кнопка в ряд, результат — широкая полоса */
+.qb h3{margin:12px 0 14px}
+.qb-mid{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:34px}
+.qb-mid .qb-get{margin:0}
+.qb-mid .qg{margin:0 6px}
+.qb-mid .qb-act{flex-direction:column;align-items:center;gap:10px;justify-self:end}
+.qb-mid .qb-note br{display:none}
+.qb .qr-mini{width:auto;display:grid;grid-template-columns:auto repeat(3,1fr) auto;align-items:center;gap:26px;padding:14px 22px}
+.qb .qm-h{flex-direction:column;align-items:flex-start;gap:6px;margin:0}
+.qb .qm-row{margin:0}
+.qb .qm-f{margin:0;padding:0 0 0 22px;border-top:0;border-left:1px solid rgba(255,255,255,.1)}
+.qb.done .qr-mini{transform:none}
+@media (max-width:1100px){.qb-mid{grid-template-columns:auto auto}.qb-mid .qb-act{grid-column:1/-1;justify-self:start;flex-direction:row;align-items:center}}
+@media (max-width:760px){
+  .qb .qr-mini{grid-template-columns:repeat(3,1fr);gap:12px;padding:12px 14px}
+  .qb .qm-h{grid-column:1/-1;flex-direction:row;justify-content:space-between;width:100%;align-items:center}
+  .qb .qm-f{grid-column:1/-1;padding:10px 0 0;border-left:0;border-top:1px solid rgba(255,255,255,.1)}
+  .qb .qm-row{gap:7px}.qb .qm-row>i{width:24px;height:24px;font-size:12px;border-radius:8px}
+  .qb .qm-row p{flex-direction:column;gap:1px;font-size:11.5px}
+}
+@media (max-width:600px){
+  .qb-mid{grid-template-columns:1fr auto;gap:10px}
+  .qb-mid .qg{--R:44px;width:104px;height:104px;margin:0 2px 0 0}
+  .qb-mid .qg-c b{font-size:24px}.qb-mid .qg-c span{font-size:8.5px;margin-top:1px}.qb-mid .qg-ok span{display:none}
+  .qb-mid .qo{width:22px;height:22px;margin:-11px;font-size:11px;border-radius:7px}
+  .qb-mid .qg-halo{inset:22px}
+  .qb-mid .qb-act{flex-direction:column;align-items:stretch;width:100%;margin-top:6px}
+  .qb-mid .qb-cta{font-size:16px;gap:8px;padding:12px 12px 12px 20px}.qb-mid .qb-cta i{width:38px;height:38px}
+  .qb .qr-mini{order:0}
 }
 @media (prefers-reduced-motion:reduce){.qb *,.qb::after{animation:none!important}}
 
