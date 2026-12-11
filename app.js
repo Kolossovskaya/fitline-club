@@ -171,7 +171,10 @@ function openRec(id){
 $("#recGrid").onclick=e=>{const b=e.target.closest(".rec");if(b)openRec(b.dataset.rec)};
 document.querySelector("[data-recipes-veg]").onclick=()=>{showLife("recipes");recF="Вегетарианские";renderRec();goTo("#lifestyle")};
 $("#woGrid").innerHTML=WORKOUTS.map(([ic,t,c,m])=>`<a class="wo" href="${off("/workouts")}" target="_blank" rel="noopener"><div class="top"><span class="ic">${ic}</span><span class="min">${m} мин</span></div><b>${t}</b><span>${c}</span></a>`).join("");
-$("#blogGrid").innerHTML=BLOG.map(([c,t])=>`<a class="post" href="${off("/blogs")}" target="_blank" rel="noopener"><span>${c}</span><b>${t}</b><em>Читать на fitline.com ↗</em></a>`).join("");
+$("#blogGrid").innerHTML=BLOG.map(([c,t,a])=>a?`<button class="post post-in" data-art="${a}"><span>${c}</span><b>${t}</b><em>Читать статью →</em></button>`:`<a class="post" href="${off("/blogs")}" target="_blank" rel="noopener"><span>${c}</span><b>${t}</b><em>Читать на fitline.com ↗</em></a>`).join("");
+function openArt(id){const a=ARTICLES[id];if(!a)return;const p=a.prod&&byId[a.prod];
+  openModal(`<button class="close" data-close aria-label="Закрыть">×</button><article class="art"><span class="eyebrow">${a.cat}</span><h3>${a.title}</h3><p class="art-lead">${a.lead}</p>${a.body}
+  ${p?`<button class="art-prod" data-open="${p.id}"><img src="img/${p.id}.jpg" alt=""><div><b>FitLine ${esc(p.name)}</b><span>${esc(p.tag)}</span></div><i>Подробнее →</i></button>`:""}</article>`,true);}
 
 /* ---------- health ---------- */
 /* мягкие переносы: длинное слово переносится по слогам и с дефисом, только если не помещается */
@@ -394,6 +397,7 @@ document.addEventListener("click",e=>{
   const rm=e.target.closest("[data-rm]"); if(rm){toggle(rm.dataset.rm);return}
   const pr=e.target.closest("[data-prog]"); if(pr){showProg(+pr.dataset.prog)}
   if(e.target.closest("[data-close]")){closeAll();return}
+  const ar=e.target.closest("[data-art]"); if(ar){openArt(ar.dataset.art);return}
   const op=e.target.closest("[data-open]"); if(op){openP(op.dataset.open)}
 });
 
