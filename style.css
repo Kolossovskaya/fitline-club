@@ -117,6 +117,7 @@ header.scrolled{border-color:var(--line)}
 .q-card{background:var(--alt);border-radius:var(--radius);padding:28px 24px}
 .q-ic{font-size:30px;margin-bottom:14px}
 .q-logo img{width:72px;height:auto;display:block}
+.q-logo img[src$='gmp.svg']{width:84px}
 .q-k{font-size:13px;font-weight:700;color:var(--red)}
 .q-card h3{font-size:18px;margin:6px 0 10px}
 .q-card p{font-size:15px;color:var(--ink-2)}
