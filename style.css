@@ -1093,3 +1093,5 @@ footer a:hover{color:#fff}
   .m-body{padding:24px 20px 30px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}.bar i{width:var(--w)!important}.sb i{height:var(--h)!important}}
+.qb .qr-mini .qb-note{white-space:nowrap}
+@media (max-width:760px){.qb .qm-f{grid-column:1/-1}.qb .qr-mini .qb-note{grid-column:1/-1;padding-top:0;border-top:0}}
