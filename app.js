@@ -49,13 +49,15 @@ function setDiet(d){
   $("#diets").querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c.dataset.d===d));
   render(); goTo("#catalog");
 }
+const fmtPrice=id=>PRICES[id].toLocaleString("ru-RU").replace(/\s/g," ")+" ₸";
+const priceTag=id=>PRICES[id]?`<b class="price">${fmtPrice(id)}</b>`:`<span class="price none">цену уточняйте</span>`;
 function card(p){
   const inL=list.includes(p.id);
   const tags=[...p.diet].map(d=>`<i>${{v:"Vegan",g:"GF",l:"LF"}[d]}</i>`).join("");
   return `<article class="p-card" data-open="${p.id}" tabindex="0" role="button" aria-label="${esc(p.name)}">
     <div class="img">${p.badge?`<b class="p-badge${p.badge==="Лимитировано"?" lim":""}">${p.badge}</b>`:""}<img src="img/${p.id}.jpg" alt="${esc(p.name)}" loading="lazy"></div>
     <div class="body"><span class="cat">${CATS[p.cats[0]]}</span><h3>${esc(p.name)}</h3><p>${esc(p.tag)}</p>
-    <div class="row"><div class="diet-tags">${tags}</div><button class="add ${inL?"in":""}" data-add="${p.id}" aria-label="В список">${inL?"✓":"＋"}</button></div></div></article>`;
+    <div class="row"><div class="diet-tags">${tags}</div>${priceTag(p.id)}</div></div></article>`;
 }
 function render(){
   const res=P.filter(p=>(curCat==="all"||p.cats.includes(curCat))
@@ -79,7 +81,7 @@ function openP(id){
   const inL=list.includes(id);
   openModal(`<button class="close" data-close aria-label="Закрыть">×</button>
    <div class="m-img"><img src="img/${p.id}.jpg" alt="${esc(p.name)}"></div>
-   <div class="m-body"><span class="eyebrow">${p.cats.map(c=>CATS[c]).join(" · ")}</span><h3>FitLine ${esc(p.name)}</h3><p class="tag">${esc(p.tag)}</p>
+   <div class="m-body"><span class="eyebrow">${p.cats.map(c=>CATS[c]).join(" · ")}</span><h3>FitLine ${esc(p.name)}</h3><p class="tag">${esc(p.tag)}</p>${PRICES[p.id]?`<p class="m-price">${fmtPrice(p.id)} <small>розничная цена</small></p>`:""}
    ${p.diet?`<div class="diet-tags" style="margin-bottom:6px">${[...p.diet].map(d=>`<i>${DIETS[d]}</i>`).join("")}</div>`:""}
    <h4>Для чего</h4><ul>${p.ben.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>
    <h4>Состав</h4><p style="font-size:15px;color:var(--ink-2)">${esc(p.comp)}</p>

@@ -1148,3 +1148,8 @@ footer a:hover{color:#fff}
   .hero-deco i:nth-child(3){display:none}
 }
 @media (max-width:420px){.hero-eb{font-size:11.5px;white-space:nowrap;padding:6px 12px 6px 10px;gap:7px;margin-bottom:16px}}
+/* Цены на карточках */
+.p-card .price{font-size:18px;font-weight:800;color:var(--ink);white-space:nowrap}
+.p-card .price.none{font-size:13px;font-weight:600;color:var(--ink-2)}
+.m-price{font-size:24px;font-weight:800;margin:4px 0 10px}
+.m-price small{font-size:13px;font-weight:600;color:var(--ink-2);margin-left:6px}

@@ -746,3 +746,6 @@ const QUIZ_BASICS = [
  ["😊","Берегите нервы","Общение с близкими, хобби, прогулки на природе."],
  ["🩺","Проверяйтесь","Раз в год — анализы и осмотр у врача, после 40 лет — обязательно."]
 ];
+
+// Розничные цены FitLine Казахстан, ₸ (fitline.com/kz, декабрь 2026)
+const PRICES={activize:22950,basics:44880,powercocktail:68850,restorate:18870,omega:25500,lutein:25500,q10:30600,gen50:67830,proshape:38250,beauty:35700,ib5:19380,junior:24480,zellschutz:30600,gelenk:45390,ddrink:24480,munogen:40290,cbalance:28050,serum:30600,skin4ever:40800,heartduo:47430,proshape1:26520,actea:22950,ultimate:51000,cleansing:18870,tonic:18870};
