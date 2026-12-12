@@ -1148,8 +1148,17 @@ footer a:hover{color:#fff}
   .hero-deco i:nth-child(3){display:none}
 }
 @media (max-width:420px){.hero-eb{font-size:11.5px;white-space:nowrap;padding:6px 12px 6px 10px;gap:7px;margin-bottom:16px}}
-/* Цены на карточках */
-.p-card .price{font-size:18px;font-weight:800;color:var(--ink);white-space:nowrap}
-.p-card .price.none{font-size:13px;font-weight:600;color:var(--ink-2)}
-.m-price{font-size:24px;font-weight:800;margin:4px 0 10px}
-.m-price small{font-size:13px;font-weight:600;color:var(--ink-2);margin-left:6px}
+/* Цены на карточках — как в магазине FitLine */
+.kzp{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:6px}
+.kzp-main{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.kzp-main b{font-size:22px;font-weight:600;color:var(--ink);letter-spacing:-.01em;white-space:nowrap}
+.kzp-main sup{font-size:.55em;vertical-align:.75em;margin-left:1px}
+.kzp-main small{font-size:.6em;font-weight:600;vertical-align:.6em}
+.kzp-pt{font-size:22px;font-weight:600;color:#0b5394;display:inline-flex;align-items:center;gap:3px}
+.kzp-pt i{font-style:normal;font-size:11px;font-weight:800;color:#fff;background:#0b5394;width:18px;height:18px;border-radius:50%;display:grid;place-items:center}
+.kzp-rt{font-size:11.5px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:#2f5fb3;background:#e3ecfb;padding:4px 10px;border-radius:999px}
+.kzp-unit{font-size:12px;color:var(--ink-2)}
+.kzp-none{font-size:14px;font-weight:600;color:var(--ink-2)}
+.p-card .row:has(.diet-tags:empty){display:none}
+.m-pr{margin:6px 0 12px}
+.m-pr .kzp-main b,.m-pr .kzp-pt{font-size:26px}

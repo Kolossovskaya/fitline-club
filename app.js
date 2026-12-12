@@ -49,15 +49,16 @@ function setDiet(d){
   $("#diets").querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c.dataset.d===d));
   render(); goTo("#catalog");
 }
-const fmtPrice=id=>PRICES[id].toLocaleString("ru-RU").replace(/\s/g," ")+" ₸";
-const priceTag=id=>PRICES[id]?`<b class="price">${fmtPrice(id)}</b>`:`<span class="price none">цену уточняйте</span>`;
+const fmt=n=>n.toLocaleString("ru-RU").replace(/\s/g,"\u00a0");
+const priceBox=id=>{const q=PRICES[id]; if(!q) return `<div class="kzp"><span class="kzp-none">Цену уточняйте</span></div>`;
+  return `<div class="kzp"><div class="kzp-main"><b>${fmt(q[0])}<sup>00</sup> <small>₸</small></b><span class="kzp-pt">${q[1]}<i>P</i></span></div><span class="kzp-rt">Розничная цена: ${fmt(q[2])} ₸</span><span class="kzp-unit">${q[3]}</span></div>`};
 function card(p){
   const inL=list.includes(p.id);
   const tags=[...p.diet].map(d=>`<i>${{v:"Vegan",g:"GF",l:"LF"}[d]}</i>`).join("");
   return `<article class="p-card" data-open="${p.id}" tabindex="0" role="button" aria-label="${esc(p.name)}">
     <div class="img">${p.badge?`<b class="p-badge${p.badge==="Лимитировано"?" lim":""}">${p.badge}</b>`:""}<img src="img/${p.id}.jpg" alt="${esc(p.name)}" loading="lazy"></div>
     <div class="body"><span class="cat">${CATS[p.cats[0]]}</span><h3>${esc(p.name)}</h3><p>${esc(p.tag)}</p>
-    <div class="row"><div class="diet-tags">${tags}</div>${priceTag(p.id)}</div></div></article>`;
+    ${priceBox(p.id)}<div class="row"><div class="diet-tags">${tags}</div></div></div></article>`;
 }
 function render(){
   const res=P.filter(p=>(curCat==="all"||p.cats.includes(curCat))
@@ -81,7 +82,7 @@ function openP(id){
   const inL=list.includes(id);
   openModal(`<button class="close" data-close aria-label="Закрыть">×</button>
    <div class="m-img"><img src="img/${p.id}.jpg" alt="${esc(p.name)}"></div>
-   <div class="m-body"><span class="eyebrow">${p.cats.map(c=>CATS[c]).join(" · ")}</span><h3>FitLine ${esc(p.name)}</h3><p class="tag">${esc(p.tag)}</p>${PRICES[p.id]?`<p class="m-price">${fmtPrice(p.id)} <small>розничная цена</small></p>`:""}
+   <div class="m-body"><span class="eyebrow">${p.cats.map(c=>CATS[c]).join(" · ")}</span><h3>FitLine ${esc(p.name)}</h3><p class="tag">${esc(p.tag)}</p><div class="m-pr">${priceBox(p.id)}</div>
    ${p.diet?`<div class="diet-tags" style="margin-bottom:6px">${[...p.diet].map(d=>`<i>${DIETS[d]}</i>`).join("")}</div>`:""}
    <h4>Для чего</h4><ul>${p.ben.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>
    <h4>Состав</h4><p style="font-size:15px;color:var(--ink-2)">${esc(p.comp)}</p>
@@ -187,7 +188,7 @@ renderHealth("");
 $("#healthQ").oninput=e=>renderHealth(e.target.value.trim().toLowerCase());
 const prName=id=>id==="hd"?"Heart DUO":"FitLine "+byId[id].name;
 const prImg=id=>id==="hd"?`<span class="pi duo"><img src="img/omega.jpg" alt=""><img src="img/q10.jpg" alt=""></span>`:`<span class="pi"><img src="img/${id}.jpg" alt=""></span>`;
-const prRow=([id,dose])=>`<div class="pr">${prImg(id)}<div><b>${prName(id)}${id==="hd"?" <small style=\"font-weight:500;color:var(--muted)\">(Омега 3+E + Q10)</small>":""}</b><span>${dose}</span></div></div>`;
+const prRow=([id,dose])=>`<div class="kzp">${prImg(id)}<div><b>${prName(id)}${id==="hd"?" <small style=\"font-weight:500;color:var(--muted)\">(Омега 3+E + Q10)</small>":""}</b><span>${dose}</span></div></div>`;
 function healthProducts(h){return [...new Set([...h.am,...h.noon,...h.pm,...(h.extra||[])].flatMap(([id])=>id==="hd"?["omega","q10"]:[id]))]}
 function openHealth(id){
   const h=HEALTH.find(x=>x.id===id);
