@@ -122,3 +122,23 @@ a.card:hover{border-color:var(--line2);background:var(--panel2)}
 @media (max-width:520px){
   .cards,.cards.c3,.cards.c2{grid-template-columns:1fr}
 }
+
+/* экран входа */
+body.locked .side,body.locked main{display:none}
+.lock{position:fixed;inset:0;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 50% 30%,#1a1f2c,#0d0f13 70%)}
+.lock[hidden]{display:none}
+.lock-box{width:100%;max-width:360px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:30px 26px;display:flex;flex-direction:column;gap:12px;text-align:center;box-shadow:0 30px 80px -30px #000}
+.lock-box .logo{width:48px;height:48px;border-radius:14px;background:var(--brand);display:grid;place-items:center;font-weight:800;font-style:italic;font-size:22px;color:#fff;margin:0 auto 4px}
+.lock-box h1{font-size:19px;font-weight:800}
+.lock-box p{font-size:13px;color:var(--muted);margin-top:-6px}
+.lock-box input[type=password]{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line2);border-radius:11px;padding:12px 14px;outline:0}
+.lock-box input[type=password]:focus{border-color:var(--blue)}
+.lock-rem{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2);justify-content:flex-start;cursor:pointer}
+.lock-rem input{accent-color:var(--blue)}
+.lock-btn{background:var(--blue);color:#fff;font-weight:700;border-radius:11px;padding:12px}
+.lock-btn:hover{background:#5a7cf5}
+.lock-btn:disabled{opacity:.6}
+.lock-err{min-height:18px;font-size:13px;color:var(--red)}
+.lock-box a{font-size:13px;color:var(--muted)}
+.lock-box a:hover{color:var(--ink)}
+.logout{margin-top:8px;width:100%}

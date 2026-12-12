@@ -300,5 +300,34 @@ function render() {
 addEventListener("hashchange", () => { render(); scrollTo(0, 0); $("#side").classList.remove("open"); });
 $("#refresh").onclick = loadAll;
 $("#burger").onclick = () => $("#side").classList.toggle("open");
-render(); loadAll();
-setInterval(loadAll, 5 * 60 * 1000);
+
+/* ---------- вход по паролю ----------
+   В коде хранится только отпечаток пароля (PBKDF2-SHA-256), не сам пароль.
+   Новый отпечаток: откройте tools/admin-password.html у себя на компьютере. */
+const PASS_HASH = "5122e496460b74e475b7b55162f1881aa974284484c1c73f42c82ad2df5b3dd2";
+const PASS_SALT = "fitline-club-admin";
+const KEY = "fl-admin";
+async function hashPass(pw) {
+  const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveBits"]);
+  const b = await crypto.subtle.deriveBits({ name: "PBKDF2", salt: new TextEncoder().encode(PASS_SALT), iterations: 200000, hash: "SHA-256" }, k, 256);
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
+}
+let started = false;
+function start() {
+  document.body.classList.remove("locked"); $("#lock").hidden = true;
+  if (started) return; started = true;
+  render(); loadAll(); setInterval(loadAll, 5 * 60 * 1000);
+}
+$("#lockForm").onsubmit = async e => {
+  e.preventDefault();
+  const btn = $("#lockBtn"), err = $("#lockErr"), pw = $("#lockPass").value;
+  btn.disabled = true; btn.textContent = "Проверяю…"; err.textContent = "";
+  const h = await hashPass(pw);
+  btn.disabled = false; btn.textContent = "Войти";
+  if (h !== PASS_HASH) { err.textContent = "Неверный пароль"; $("#lockPass").select(); return; }
+  ($("#lockRemember").checked ? localStorage : sessionStorage).setItem(KEY, h);
+  $("#lockPass").value = ""; start();
+};
+$("#logout").onclick = () => { localStorage.removeItem(KEY); sessionStorage.removeItem(KEY); location.reload(); };
+if ((localStorage.getItem(KEY) || sessionStorage.getItem(KEY)) === PASS_HASH) start();
+else { $("#lockPass").focus(); render(); }

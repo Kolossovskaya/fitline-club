@@ -9,9 +9,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="admin.css?v=1">
+<link rel="stylesheet" href="admin.css?v=2">
 </head>
-<body>
+<body class="locked">
+<div class="lock" id="lock">
+  <form class="lock-box" id="lockForm" autocomplete="on">
+    <span class="logo">F</span>
+    <h1>Платформа FitLine-Club</h1>
+    <p>Вход только для администратора</p>
+    <input type="text" name="username" value="admin" autocomplete="username" hidden>
+    <input type="password" id="lockPass" name="password" placeholder="Пароль" autocomplete="current-password" required>
+    <label class="lock-rem"><input type="checkbox" id="lockRemember"> Запомнить на этом устройстве</label>
+    <button class="lock-btn" id="lockBtn">Войти</button>
+    <span class="lock-err" id="lockErr" role="alert"></span>
+    <a href="../">← Вернуться на сайт</a>
+  </form>
+</div>
 <aside class="side" id="side">
   <a class="brand" href="#overview"><span class="logo">F</span><span><small>FitLine-Club</small><b>Платформа</b></span></a>
   <nav id="nav">
@@ -31,6 +44,7 @@
     <a href="#config" data-ic="gear">Конфигурация</a>
   </nav>
   <a class="to-site" href="../" target="_blank" rel="noopener">↗ Открыть сайт</a>
+  <button class="to-site logout" id="logout">Выйти</button>
 </aside>
 
 <main>
@@ -46,6 +60,6 @@
 </main>
 
 <script src="../data.js?v=81"></script>
-<script src="admin.js?v=1"></script>
+<script src="admin.js?v=2"></script>
 </body>
 </html>
