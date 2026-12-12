@@ -35,6 +35,9 @@ document.querySelectorAll("[data-ic]").forEach(a => {
 });
 
 /* ---------- форматирование ---------- */
+const LIM = 1073741824;
+const pctLim = n => { const v = n / LIM * 100; return (v < 1 ? v.toFixed(2) : v.toFixed(1)).replace(".", ",") + " %"; };
+const limBar = n => `<div class="bar"><i style="width:${Math.max(1, n / LIM * 100)}%"></i></div>`;
 const fmtB = n => n == null ? "—" : n >= 1048576 ? (n / 1048576).toFixed(1).replace(".", ",") + " МБ" : n >= 1024 ? Math.round(n / 1024) + " КБ" : n + " Б";
 const fmtMs = n => n == null ? "—" : n >= 1000 ? (n / 1000).toFixed(1).replace(".", ",") + " с" : Math.round(n) + " мс";
 const dt = s => s ? new Date(s) : null;
@@ -127,7 +130,7 @@ V.overview = () => {
       card("Доступность", L?.code === 200 ? "работает" : "недоступен", "fitline-club.asia · ответ " + (L?.code || "—"), g1[0], "#monitor") +
       card("Скорость главной", fmtMs(L?.ms), "сейчас, из вашего браузера", g1[1], "#site") +
       card("Сертификат HTTPS", c?.ok ? c.days_left + " дн." : "—", c?.ok ? "до " + c.until + " · " + c.issuer : "ждёт первой проверки", g1[2], "#security") +
-      card("Размер сайта", fmtB(S.latest?.disk.total), S.latest ? S.latest.disk.files + " файлов опубликовано" : "ждёт первой проверки", g1[3], "#site")) +
+      card("Объём сайта", S.latest ? fmtB(S.latest.disk.total) + " из 1 ГБ" : "—", S.latest ? "занято " + pctLim(S.latest.disk.total) + " · свободно " + fmtB(LIM - S.latest.disk.total) : "ждёт первой проверки", g1[3], "#site", S.latest ? limBar(S.latest.disk.total) : "")) +
     grp("Публикации и бэкапы", g2, "#deploys",
       card("Последняя публикация", d ? fmtT(d.created_at) : "—", d ? esc((d.display_title || "").slice(0, 46)) : "", g2[0], "#deploys") +
       card("Версий за 7 дней", commits7(), "изменений сайта на GitHub", "ok", "#deploys") +
@@ -172,7 +175,7 @@ V.site = () => {
   }
   const dk = S.latest?.disk; if (!dk) return tabs + `<div class="empty">Данные об объёме появятся после первой фоновой проверки.</div>`;
   const cols = ["#f5b544", "#6d8dff", "#a98bff", "#3ecf8e", "#7a8293"], ent = Object.entries(dk.cats), d24 = sizeDelta(24), d7 = sizeDelta(168);
-  return tabs + `<div class="cards">${card("Опубликовано", fmtB(dk.total), dk.files + " файлов")}${card("Прирост за 24 ч", d24 == null ? "—" : (d24 >= 0 ? "+" : "") + fmtB(Math.abs(d24)), "по ежечасным замерам")}${card("Прирост за 7 дней", d7 == null ? "—" : (d7 >= 0 ? "+" : "−") + fmtB(Math.abs(d7)), "")}${card("Лимит GitHub Pages", String(Math.round(dk.total / 1073741824 * 1000) / 10).replace(".", ",") + " %", "из 1 ГБ на сайт", dk.total < 8e8 ? "ok" : "warn", null, `<div class="bar"><i style="width:${Math.max(1, dk.total / 1073741824 * 100)}%"></i></div>`)}</div>
+  return tabs + `<div class="cards">${card("Опубликовано", fmtB(dk.total), dk.files + " файлов")}${card("Прирост за 24 ч", d24 == null ? "—" : (d24 >= 0 ? "+" : "") + fmtB(Math.abs(d24)), "по ежечасным замерам")}${card("Прирост за 7 дней", d7 == null ? "—" : (d7 >= 0 ? "+" : "−") + fmtB(Math.abs(d7)), "")}${card("Занято из 1 ГБ", pctLim(dk.total), fmtB(dk.total) + " из 1 ГБ · свободно " + fmtB(LIM - dk.total), dk.total < 8e8 ? "ok" : "warn", null, limBar(dk.total))}</div>
     <div class="panel" style="margin-top:16px"><h3>Из чего состоит сайт</h3><p class="sub">только опубликованные файлы · оригиналы фото и черновики лежат в Dropbox и на сайт не попадают</p>
     <div class="stack">${ent.map(([k, v], i) => `<i style="width:${100 * v / dk.total}%;background:${cols[i]}"></i>`).join("")}</div>
     <table class="tbl"><tr><th>Категория</th><th class="r">Размер</th><th class="r">Доля</th></tr>${ent.map(([k, v], i) => `<tr><td><span class="dot" style="background:${cols[i]}"></span>${k}</td><td class="r">${fmtB(v)}</td><td class="r">${(100 * v / dk.total).toFixed(1).replace(".", ",")} %</td></tr>`).join("")}</table></div>`;
