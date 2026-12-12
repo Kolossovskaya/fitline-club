@@ -1,0 +1,46 @@
+# FitLine-Club
+
+> Сайт независимого партнёра PM-International в Казахстане (Алматы). Каталог продуктов дополнительного питания FitLine (Германия, технология NTC®) на русском и казахском языках: состав, применение и цены в тенге. Консультация и регистрация партнёров — через WhatsApp +7 701 333 9 333.
+
+Чем сайт НЕ является: это не официальный сайт PM-International и не интернет-магазин — заказ оформляется через официальный магазин FitLine или партнёра. Продукты FitLine — не лекарства.
+
+## Каталог
+- [Все продукты FitLine с ценами в тенге](https://fitline-club.asia/products/)
+- [FitLine Activize Oxyplus](https://fitline-club.asia/products/activize/): Энергия, кислород и хорошее настроение на весь день.
+- [FitLine Basics](https://fitline-club.asia/products/basics/): Здоровый ЖКТ — основа хорошего самочувствия.
+- [FitLine PowerCocktail](https://fitline-club.asia/products/powercocktail/): Basics + Activize в одном пакетике.
+- [FitLine Restorate](https://fitline-club.asia/products/restorate/): Восстановление организма во время сна.
+- [FitLine Omega 3+E](https://fitline-club.asia/products/omega/): Омега-3 для мозга, сердца и сосудов.
+- [FitLine Lutein](https://fitline-club.asia/products/lutein/): Комплекс для глаз в мицеллированной жидкой форме.
+- [FitLine Isoflavon](https://fitline-club.asia/products/isoflavon/): Женский гормональный баланс и замедление старения.
+- [FitLine Q10 Plus](https://fitline-club.asia/products/q10/): «Свеча жизни» — энергия клеток и антиэйдж.
+- [FitLine Generation 50+](https://fitline-club.asia/products/gen50/): Специальные питательные вещества для зрелого возраста.
+- [FitLine ProShape Amino](https://fitline-club.asia/products/proshape/): 8 незаменимых аминокислот для нагрузок и восстановления.
+- [FitLine Beauty](https://fitline-club.asia/products/beauty/): Коллагеновые пептиды — красота изнутри.
+- [FitLine IB5](https://fitline-club.asia/products/ib5/): Спрей для иммунитета со 100% биоусвояемостью.
+- [FitLine PowerCocktail Junior](https://fitline-club.asia/products/junior/): Базовый комплекс для детей до 12 лет.
+- [FitLine Zellschutz (Antioxy)](https://fitline-club.asia/products/zellschutz/): Антиоксидантная защита клеток.
+- [FitLine Gelenk-Fit](https://fitline-club.asia/products/gelenk/): Хондропротекторы для подвижности суставов.
+- [FitLine med Active Gel](https://fitline-club.asia/products/activegel/): Гель с хондропротекторами для суставов.
+- [FitLine D-Drink](https://fitline-club.asia/products/ddrink/): Комплексное мягкое очищение организма.
+- [FitLine Pro B4 Yoghurt-Drink](https://fitline-club.asia/products/prob4/): Домашний пробиотический йогурт.
+- [FitLine Munogen](https://fitline-club.asia/products/munogen/): Комплекс для сосудов — выработка оксида азота (NO).
+- [FitLine C-Balance](https://fitline-club.asia/products/cbalance/): Поддержка нормального уровня сахара в крови.
+- [FitLine Skin Activize Serum](https://fitline-club.asia/products/serum/): Активирующая сыворотка — энергия для кожи.
+- [FitLine Skin 4ever](https://fitline-club.asia/products/skin4ever/): Крем 3 в 1: дневной, ночной и для кожи вокруг глаз.
+- [FitLine microSolve⁺ Heart Duo](https://fitline-club.asia/products/heartduo/): Омега-3 из микроводорослей + Q10 — для мозга и сердца.
+- [FitLine ProShape All-in-1](https://fitline-club.asia/products/proshape1/): Растительный белковый коктейль — полноценный приём пищи.
+- [FitLine Ac-Tea Punch](https://fitline-club.asia/products/actea/): Зимний согревающий напиток: энергия Activize со вкусом пунша.
+- [FitLine Ultimate Young](https://fitline-club.asia/products/ultimate/): 3-минутный лифтинг-эликсир — эффект до 6 часов.
+- [FitLine Cleansing Lotion](https://fitline-club.asia/products/cleansing/): Мягкое очищающее молочко для лица.
+- [FitLine Tonic](https://fitline-club.asia/products/tonic/): Освежающий тоник — подготовка кожи к уходу.
+- [FitLine Creatine+](https://fitline-club.asia/products/creatine/): Креатин + магний + NTC® — сила и мощность на тренировках.
+
+## Главное
+- [Главная: о FitLine, тест на здоровье, программы, частые вопросы](https://fitline-club.asia/)
+- [Казахская версия](https://fitline-club.asia/kk.html)
+- [Каталог на казахском](https://fitline-club.asia/kk/products/)
+
+## Контакты
+- WhatsApp: https://wa.me/77013339333
+- Регистрация партнёра PM-International: https://registration.pm-international.com/?TP=22638499&lang=ru&country=KZ

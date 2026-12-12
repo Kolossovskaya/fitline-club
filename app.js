@@ -52,12 +52,13 @@ function setDiet(d){
 const fmt=n=>n.toLocaleString("ru-RU").replace(/\s/g,"\u00a0");
 const priceBox=id=>{const q=PRICES[id]; if(!q) return `<div class="kzp"><span class="kzp-none">Цену уточняйте</span></div>`;
   return `<div class="kzp"><div class="kzp-main"><b>${fmt(q[0])}<sup>00</sup> <small>₸</small></b><span class="kzp-pt">${q[1]}<i>P</i></span></div><span class="kzp-rt">Розничная цена: ${fmt(q[2])} ₸</span><span class="kzp-unit">${q[3]}</span></div>`};
+const PROD=document.documentElement.lang==="kk"?"kk/products/":"products/";
 function card(p){
   const inL=list.includes(p.id);
   const tags=[...p.diet].map(d=>`<i>${{v:"Vegan",g:"GF",l:"LF"}[d]}</i>`).join("");
   return `<article class="p-card" data-open="${p.id}" tabindex="0" role="button" aria-label="${esc(p.name)}">
     <div class="img">${p.badge?`<b class="p-badge${p.badge==="Лимитировано"?" lim":""}">${p.badge}</b>`:""}<img src="img/${p.id}.jpg" alt="${esc(p.name)}" loading="lazy"></div>
-    <div class="body"><span class="cat">${CATS[p.cats[0]]}</span><h3>${esc(p.name)}</h3><p>${esc(p.tag)}</p>
+    <div class="body"><span class="cat">${CATS[p.cats[0]]}</span><h3><a class="p-link" href="${PROD}${p.id}/" tabindex="-1">${esc(p.name)}</a></h3><p>${esc(p.tag)}</p>
     ${priceBox(p.id)}<div class="row"><div class="diet-tags">${tags}</div></div></div></article>`;
 }
 function render(){
@@ -87,7 +88,7 @@ function openP(id){
    <h4>Для чего</h4><ul>${p.ben.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>
    <h4>Состав</h4><p style="font-size:15px;color:var(--ink-2)">${esc(p.comp)}</p>
    <h4>Применение</h4><div class="use">${esc(p.use)}</div>
-   <div class="m-actions"><button class="btn btn-primary" data-add="${p.id}">${inL?"✓ В списке":"＋ Добавить в список"}</button><a class="btn btn-ghost" href="${off("/products")}" target="_blank" rel="noopener">В магазин ↗</a></div></div>`);
+   <div class="m-actions"><button class="btn btn-primary" data-add="${p.id}">${inL?"✓ В списке":"＋ Добавить в список"}</button><a class="btn btn-ghost" href="${off("/products")}" target="_blank" rel="noopener">В магазин ↗</a><a class="btn btn-ghost" href="${PROD}${p.id}/">Страница продукта →</a></div></div>`);
 }
 function closeAll(){modal.classList.remove("on");drawer.classList.remove("on");overlay.classList.remove("on");document.body.style.overflow=""}
 overlay.onclick=closeAll;
@@ -401,7 +402,7 @@ document.addEventListener("click",e=>{
   const pr=e.target.closest("[data-prog]"); if(pr){showProg(+pr.dataset.prog)}
   if(e.target.closest("[data-close]")){closeAll();return}
   const ar=e.target.closest("[data-art]"); if(ar){openArt(ar.dataset.art);return}
-  const op=e.target.closest("[data-open]"); if(op){openP(op.dataset.open)}
+  const op=e.target.closest("[data-open]"); if(op){if(e.target.closest(".p-link")&&!(e.ctrlKey||e.metaKey||e.shiftKey))e.preventDefault();openP(op.dataset.open)}
 });
 
 /* ---------- horizontal scrollers: arrows, fades, wheel & drag ---------- */

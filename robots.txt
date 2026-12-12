@@ -1,0 +1,8 @@
+# FitLine-Club — fitline-club.asia
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /tools/
+Disallow: /test/
+
+Sitemap: https://fitline-club.asia/sitemap.xml

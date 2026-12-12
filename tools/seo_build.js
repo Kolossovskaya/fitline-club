@@ -1,0 +1,247 @@
+/* SEO-сборка сайта FitLine-Club.
+   node tools/seo_build.js   (вызывается автоматически в конце tools/i18n_build.py)
+
+   Из data.js / data.kk.js делает:
+     products/index.html, products/<id>/index.html          — русские страницы товаров
+     kk/products/index.html, kk/products/<id>/index.html    — казахские
+     sitemap.xml, robots.txt, llms.txt
+   и вставляет в index.html / kk.html блок <!--SEO-->…<!--/SEO-->
+   (canonical, hreflang, разметка Schema.org: WebSite, Organization, ItemList, FAQPage). */
+const fs = require("fs"), path = require("path"), vm = require("vm");
+const ROOT = path.join(__dirname, "..");
+const SITE = "https://fitline-club.asia";
+const rd = f => fs.readFileSync(path.join(ROOT, f), "utf8");
+const wr = (f, s) => { const p = path.join(ROOT, f); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, s); };
+function load(file) { const c = {}; vm.createContext(c); vm.runInContext(rd(file).replace(/^const /gm, "var "), c); return c; }
+const D = { ru: load("data.js"), kk: load("data.kk.js") };
+const V = (rd("index.html").match(/style\.css\?v=(\d+)/) || [])[1] || "1";
+const TODAY = new Date().toISOString().slice(0, 10);
+
+const esc = s => String(s ?? "").replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+const fmt = n => n.toLocaleString("ru-RU").replace(/\s/g, "\u00a0");
+const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
+const lc = s => s.charAt(0).toLowerCase() + s.slice(1);
+const cut = (s, n) => (s = s.replace(/\s+/g, " ")).length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…";
+
+/* ---------- тексты интерфейса ---------- */
+const T = {
+  ru: {
+    home: "Главная", catalog: "Каталог", lang: "ҚАЗ", langTitle: "Қазақ тілі",
+    titleP: n => `FitLine ${n} — цена в Казахстане, состав`,
+    descP: (p, q) => cut(`FitLine ${p.name}: ${lc(p.tag.replace(/\.$/, ""))}. ${q ? `Цена ${fmt(q[2])} ₸, для партнёров ${fmt(q[0])} ₸.` : ""} Состав и приём.`, 155),
+    priceMain: "цена для партнёров", retail: "Розничная цена", none: "Цену уточняйте", soon: "Скоро в Казахстане",
+    why: "Для чего", comp: "Состав", use: "Применение",
+    ask: "Спросить в WhatsApp", reg: "Стать партнёром", shop: "Официальный магазин ↗",
+    waText: n => `Здравствуйте! Пишу с сайта FitLine-Club. Интересует FitLine ${n}.`,
+    related: "Похожие продукты", all: "Все продукты FitLine", more: "Подробнее",
+    hubTitle: "Каталог FitLine в Казахстане — все продукты и цены в тенге",
+    hubShort: "Каталог FitLine — цены в тенге | FitLine-Club",
+    hubDesc: n => `Все ${n} продуктов FitLine (PM-International) с ценами в тенге: состав, применение, для кого подходит. Консультация независимого партнёра в Казахстане.`,
+    hubLead: "Продукты дополнительного питания FitLine из Германии с технологией NTC®. Нажмите на продукт — откроется страница с составом, применением и ценой.",
+    disc: "Продукты FitLine — продукты дополнительного питания и не являются лекарственными средствами. Перед применением, особенно при хронических заболеваниях, беременности и приёме лекарств, посоветуйтесь с врачом.",
+    partner: "Сайт независимого партнёра PM-International. FitLine® и PM-International® — товарные знаки PM-International AG.",
+    back: "← Весь каталог", call: "Позвонить",
+  },
+  kk: {
+    home: "Басты бет", catalog: "Каталог", lang: "РУС", langTitle: "Русский язык",
+    titleP: n => `FitLine ${n} — Қазақстандағы бағасы, құрамы`,
+    descP: (p, q) => cut(`FitLine ${p.name}: ${lc(p.tag.replace(/\.$/, ""))}. ${q ? `Бағасы ${fmt(q[2])} ₸, серіктестерге ${fmt(q[0])} ₸.` : ""} Құрамы және қолданылуы.`, 155),
+    priceMain: "серіктестерге арналған баға", retail: "Бөлшек сауда бағасы", none: "Бағасын нақтылаңыз", soon: "Жақында Қазақстанда",
+    why: "Не үшін", comp: "Құрамы", use: "Қолданылуы",
+    ask: "WhatsApp-та сұрау", reg: "Серіктес болу", shop: "Ресми дүкен ↗",
+    waText: n => `Сәлеметсіз бе! FitLine-Club сайтынан жазып отырмын. FitLine ${n} қызықтырады.`,
+    related: "Ұқсас өнімдер", all: "FitLine-дың барлық өнімдері", more: "Толығырақ",
+    hubTitle: "Қазақстандағы FitLine каталогы — барлық өнімдер және теңгедегі бағалар",
+    hubShort: "FitLine каталогы — теңгедегі бағалар | FitLine-Club",
+    hubDesc: n => `FitLine (PM-International) өнімдерінің барлығы — ${n} өнім, теңгедегі бағалары: құрамы, қолданылуы, кімге қолайлы. Қазақстандағы тәуелсіз серіктестің кеңесі.`,
+    hubLead: "NTC® технологиясы бар Германиядан келген FitLine қосымша тағам өнімдері. Өнімді басыңыз — құрамы, қолданылуы және бағасы бар бет ашылады.",
+    disc: "FitLine өнімдері — қосымша тағам өнімдері, дәрілік зат емес. Қолданар алдында, әсіресе созылмалы аурулар, жүктілік және дәрі қабылдау кезінде дәрігермен кеңесіңіз.",
+    partner: "PM-International тәуелсіз серіктесінің сайты. FitLine® және PM-International® — PM-International AG тауар белгілері.",
+    back: "← Бүкіл каталог", call: "Қоңырау шалу",
+  }
+};
+const HOME = { ru: "/", kk: "/kk.html" };
+const PBASE = { ru: "/products/", kk: "/kk/products/" };
+const pUrl = (lang, id) => SITE + PBASE[lang] + (id ? id + "/" : "");
+const other = l => l === "ru" ? "kk" : "ru";
+
+function head(lang, { title, desc, url, alt, img, extra = "" }) {
+  return `<!DOCTYPE html>
+<html lang="${lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${url}">
+<link rel="alternate" hreflang="ru" href="${alt.ru}">
+<link rel="alternate" hreflang="kk" href="${alt.kk}">
+<link rel="alternate" hreflang="x-default" href="${alt.ru}">
+<meta property="og:type" content="${extra.includes('"Product"') ? "product" : "website"}">
+<meta property="og:site_name" content="FitLine-Club">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${img}">
+<meta property="og:locale" content="${lang === "kk" ? "kk_KZ" : "ru_RU"}">
+<meta name="theme-color" content="#c8102e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c8102e'/%3E%3Ctext x='32' y='44' font-size='32' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/products/products.css?v=${V}">
+${extra}
+</head>
+<body>
+<header class="ph"><div class="pw ph-in">
+  <a class="logo" href="${HOME[lang]}"><span class="logo-mark">Fit<b>Line</b><em>-Club</em></span></a>
+  <nav><a href="${PBASE[lang]}">${T[lang].catalog}</a><a class="lang" href="${alt[other(lang)]}" hreflang="${other(lang)}" lang="${other(lang)}" title="${T[lang].langTitle}">${T[lang].lang}</a><a class="wa-top" href="https://wa.me/${D.ru.WHATSAPP}" target="_blank" rel="noopener">WhatsApp</a></nav>
+</div></header>
+<main class="pw">`;
+}
+function foot(lang) {
+  const t = T[lang];
+  return `</main>
+<footer class="pf"><div class="pw">
+  <p class="disc"><b>⚠</b> ${t.disc}</p>
+  <p>${t.partner}</p>
+  <p><a href="${HOME[lang]}">fitline-club.asia</a> · <a href="tel:${D.ru.PHONE}">${D.ru.PHONE_TXT}</a> · <a href="https://wa.me/${D.ru.WHATSAPP}" target="_blank" rel="noopener">WhatsApp</a></p>
+</div></footer>
+</body>
+</html>
+`;
+}
+function priceHTML(lang, p) {
+  const q = D.ru.PRICES[p.id], t = T[lang];
+  if (!q) return `<div class="price"><span class="none">${D.ru.P.find(x => x.id === p.id).badge === "Скоро в KZ" ? t.soon : t.none}</span></div>`;
+  return `<div class="price"><div class="main"><b>${fmt(q[0])} <small>₸</small></b><span class="pt">${q[1]}<i>P</i></span></div><span class="lbl">${t.priceMain}</span><span class="rt">${t.retail}: ${fmt(q[2])} ₸</span><span class="unit">${q[3]}</span></div>`;
+}
+const crumbs = (lang, items) => `<nav class="crumbs" aria-label="breadcrumbs">${items.map(([n, u], i) => u && i < items.length - 1 ? `<a href="${u}">${esc(n)}</a>` : `<span>${esc(n)}</span>`).join(" › ")}</nav>`;
+const crumbsLD = items => ({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items.map(([n, u], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: u.startsWith("http") ? u : SITE + u })) });
+const ORG = { "@type": "Organization", "@id": SITE + "/#org", name: "FitLine-Club", url: SITE + "/", telephone: D.ru.PHONE, areaServed: { "@type": "Country", name: "Kazakhstan" } };
+
+function productPage(lang, p) {
+  const t = T[lang], d = D[lang], q = D.ru.PRICES[p.id], ruP = D.ru.P.find(x => x.id === p.id);
+  const url = pUrl(lang, p.id), img = `${SITE}/img/${p.id}.jpg`;
+  const items = [[t.home, HOME[lang]], [t.catalog, PBASE[lang]], [`FitLine ${p.name}`, url]];
+  const product = {
+    "@context": "https://schema.org", "@type": "Product", "@id": url + "#product",
+    name: `FitLine ${p.name}`, image: img, description: p.tag, sku: p.id,
+    brand: { "@type": "Brand", name: "FitLine" }, manufacturer: { "@type": "Organization", name: "PM-International AG" },
+    category: p.cats.map(c => d.CATS[c]).join(", "), url,
+  };
+  if (q) product.offers = { "@type": "Offer", price: q[2], priceCurrency: "KZT", availability: "https://schema.org/InStock", itemCondition: "https://schema.org/NewCondition", url, seller: ORG };
+  const rel = d.P.filter(x => x.id !== p.id && x.cats.some(c => p.cats.includes(c))).slice(0, 4);
+  const wa = `https://wa.me/${D.ru.WHATSAPP}?text=${encodeURIComponent(t.waText(p.name))}`;
+  const diets = [...(p.diet || "")].map(x => `<i>${esc(d.DIETS[x])}</i>`).join("");
+  return head(lang, { title: t.titleP(p.name), desc: t.descP(p, q), url, img, alt: { ru: pUrl("ru", p.id), kk: pUrl("kk", p.id) }, extra: ld(product) + "\n" + ld(crumbsLD(items)) }) + `
+${crumbs(lang, items)}
+<article class="prod">
+  <div class="prod-img">${ruP.badge ? `<b class="badge">${esc(p.badge)}</b>` : ""}<img src="/img/${p.id}.jpg" alt="FitLine ${esc(p.name)}" width="600" height="600"></div>
+  <div class="prod-info">
+    <span class="eyebrow">${p.cats.map(c => esc(d.CATS[c])).join(" · ")}</span>
+    <h1>FitLine ${esc(p.name)}</h1>
+    <p class="tag">${esc(p.tag)}</p>
+    ${priceHTML(lang, p)}
+    ${diets ? `<div class="diets">${diets}</div>` : ""}
+    <div class="acts"><a class="btn wa" href="${wa}" target="_blank" rel="noopener">💬 ${t.ask}</a><a class="btn ghost" href="${D.ru.REG_URL}" target="_blank" rel="noopener">✨ ${t.reg}</a></div>
+  </div>
+</article>
+<section class="blk"><h2>${t.why}</h2><ul>${p.ben.map(b => `<li>${esc(b)}</li>`).join("")}</ul></section>
+<section class="blk"><h2>${t.comp}</h2><p>${esc(p.comp)}</p></section>
+<section class="blk"><h2>${t.use}</h2><p>${esc(p.use)}</p></section>
+${rel.length ? `<section class="blk"><h2>${t.related}</h2><div class="grid">${rel.map(cardHTML(lang)).join("")}</div></section>` : ""}
+<p class="back"><a href="${PBASE[lang]}">${t.back}</a></p>
+` + foot(lang);
+}
+const cardHTML = lang => p => {
+  const q = D.ru.PRICES[p.id];
+  return `<a class="card" href="${PBASE[lang]}${p.id}/"><img src="/img/${p.id}.jpg" alt="FitLine ${esc(p.name)}" loading="lazy" width="300" height="300"><span class="cat">${esc(D[lang].CATS[p.cats[0]])}</span><b>${esc(p.name)}</b><span class="tg">${esc(p.tag)}</span><span class="pr">${q ? fmt(q[2]) + " ₸" : T[lang].none}</span></a>`;
+};
+function hubPage(lang) {
+  const t = T[lang], d = D[lang], url = pUrl(lang);
+  const items = [[t.home, HOME[lang]], [t.catalog, url]];
+  const list = { "@context": "https://schema.org", "@type": "ItemList", name: t.hubTitle, numberOfItems: d.P.length, itemListElement: d.P.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: pUrl(lang, p.id), name: `FitLine ${p.name}` })) };
+  const groups = Object.keys(d.CATS).map(c => [c, d.P.filter(p => p.cats[0] === c)]).filter(([, ps]) => ps.length);
+  return head(lang, { title: t.hubShort, desc: t.hubDesc(d.P.length), url, img: `${SITE}/img/bg-natural.jpg`, alt: { ru: pUrl("ru"), kk: pUrl("kk") }, extra: ld(list) + "\n" + ld(crumbsLD(items)) }) + `
+${crumbs(lang, items)}
+<h1 class="hub-h">${t.hubTitle}</h1>
+<p class="lead">${t.hubLead}</p>
+${groups.map(([c, ps]) => `<section class="blk"><h2>${esc(d.CATS[c])}</h2><div class="grid">${ps.map(cardHTML(lang)).join("")}</div></section>`).join("\n")}
+` + foot(lang);
+}
+
+/* ---------- запись страниц ---------- */
+for (const lang of ["ru", "kk"]) {
+  const dir = lang === "ru" ? "products" : "kk/products";
+  for (const p of D[lang].P) wr(`${dir}/${p.id}/index.html`, productPage(lang, p));
+  wr(`${dir}/index.html`, hubPage(lang));
+}
+
+/* ---------- блок SEO на главных страницах ---------- */
+function faqFrom(html) {
+  const sec = (html.match(/<section id="faq">([\s\S]*?)<\/section>/) || [])[1] || "";
+  const strip = s => s.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+  return [...sec.matchAll(/<details><summary>([\s\S]*?)<\/summary><p>([\s\S]*?)<\/p><\/details>/g)].map(m => ({ "@type": "Question", name: strip(m[1]), acceptedAnswer: { "@type": "Answer", text: strip(m[2]) } }));
+}
+function seoBlock(lang, html) {
+  const url = SITE + HOME[lang].replace(/^\/$/, "/");
+  const site = { "@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#site", url: SITE + "/", name: "FitLine-Club", inLanguage: ["ru", "kk"], publisher: { "@id": SITE + "/#org" } };
+  const org = { "@context": "https://schema.org", ...ORG, description: lang === "kk" ? "PM-International тәуелсіз серіктесінің сайты: Қазақстандағы FitLine өнімдері, бағалары және кеңес." : "Сайт независимого партнёра PM-International: продукты FitLine в Казахстане, цены и консультация.", contactPoint: { "@type": "ContactPoint", telephone: D.ru.PHONE, contactType: "customer support", areaServed: "KZ", availableLanguage: ["Russian", "Kazakh"] } };
+  const list = { "@context": "https://schema.org", "@type": "ItemList", name: T[lang].all, itemListElement: D[lang].P.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: pUrl(lang, p.id), name: `FitLine ${p.name}` })) };
+  const faq = faqFrom(html);
+  return `<!--SEO-->
+<link rel="canonical" href="${url}">
+<link rel="alternate" hreflang="x-default" href="${SITE}/">
+${ld(site)}
+${ld(org)}
+${ld(list)}
+${faq.length ? ld({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq }) : ""}
+<!--/SEO-->`;
+}
+for (const [lang, f] of [["ru", "index.html"], ["kk", "kk.html"]]) {
+  let h = rd(f);
+  const blk = seoBlock(lang, h);
+  h = /<!--SEO-->[\s\S]*?<!--\/SEO-->/.test(h) ? h.replace(/<!--SEO-->[\s\S]*?<!--\/SEO-->/, () => blk) : h.replace("</head>", blk + "\n</head>");
+  wr(f, h);
+}
+
+/* ---------- sitemap.xml, robots.txt, llms.txt ---------- */
+const pair = (ru, kk, pr) => ["ru", "kk"].map(l => `  <url><loc>${l === "ru" ? ru : kk}</loc><lastmod>${TODAY}</lastmod><priority>${pr}</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="${ru}"/><xhtml:link rel="alternate" hreflang="kk" href="${kk}"/><xhtml:link rel="alternate" hreflang="x-default" href="${ru}"/></url>`).join("\n");
+wr("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${pair(SITE + "/", SITE + "/kk.html", "1.0")}
+${pair(pUrl("ru"), pUrl("kk"), "0.9")}
+${D.ru.P.map(p => pair(pUrl("ru", p.id), pUrl("kk", p.id), "0.8")).join("\n")}
+</urlset>
+`);
+wr("robots.txt", `# FitLine-Club — fitline-club.asia
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /tools/
+Disallow: /test/
+
+Sitemap: ${SITE}/sitemap.xml
+`);
+wr("llms.txt", `# FitLine-Club
+
+> Сайт независимого партнёра PM-International в Казахстане (Алматы). Каталог продуктов дополнительного питания FitLine (Германия, технология NTC®) на русском и казахском языках: состав, применение и цены в тенге. Консультация и регистрация партнёров — через WhatsApp ${D.ru.PHONE_TXT}.
+
+Чем сайт НЕ является: это не официальный сайт PM-International и не интернет-магазин — заказ оформляется через официальный магазин FitLine или партнёра. Продукты FitLine — не лекарства.
+
+## Каталог
+- [Все продукты FitLine с ценами в тенге](${pUrl("ru")})
+${D.ru.P.map(p => `- [FitLine ${p.name}](${pUrl("ru", p.id)}): ${p.tag}`).join("\n")}
+
+## Главное
+- [Главная: о FitLine, тест на здоровье, программы, частые вопросы](${SITE}/)
+- [Казахская версия](${SITE}/kk.html)
+- [Каталог на казахском](${pUrl("kk")})
+
+## Контакты
+- WhatsApp: https://wa.me/${D.ru.WHATSAPP}
+- Регистрация партнёра PM-International: ${D.ru.REG_URL}
+`);
+console.log(`SEO: ${D.ru.P.length * 2} страниц товаров + 2 каталога, sitemap ${D.ru.P.length * 2 + 4} адресов`);

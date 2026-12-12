@@ -126,3 +126,11 @@ open('app.kk.js', 'w', encoding='utf-8', newline='').write(app)
 
 json.dump(missing, open('tools/kk-missing.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 print(f'Готово. Без перевода: {len(missing)} строк' + (' (см. tools/kk-missing.json)' if missing else ''))
+
+
+# SEO: страницы товаров, sitemap, разметка (нужен Node.js)
+import shutil, subprocess
+if shutil.which('node'):
+    subprocess.run(['node', 'tools/seo_build.js'], check=True)
+else:
+    print('Node.js не найден — SEO-сборка пропущена')

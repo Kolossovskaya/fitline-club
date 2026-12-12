@@ -1,0 +1,79 @@
+/* Страницы товаров FitLine-Club (генерируются tools/seo_build.js) */
+:root{--red:#c8102e;--red2:#a50d26;--ink:#141414;--ink2:#4b4b4f;--muted:#85858b;--line:#ececee;--bg:#fafaf9;--green:#2e7d32;--head:"Montserrat",system-ui,sans-serif;--body:"Manrope",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.6 var(--body);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+h1,h2{font-family:var(--head);line-height:1.15;letter-spacing:-.02em}
+.pw{max-width:1120px;margin:0 auto;padding:0 20px}
+
+.ph{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.ph-in{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.logo{text-decoration:none;white-space:nowrap;flex:none}
+.logo-mark{font-family:var(--head);font-weight:800;font-style:italic;font-size:22px;letter-spacing:-.04em}
+.logo-mark b{color:var(--red)}
+.logo-mark em{font-weight:700}
+.ph nav{display:flex;align-items:center;gap:8px}
+.ph nav a{text-decoration:none;font-weight:700;font-size:14px;padding:8px 12px;border-radius:999px}
+.ph nav a:hover{background:#f3f3f4}
+.ph .lang{border:1.5px solid var(--line)}
+.ph .wa-top{background:#25d366;color:#fff}
+.ph .wa-top:hover{background:#1fb457}
+
+.crumbs{font-size:13px;color:var(--muted);padding:18px 0 8px}
+.crumbs a{color:var(--muted);text-decoration:none}
+.crumbs a:hover{color:var(--red)}
+
+.prod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:start;padding:12px 0 28px}
+.prod-img{position:relative;background:#fff;border-radius:24px;border:1px solid var(--line);padding:24px}
+.prod-img img{width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+.badge{position:absolute;top:18px;left:18px;background:var(--red);color:#fff;font-size:12px;font-weight:800;padding:6px 12px;border-radius:999px;text-transform:uppercase;letter-spacing:.02em}
+.eyebrow{display:block;font-size:13px;font-weight:700;color:var(--red);margin-bottom:10px}
+.prod h1{font-size:clamp(28px,4vw,42px);margin-bottom:12px}
+.tag{font-size:18px;color:var(--ink2);margin-bottom:20px}
+
+.price{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-bottom:16px}
+.price .main{display:flex;align-items:center;gap:12px}
+.price .main b{font-family:var(--head);font-size:34px;font-weight:800;letter-spacing:-.02em}
+.price .main small{font-size:.6em}
+.price .pt{font-weight:800;color:#1e4fd8;display:inline-flex;align-items:center;gap:4px;font-size:18px}
+.price .pt i{font-style:normal;background:#1e4fd8;color:#fff;border-radius:50%;width:20px;height:20px;display:grid;place-items:center;font-size:12px}
+.price .lbl{font-size:13px;color:var(--muted);margin-top:-4px}
+.price .rt{background:#e8efff;color:#1e4fd8;font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px;text-transform:uppercase}
+.price .unit{font-size:13px;color:var(--muted)}
+.price .none{font-weight:700;font-size:18px}
+.diets{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.diets i{font-style:normal;background:#e9f6ec;color:var(--green);font-weight:700;font-size:13px;padding:4px 10px;border-radius:8px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:999px;font-size:15px;transition:background .2s,transform .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.wa{background:#25d366;color:#fff}
+.btn.wa:hover{background:#1fb457}
+.btn.ghost{border:1.5px solid var(--ink);color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+
+.blk{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 26px;margin-bottom:16px}
+.blk h2{font-size:22px;margin-bottom:12px}
+.blk ul{padding-left:20px}
+.blk li{margin-bottom:6px}
+.blk p{color:var(--ink2)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card{display:flex;flex-direction:column;gap:4px;text-decoration:none;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:#d7d7da;transform:translateY(-2px)}
+.card img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:12px;margin-bottom:6px}
+.card .cat{font-size:12px;font-weight:700;color:var(--red)}
+.card b{font-family:var(--head);font-size:16px}
+.card .tg{font-size:13px;color:var(--ink2);line-height:1.4}
+.card .pr{font-weight:800;margin-top:auto;padding-top:6px}
+.hub-h{font-size:clamp(26px,4vw,40px);margin:8px 0 10px}
+.lead{font-size:18px;color:var(--ink2);margin-bottom:24px;max-width:760px}
+.back{margin:8px 0 40px}
+.back a{font-weight:700;color:var(--red);text-decoration:none}
+
+.pf{background:#141414;color:#bdbdc2;font-size:14px;padding:32px 0;margin-top:20px}
+.pf p{margin-bottom:10px}
+.pf a{color:#fff}
+.pf .disc{color:#e4e4e7}
+
+@media (max-width:860px){.prod{grid-template-columns:1fr;gap:20px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.ph nav{gap:4px}.ph nav a{padding:7px 8px;font-size:12.5px}.logo-mark{font-size:18px}.blk{padding:18px}.acts .btn{width:100%;justify-content:center}}

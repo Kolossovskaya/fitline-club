@@ -1183,3 +1183,4 @@ a.guarantee:hover{transform:translateY(-2px);border-color:#8fd19a;box-shadow:0 1
 .g-go{margin-left:auto;flex:none;align-self:center;background:#2e7d32;color:#fff;font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px;white-space:nowrap;transition:background .2s}
 a.guarantee:hover .g-go{background:#1d5e2a}
 @media (max-width:620px){a.guarantee{flex-wrap:wrap}.g-go{width:100%;margin:6px 0 0;text-align:center;padding:11px 16px}}
+.p-link{color:inherit;text-decoration:none}
