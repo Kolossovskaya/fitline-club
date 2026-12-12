@@ -77,3 +77,27 @@ h1,h2{font-family:var(--head);line-height:1.15;letter-spacing:-.02em}
 
 @media (max-width:860px){.prod{grid-template-columns:1fr;gap:20px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:480px){.ph nav{gap:4px}.ph nav a{padding:7px 8px;font-size:12.5px}.logo-mark{font-size:18px}.blk{padding:18px}.acts .btn{width:100%;justify-content:center}}
+
+/* страницы партнёрства и статьи */
+.page{max-width:860px}
+.page .blk a:not(.btn){color:var(--red);font-weight:600}
+.art-meta{font-size:13px;color:var(--muted);margin:-4px 0 14px}
+.tbl-wrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}
+.tbl th{text-align:left;font-size:13px;color:var(--muted);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line)}
+.tbl td{padding:10px;border-bottom:1px solid var(--line)}
+.tbl .r{text-align:right;white-space:nowrap}
+.blk ol{padding-left:22px}
+.blk ol li{margin-bottom:8px}
+.note{font-size:13.5px;color:var(--muted)!important;margin-top:12px}
+.steps li::marker{font-weight:800;color:var(--red)}
+.blk .acts{margin-top:18px}
+.btn.red{background:var(--red);color:#fff}
+.btn.red:hover{background:var(--red2)}
+.faq details{border-top:1px solid var(--line);padding:12px 0}
+.faq details:first-of-type{border-top:0}
+.faq summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";color:var(--red);font-size:20px;line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq details p{margin-top:8px}
+@media (max-width:480px){.ph .nav-partner{display:none}}

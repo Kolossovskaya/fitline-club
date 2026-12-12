@@ -97,7 +97,7 @@ ${extra}
 <noscript><div><img src="https://mc.yandex.ru/watch/115043559" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <header class="ph"><div class="pw ph-in">
   <a class="logo" href="${HOME[lang]}"><span class="logo-mark">Fit<b>Line</b><em>-Club</em></span></a>
-  <nav><a href="${PBASE[lang]}">${T[lang].catalog}</a><a class="lang" href="${alt[other(lang)]}" hreflang="${other(lang)}" lang="${other(lang)}" title="${T[lang].langTitle}">${T[lang].lang}</a><a class="wa-top" href="https://wa.me/${D.ru.WHATSAPP}" target="_blank" rel="noopener">WhatsApp</a></nav>
+  <nav><a href="${PBASE[lang]}">${T[lang].catalog}</a><a class="nav-partner" href="${lang === "kk" ? "/kk/" : "/"}partner/">${lang === "kk" ? "Серіктестік" : "Партнёрство"}</a><a class="lang" href="${alt[other(lang)]}" hreflang="${other(lang)}" lang="${other(lang)}" title="${T[lang].langTitle}">${T[lang].lang}</a><a class="wa-top" href="https://wa.me/${D.ru.WHATSAPP}" target="_blank" rel="noopener">WhatsApp</a></nav>
 </div></header>
 <main class="pw">`;
 }
@@ -180,6 +180,39 @@ for (const lang of ["ru", "kk"]) {
   wr(`${dir}/index.html`, hubPage(lang));
 }
 
+
+/* ---------- страницы партнёрства и статьи (тексты — tools/pages.js) ---------- */
+const PAGE_LBL = { ru: { faq: "Частые вопросы", upd: "Обновлено", by: "FitLine-Club, независимый партнёр PM-International" }, kk: { faq: "Жиі қойылатын сұрақтар", upd: "Жаңартылды", by: "FitLine-Club, PM-International тәуелсіз серіктесі" } };
+const pageUrl = (lang, slug) => SITE + (lang === "kk" ? "/kk/" : "/") + slug + "/";
+function ctxFor(lang) {
+  return {
+    price: id => { const q = D.ru.PRICES[id], p = D[lang].P.find(x => x.id === id); return q && p ? { name: p.name, retail: fmt(q[2]), partner: fmt(q[0]) } : null; },
+    reg: D.ru.REG_URL, wa: t => `https://wa.me/${D.ru.WHATSAPP}?text=${encodeURIComponent(t)}`,
+    cat: PBASE[lang], home: HOME[lang], partner: (lang === "kk" ? "/kk/" : "/") + "partner/",
+  };
+}
+const PAGES = { ru: require("./pages.js")(ctxFor("ru")), kk: require("./pages.js")(ctxFor("kk")) };
+function contentPage(lang, pg) {
+  const c = pg[lang], url = pageUrl(lang, pg.slug), L = PAGE_LBL[lang];
+  const items = [[T[lang].home, HOME[lang]], [c.h1, url]];
+  const faq = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: c.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
+  const main = pg.type === "article"
+    ? { "@context": "https://schema.org", "@type": "Article", headline: c.h1, description: c.desc, inLanguage: lang, datePublished: pg.date, dateModified: pg.date, mainEntityOfPage: url, image: `${SITE}/img/bg-natural.jpg`, author: { "@id": SITE + "/#org", "@type": "Organization", name: "FitLine-Club", url: SITE + "/" }, publisher: { "@type": "Organization", name: "FitLine-Club", url: SITE + "/" } }
+    : { "@context": "https://schema.org", "@type": "WebPage", name: c.h1, description: c.desc, inLanguage: lang, url, dateModified: pg.date };
+  const dt = new Date(pg.date).toLocaleDateString(lang === "kk" ? "kk-KZ" : "ru-RU", { day: "numeric", month: "long", year: "numeric" });
+  return head(lang, { title: c.title, desc: c.desc, url, img: `${SITE}/img/bg-natural.jpg`, alt: { ru: pageUrl("ru", pg.slug), kk: pageUrl("kk", pg.slug) }, extra: [ld(main), ld(faq), ld(crumbsLD(items))].join("\n") }) + `
+${crumbs(lang, items)}
+<article class="page">
+<h1 class="hub-h">${esc(c.h1)}</h1>
+${pg.type === "article" ? `<p class="art-meta">${L.by} · ${L.upd} ${dt}</p>` : ""}
+<p class="lead">${esc(c.lead)}</p>
+${c.body}
+<section class="blk faq"><h2>${L.faq}</h2>${c.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</section>
+</article>
+` + foot(lang);
+}
+for (const lang of ["ru", "kk"]) for (const pg of PAGES[lang]) wr((lang === "kk" ? "kk/" : "") + pg.slug + "/index.html", contentPage(lang, pg));
+
 /* ---------- блок SEO на главных страницах ---------- */
 function faqFrom(html) {
   const sec = (html.match(/<section id="faq">([\s\S]*?)<\/section>/) || [])[1] || "";
@@ -215,6 +248,7 @@ wr("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${pair(SITE + "/", SITE + "/kk.html", "1.0")}
 ${pair(pUrl("ru"), pUrl("kk"), "0.9")}
+${PAGES.ru.map(pg => pair(pageUrl("ru", pg.slug), pageUrl("kk", pg.slug), "0.8")).join("\n")}
 ${D.ru.P.map(p => pair(pUrl("ru", p.id), pUrl("kk", p.id), "0.8")).join("\n")}
 </urlset>
 `);
@@ -237,6 +271,9 @@ wr("llms.txt", `# FitLine-Club
 - [Все продукты FitLine с ценами в тенге](${pUrl("ru")})
 ${D.ru.P.map(p => `- [FitLine ${p.name}](${pUrl("ru", p.id)}): ${p.tag}`).join("\n")}
 
+## Статьи и партнёрство
+${PAGES.ru.map(pg => `- [${pg.ru.h1}](${pageUrl("ru", pg.slug)}): ${pg.ru.desc}`).join("\n")}
+
 ## Главное
 - [Главная: о FitLine, тест на здоровье, программы, частые вопросы](${SITE}/)
 - [Казахская версия](${SITE}/kk.html)
@@ -246,4 +283,4 @@ ${D.ru.P.map(p => `- [FitLine ${p.name}](${pUrl("ru", p.id)}): ${p.tag}`).join("
 - WhatsApp: https://wa.me/${D.ru.WHATSAPP}
 - Регистрация партнёра PM-International: ${D.ru.REG_URL}
 `);
-console.log(`SEO: ${D.ru.P.length * 2} страниц товаров + 2 каталога, sitemap ${D.ru.P.length * 2 + 4} адресов`);
+console.log(`SEO: ${D.ru.P.length * 2} страниц товаров + 2 каталога + ${PAGES.ru.length * 2} страниц статей, sitemap ${(D.ru.P.length + PAGES.ru.length) * 2 + 4} адресов`);
