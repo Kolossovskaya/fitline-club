@@ -1177,3 +1177,9 @@ footer a:hover{color:#fff}
   .lang-btn{min-width:38px;height:36px;padding:0 6px;font-size:12px}
   .nav-cta .icon-btn{width:40px;height:40px}
 }
+/* Плашка гарантии — ссылка на регистрацию */
+a.guarantee{color:inherit;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s}
+a.guarantee:hover{transform:translateY(-2px);border-color:#8fd19a;box-shadow:0 16px 32px -18px rgba(46,125,50,.75)}
+.g-go{margin-left:auto;flex:none;align-self:center;background:#2e7d32;color:#fff;font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px;white-space:nowrap;transition:background .2s}
+a.guarantee:hover .g-go{background:#1d5e2a}
+@media (max-width:620px){a.guarantee{flex-wrap:wrap}.g-go{width:100%;margin:6px 0 0;text-align:center;padding:11px 16px}}
