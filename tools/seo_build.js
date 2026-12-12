@@ -90,9 +90,11 @@ function head(lang, { title, desc, url, alt, img, extra = "" }) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/products/products.css?v=${V}">
+<script src="/ym.js?v=1" async></script>
 ${extra}
 </head>
 <body>
+<noscript><div><img src="https://mc.yandex.ru/watch/115043559" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <header class="ph"><div class="pw ph-in">
   <a class="logo" href="${HOME[lang]}"><span class="logo-mark">Fit<b>Line</b><em>-Club</em></span></a>
   <nav><a href="${PBASE[lang]}">${T[lang].catalog}</a><a class="lang" href="${alt[other(lang)]}" hreflang="${other(lang)}" lang="${other(lang)}" title="${T[lang].langTitle}">${T[lang].lang}</a><a class="wa-top" href="https://wa.me/${D.ru.WHATSAPP}" target="_blank" rel="noopener">WhatsApp</a></nav>
