@@ -1162,3 +1162,18 @@ footer a:hover{color:#fff}
 .p-card .row:has(.diet-tags:empty){display:none}
 .m-pr{margin:6px 0 12px}
 .m-pr .kzp-main b,.m-pr .kzp-pt{font-size:26px}
+/* Кнопка «Тест на здоровье» — мятная */
+.btn-mint{background:linear-gradient(135deg,#d9f7ea,#bdeed8);color:#0f5c43;border:1px solid #a6e3c8;box-shadow:0 6px 18px rgba(46,170,120,.18)}
+.btn-mint:hover{background:linear-gradient(135deg,#c9f2e0,#a9e7cb);color:#0b4a36;box-shadow:0 10px 24px rgba(46,170,120,.26);transform:translateY(-2px)}
+/* Переключатель языка RU / ҚАЗ */
+.lang-btn{display:inline-grid;place-items:center;height:38px;min-width:46px;padding:0 10px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font:700 13px/1 Montserrat,sans-serif;letter-spacing:.04em;color:var(--ink);transition:all .2s}
+.lang-btn:hover{border-color:var(--red);color:var(--red)}
+@media (max-width:480px){
+  .wrap.nav{gap:4px}
+  .nav-cta .icon-btn{width:38px;height:38px}
+  .logo-mark{font-size:.88em}
+  .nav-cta .reg-link{padding:7px 10px;font-size:12px}
+  .nav-cta{gap:4px}
+  .lang-btn{min-width:38px;height:36px;padding:0 6px;font-size:12px}
+  .nav-cta .icon-btn{width:40px;height:40px}
+}

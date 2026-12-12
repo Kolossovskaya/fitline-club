@@ -474,3 +474,6 @@ function quizFromLink(){
   }
 }
 quizFromLink(); addEventListener("hashchange",quizFromLink);
+
+// Переключатель языка: сохраняем место на странице
+document.querySelectorAll("[data-lang]").forEach(l=>l.addEventListener("click",()=>{l.href=l.getAttribute("href").split("#")[0]+location.hash}));
