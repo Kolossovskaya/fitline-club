@@ -27,7 +27,7 @@ const cut = (s, n) => (s = s.replace(/\s+/g, " ")).length <= n ? s : s.slice(0, 
 const T = {
   ru: {
     home: "Главная", catalog: "Каталог", lang: "ҚАЗ", langTitle: "Қазақ тілі",
-    titleP: n => `FitLine ${n} — цена в Казахстане, состав`,
+    titleP: n => `FitLine ${n} — купить в Казахстане, цена, состав`,
     descP: (p, q) => cut(`FitLine ${p.name}: ${lc(p.tag.replace(/\.$/, ""))}. ${q ? `Цена ${fmt(q[2])} ₸, для партнёров ${fmt(q[0])} ₸.` : ""} Состав и приём.`, 155),
     priceMain: "цена для партнёров", retail: "Розничная цена", none: "Цену уточняйте", soon: "Скоро в Казахстане",
     why: "Для чего", comp: "Состав", use: "Применение",
@@ -35,16 +35,16 @@ const T = {
     waText: n => `Здравствуйте! Пишу с сайта FitLine-Club. Интересует FitLine ${n}.`,
     related: "Похожие продукты", all: "Все продукты FitLine", more: "Подробнее",
     hubTitle: "Каталог FitLine в Казахстане — все продукты и цены в тенге",
-    hubShort: "Каталог FitLine — цены в тенге | FitLine-Club",
-    hubDesc: n => `Все ${n} продуктов FitLine (PM-International) с ценами в тенге: состав, применение, для кого подходит. Консультация независимого партнёра в Казахстане.`,
-    hubLead: "Продукты дополнительного питания FitLine из Германии с технологией NTC®. Нажмите на продукт — откроется страница с составом, применением и ценой.",
+    hubShort: "Каталог FitLine — купить оригинал, цены в тенге | FitLine-Club",
+    hubDesc: n => `Каталог FitLine в Казахстане: ${n} продуктов — витамины, минералы и БАДы PM-International с ценами в тенге. Состав, применение, купить оригинал с доставкой.`,
+    hubLead: "Витамины, минералы и БАДы FitLine из Германии с технологией клеточного питания NTC®. Нажмите на продукт — откроется страница с составом, применением и ценой.",
     disc: "Продукты FitLine — продукты дополнительного питания и не являются лекарственными средствами. Перед применением, особенно при хронических заболеваниях, беременности и приёме лекарств, посоветуйтесь с врачом.",
     partner: "Сайт независимого партнёра PM-International. FitLine® и PM-International® — товарные знаки PM-International AG.",
     back: "← Весь каталог", call: "Позвонить",
   },
   kk: {
     home: "Басты бет", catalog: "Каталог", lang: "РУС", langTitle: "Русский язык",
-    titleP: n => `FitLine ${n} — Қазақстандағы бағасы, құрамы`,
+    titleP: n => `FitLine ${n} — Қазақстанда сатып алу, бағасы, құрамы`,
     descP: (p, q) => cut(`FitLine ${p.name}: ${lc(p.tag.replace(/\.$/, ""))}. ${q ? `Бағасы ${fmt(q[2])} ₸, серіктестерге ${fmt(q[0])} ₸.` : ""} Құрамы және қолданылуы.`, 155),
     priceMain: "серіктестерге арналған баға", retail: "Бөлшек сауда бағасы", none: "Бағасын нақтылаңыз", soon: "Жақында Қазақстанда",
     why: "Не үшін", comp: "Құрамы", use: "Қолданылуы",
@@ -52,9 +52,9 @@ const T = {
     waText: n => `Сәлеметсіз бе! FitLine-Club сайтынан жазып отырмын. FitLine ${n} қызықтырады.`,
     related: "Ұқсас өнімдер", all: "FitLine-дың барлық өнімдері", more: "Толығырақ",
     hubTitle: "Қазақстандағы FitLine каталогы — барлық өнімдер және теңгедегі бағалар",
-    hubShort: "FitLine каталогы — теңгедегі бағалар | FitLine-Club",
-    hubDesc: n => `FitLine (PM-International) өнімдерінің барлығы — ${n} өнім, теңгедегі бағалары: құрамы, қолданылуы, кімге қолайлы. Қазақстандағы тәуелсіз серіктестің кеңесі.`,
-    hubLead: "NTC® технологиясы бар Германиядан келген FitLine қосымша тағам өнімдері. Өнімді басыңыз — құрамы, қолданылуы және бағасы бар бет ашылады.",
+    hubShort: "FitLine каталогы — түпнұсқаны сатып алу, бағалар | FitLine-Club",
+    hubDesc: n => `Қазақстандағы FitLine каталогы: ${n} өнім — PM-International дәрумендері, минералдары және ББҚ, теңгедегі бағалары. Құрамы, қолданылуы, түпнұсқаны жеткізумен сатып алу.`,
+    hubLead: "NTC® жасушалық қоректендіру технологиясы бар Германиядан келген FitLine дәрумендері, минералдары және ББҚ. Өнімді басыңыз — құрамы, қолданылуы және бағасы бар бет ашылады.",
     disc: "FitLine өнімдері — қосымша тағам өнімдері, дәрілік зат емес. Қолданар алдында, әсіресе созылмалы аурулар, жүктілік және дәрі қабылдау кезінде дәрігермен кеңесіңіз.",
     partner: "PM-International тәуелсіз серіктесінің сайты. FitLine® және PM-International® — PM-International AG тауар белгілері.",
     back: "← Бүкіл каталог", call: "Қоңырау шалу",
@@ -123,9 +123,9 @@ const crumbsLD = items => ({ "@context": "https://schema.org", "@type": "Breadcr
 const ORG = { "@type": "Organization", "@id": SITE + "/#org", name: "FitLine-Club", url: SITE + "/", telephone: D.ru.PHONE, areaServed: { "@type": "Country", name: "Kazakhstan" } };
 
 function relatedArticles(lang, id) {
-  const list = PAGES[lang].filter(pg => pg.type === "article" && (pg.products || []).includes(id));
+  const list = PAGES[lang].filter(pg => (pg.products || []).includes(id));
   if (!list.length) return "";
-  return `<section class="blk"><h2>${lang === "kk" ? "Тақырып бойынша мақалалар" : "Статьи по теме"}</h2><ul class="arts">${list.map(pg => `<li><a href="${(lang === "kk" ? "/kk/" : "/") + pg.slug + "/"}">${esc(pg[lang].h1)}</a></li>`).join("")}</ul></section>`;
+  return `<section class="blk"><h2>${lang === "kk" ? "Пайдалы ақпарат" : "Полезно знать"}</h2><ul class="arts">${list.map(pg => `<li><a href="${(lang === "kk" ? "/kk/" : "/") + pg.slug + "/"}">${esc(pg[lang].h1)}</a></li>`).join("")}</ul></section>`;
 }
 function productPage(lang, p) {
   const t = T[lang], d = D[lang], q = D.ru.PRICES[p.id], ruP = D.ru.P.find(x => x.id === p.id);
@@ -166,16 +166,29 @@ const cardHTML = lang => p => {
   const q = D.ru.PRICES[p.id];
   return `<a class="card" href="${PBASE[lang]}${p.id}/"><img src="/img/${p.id}.jpg" alt="FitLine ${esc(p.name)}" loading="lazy" width="300" height="300"><span class="cat">${esc(D[lang].CATS[p.cats[0]])}</span><b>${esc(p.name)}</b><span class="tg">${esc(p.tag)}</span><span class="pr">${q ? fmt(q[2]) + " ₸" : T[lang].none}</span></a>`;
 };
+const HUB_FAQ = {
+  ru: [["Где найти каталог FitLine с ценами?", "Здесь: на этой странице собраны все продукты FitLine, которые продаются в Казахстане, с розничными ценами и ценами для партнёров в тенге. На странице каждого продукта — состав и способ приёма."],
+    ["Какова цена FitLine в Казахстане?", "Розничные цены — от 18 870 до 68 850 ₸ за упаковку. Партнёры PM-International покупают все продукты на 30% дешевле."],
+    ["Где можно купить FitLine?", "В официальном магазине FitLine — самостоятельно или через партнёра PM-International, с доставкой по Казахстану. Напишите в WhatsApp — помогу оформить заказ."],
+    ["Сколько стоит Оптимальный сет FitLine?", "Оптимальный сет (PowerCocktail + Restorate) стоит 87 720 ₸ в рознице или 61 404 ₸ для партнёров."]],
+  kk: [["Бағалары бар FitLine каталогын қайдан табуға болады?", "Осында: бұл бетте Қазақстанда сатылатын FitLine-дың барлық өнімдері теңгедегі бөлшек және серіктес бағаларымен жинақталған. Әр өнім бетінде — құрамы мен қабылдау тәсілі."],
+    ["Қазақстанда FitLine-дың бағасы қандай?", "Бөлшек бағалар — бір қаптама үшін 18 870-ден 68 850 ₸-ға дейін. PM-International серіктестері барлық өнімдерді 30% арзан сатып алады."],
+    ["FitLine-ды қайдан сатып алуға болады?", "FitLine ресми дүкенінде — өз бетіңізше немесе PM-International серіктесі арқылы, Қазақстан бойынша жеткізумен. WhatsApp-қа жазыңыз — тапсырыс беруге көмектесемін."],
+    ["FitLine Оңтайлы жиынтығы қанша тұрады?", "Оңтайлы жиынтық (PowerCocktail + Restorate) бөлшек саудада 87 720 ₸ немесе серіктестерге 61 404 ₸ тұрады."]],
+};
 function hubPage(lang) {
   const t = T[lang], d = D[lang], url = pUrl(lang);
+  const hf = HUB_FAQ[lang], hfLD = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: hf.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
   const items = [[t.home, HOME[lang]], [t.catalog, url]];
   const list = { "@context": "https://schema.org", "@type": "ItemList", name: t.hubTitle, numberOfItems: d.P.length, itemListElement: d.P.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: pUrl(lang, p.id), name: `FitLine ${p.name}` })) };
   const groups = Object.keys(d.CATS).map(c => [c, d.P.filter(p => p.cats[0] === c)]).filter(([, ps]) => ps.length);
-  return head(lang, { title: t.hubShort, desc: t.hubDesc(d.P.length), url, img: `${SITE}/img/bg-natural.jpg`, alt: { ru: pUrl("ru"), kk: pUrl("kk") }, extra: ld(list) + "\n" + ld(crumbsLD(items)) }) + `
+  return head(lang, { title: t.hubShort, desc: t.hubDesc(d.P.length), url, img: `${SITE}/img/bg-natural.jpg`, alt: { ru: pUrl("ru"), kk: pUrl("kk") }, extra: ld(list) + "\n" + ld(crumbsLD(items)) + "\n" + ld(hfLD) }) + `
 ${crumbs(lang, items)}
 <h1 class="hub-h">${t.hubTitle}</h1>
 <p class="lead">${t.hubLead}</p>
+<p class="hub-set">⭐ <a href="${lang === "kk" ? "/kk/" : "/"}optimal-set/">${lang === "kk" ? "Оңтайлы жиынтық: PowerCocktail + Restorate — бағасы және құрамы →" : "Оптимальный сет: PowerCocktail + Restorate — цена и состав →"}</a></p>
 ${groups.map(([c, ps]) => `<section class="blk"><h2>${esc(d.CATS[c])}</h2><div class="grid">${ps.map(cardHTML(lang)).join("")}</div></section>`).join("\n")}
+<section class="blk faq"><h2>${PAGE_LBL[lang].faq}</h2>${hf.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</section>
 ` + foot(lang);
 }
 
@@ -187,6 +200,7 @@ const pageUrl = (lang, slug) => SITE + (lang === "kk" ? "/kk/" : "/") + slug + "
 function ctxFor(lang) {
   return {
     price: id => { const q = D.ru.PRICES[id], p = D[lang].P.find(x => x.id === id); return q && p ? { name: p.name, retail: fmt(q[2]), partner: fmt(q[0]) } : null; },
+    raw: id => D.ru.PRICES[id], fmt,
     reg: D.ru.REG_URL, wa: t => `https://wa.me/${D.ru.WHATSAPP}?text=${encodeURIComponent(t)}`,
     cat: PBASE[lang], home: HOME[lang], partner: (lang === "kk" ? "/kk/" : "/") + "partner/",
   };

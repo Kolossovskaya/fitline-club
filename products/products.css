@@ -113,3 +113,4 @@ h1,h2{font-family:var(--head);line-height:1.15;letter-spacing:-.02em}
 .arts a{color:var(--red);font-weight:600}
 @media (max-width:860px){.art-list{grid-template-columns:1fr}}
 @media (max-width:480px){.ph .nav-blog{display:none}}
+.hub-set{margin:-6px 0 26px;font-weight:600}.hub-set a{color:var(--red)}
