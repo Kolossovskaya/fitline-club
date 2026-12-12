@@ -6,7 +6,7 @@ module.exports = ctx => {
   const ex = ["activize", "powercocktail", "restorate", "omega"];
   const exRows = lang => ex.map(id => { const p = price(id); return p ? `<tr><td>FitLine ${p.name}</td><td class="r">${p.retail} ₸</td><td class="r"><b>${p.partner} ₸</b></td></tr>` : ""; }).join("");
 
-  return [
+  return [...[
   /* ================= Стать партнёром ================= */
   {
     slug: "partner", type: "page", date: "2026-12-12",
@@ -186,5 +186,5 @@ module.exports = ctx => {
       ],
     },
   },
-  ];
+  ], ...require("./articles.js")(ctx)];
 };

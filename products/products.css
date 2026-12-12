@@ -101,3 +101,15 @@ h1,h2{font-family:var(--head);line-height:1.15;letter-spacing:-.02em}
 .faq details[open] summary::after{content:"−"}
 .faq details p{margin-top:8px}
 @media (max-width:480px){.ph .nav-partner{display:none}}
+
+/* список статей */
+.art-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:40px}
+.art-card{display:flex;flex-direction:column;gap:8px;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;transition:border-color .2s,transform .2s}
+.art-card:hover{border-color:#d7d7da;transform:translateY(-2px)}
+.art-card b{font-family:var(--head);font-size:19px;line-height:1.25}
+.art-card span{color:var(--ink2);font-size:14.5px}
+.art-card i{font-style:normal;font-weight:700;color:var(--red);margin-top:auto}
+.arts{padding-left:20px}
+.arts a{color:var(--red);font-weight:600}
+@media (max-width:860px){.art-list{grid-template-columns:1fr}}
+@media (max-width:480px){.ph .nav-blog{display:none}}
