@@ -20,7 +20,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="alternate" hreflang="ru" href="https://fitline-club.asia/">
 <link rel="alternate" hreflang="kk" href="https://fitline-club.asia/kk.html">
-<link rel="stylesheet" href="style.css?v=84">
+<link rel="stylesheet" href="style.css?v=90">
 <script src="ym.js?v=1" async></script>
 <!--SEO-->
 <link rel="canonical" href="https://fitline-club.asia/kk.html">
@@ -346,51 +346,38 @@
       <div><b>20+ жыл</b><span>жоғары жетістіктер спортында</span></div>
       <div><b>Кёльн тізімі®</b><span>допинг заттарына тексеру</span></div>
     </div>
-    <h3 class="sub-h">Федерациялар мен клубтар</h3>
-    <div class="feds" id="feds"></div>
-
-    <div class="study rv">
-      <div class="study-txt">
-        <span class="eyebrow">Анықтамалықтағы зерттеу</span>
-        <h3>Munogen + Activize: төзімділік пен жұмысқа қабілеттілік</h3>
-        <p>40–55 жастағы 14 ер адам — велоспортта жақсы және өте жақсы дайындығы бар әуесқойлар — 4 апта бойы Munogen-ді жаттығудан 30 минут бұрын, ал Activize-ді таңертең және жаттығу алдында қабылдады.</p>
-        <div class="study-bars">
-          <div><span>Майдың барынша жануы</span><div class="sb"><i class="before" style="--h:30%"></i><i class="after" style="--h:78%"></i></div><b>+24%</b></div>
-          <div><span>Лактат шегі</span><div class="sb"><i class="before" style="--h:52%"></i><i class="after" style="--h:72%"></i></div><b>+7,2%</b></div>
-        </div>
-        <p class="small">Сұр — дейін, қызыл — кейін; топ бойынша орташа. Қатысушылар қарқындырақ, белсендірек және ұзағырақ жаттыға алды.</p>
+    <div class="study2 rv">
+      <div class="study2-t">
+        <span>Анықтамалықтағы зерттеу</span>
+        <b>Munogen + Activize: төзімділік</b>
+        <p>14 әуесқой велосипедші (40–55 жас), 4 апта: Munogen жаттығудан 30 минут бұрын, Activize таңертең және жаттығу алдында.</p>
       </div>
-      <blockquote>
-        «Бір ай бойы күн сайын таңертең және негізгі жаттығулар алдында Activize, ал таңертең 2 капсула Munogen қабылдадым. Бір айдан кейін эргометрдегі тест көрсеткіштерімнің бұрынғыдан әлдеқайда жоғары екенін көрсетті. Енді бұл өнімдер — күнделікті өмірімнің, саяхаттарым мен жаттығуларымның бір бөлігі».
-        <cite>Йенс Рот, кросс-триатлоннан Еуропаның вице-чемпионы (анықтамалықтан, қысқартылған)</cite>
-      </blockquote>
+      <div class="study2-n"><b>+24%</b><span>максималды май жағу</span></div>
+      <div class="study2-n"><b>+7,2%</b><span>лактат шегі</span></div>
     </div>
-
     <div class="ath-head">
       <h3 class="sub-h" style="margin:0">FitLine спортшылары</h3>
-      <div class="ath-tools">
-        <select id="athSport" aria-label="Спорт түрі"></select>
-        <select id="athCountry" aria-label="Ел"></select>
-      </div>
+      <a class="ath-all" href="kk/sport/">Барлық 44 спортшы және федерациялар →</a>
     </div>
     <div class="ath-grid" id="athGrid"></div>
-    <div class="center"><button class="btn btn-ghost" id="athMore">Тағы көрсету</button></div>
   </div>
 </section>
 
 <!-- LIFESTYLE -->
-<section class="alt" id="lifestyle">
+<section id="lifestyle">
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">LifeStyle</span>
       <h2>Жеңіл қозғалыңыз. Белсенді өмір сүріңіз</h2>
       <p class="lead">Рецептерді тамақтану жөніндегі сарапшы, IFBB және ғылыми кеңес мүшесі д-р Маркус Икен ұсынады: 600 ккал-ға дейін, ақуыз көп, көмірсу аз, өңдеу барынша аз.</p>
     </div>
+    <div class="life-wrap">
     <div class="tabs" id="lifeTabs" role="tablist">
       <button class="tab on" data-life="recipes">🥗 Рецептер</button>
       <button class="tab" data-life="workouts">🏃 Жаттығулар</button>
       <button class="tab" data-life="blog">📖 Мақалалар</button>
     </div>
+    <div class="life-box">
     <div class="life-panel" id="life-recipes">
       <div class="chips" id="recChips"></div>
       <div class="rec-grid" id="recGrid"></div>
@@ -402,6 +389,8 @@
     <div class="life-panel" id="life-blog" hidden>
       <p class="muted">Тамақтану, денсаулық, фитнес және сұлулық туралы мақалалар. Толық мәтіндері — FitLine ресми сайтында.</p>
       <div class="blog-grid" id="blogGrid"></div>
+    </div>
+    </div>
     </div>
   </div>
 </section>
@@ -585,7 +574,7 @@
       </div>
       <div>
         <h4>FitLine туралы</h4>
-        <a href="#about">8 себеп</a><a href="#science">Ғылым және сапа</a><a href="#council">Ғылыми кеңес</a><a href="#athletes">Спортшылар</a><a href="kk/partner/">Қалай серіктес болуға болады</a><a href="kk/blog/fitline-original/">Түпнұсқаны қалай сатып алуға болады</a><a href="kk/optimal-set/">Оңтайлы жиынтық</a><a href="kk/blog/">Мақалалар</a><a href="kk/workouts/">Жаттығулар</a><a href="#athletes">Спорт және чемпиондар</a>
+        <a href="#about">8 себеп</a><a href="#science">Ғылым және сапа</a><a href="#council">Ғылыми кеңес</a><a href="#athletes">Спортшылар</a><a href="kk/partner/">Қалай серіктес болуға болады</a><a href="kk/blog/fitline-original/">Түпнұсқаны қалай сатып алуға болады</a><a href="kk/optimal-set/">Оңтайлы жиынтық</a><a href="kk/blog/">Мақалалар</a><a href="kk/workouts/">Жаттығулар</a><a href="kk/sport/">Спорт және чемпиондар</a>
       </div>
       <div>
         <h4>Байланыс</h4>
@@ -614,7 +603,7 @@
 <a class="wa-float" data-wa href="#" target="_blank" rel="noopener" aria-label="WhatsApp-қа жазу"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.5-.3z"/></svg></a>
 <div class="toast" id="toast"></div>
 
-<script src="data.kk.js?v=84"></script>
-<script src="app.kk.js?v=84"></script>
+<script src="data.kk.js?v=86"></script>
+<script src="app.kk.js?v=86"></script>
 </body>
 </html>

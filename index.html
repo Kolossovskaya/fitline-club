@@ -20,7 +20,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="alternate" hreflang="ru" href="https://fitline-club.asia/">
 <link rel="alternate" hreflang="kk" href="https://fitline-club.asia/kk.html">
-<link rel="stylesheet" href="style.css?v=84">
+<link rel="stylesheet" href="style.css?v=90">
 <script src="ym.js?v=1" async></script>
 <!--SEO-->
 <link rel="canonical" href="https://fitline-club.asia/">
@@ -346,51 +346,38 @@
       <div><b>20+ лет</b><span>в спорте высших достижений</span></div>
       <div><b>Кельнский список®</b><span>проверка на допинговые вещества</span></div>
     </div>
-    <h3 class="sub-h">Федерации и клубы</h3>
-    <div class="feds" id="feds"></div>
-
-    <div class="study rv">
-      <div class="study-txt">
-        <span class="eyebrow">Исследование из справочника</span>
-        <h3>Munogen + Activize: выносливость и работоспособность</h3>
-        <p>14 мужчин 40–55 лет — любители с хорошей и очень хорошей подготовкой в велоспорте — 4 недели принимали Munogen за 30 минут до тренировки и Activize утром и перед тренировкой.</p>
-        <div class="study-bars">
-          <div><span>Максимальное жиросжигание</span><div class="sb"><i class="before" style="--h:30%"></i><i class="after" style="--h:78%"></i></div><b>+24%</b></div>
-          <div><span>Лактатный порог</span><div class="sb"><i class="before" style="--h:52%"></i><i class="after" style="--h:72%"></i></div><b>+7,2%</b></div>
-        </div>
-        <p class="small">Серый — до, красный — после; в среднем по группе. Участники смогли тренироваться напряжённее, интенсивнее и дольше.</p>
+    <div class="study2 rv">
+      <div class="study2-t">
+        <span>Исследование из справочника</span>
+        <b>Munogen + Activize: выносливость</b>
+        <p>14 велолюбителей 40–55 лет, 4 недели: Munogen за 30 минут до тренировки, Activize утром и перед тренировкой.</p>
       </div>
-      <blockquote>
-        «Месяц каждое утро и перед основными тренировками я принимал Activize, а утром — 2 капсулы Munogen. Через месяц тест на эргометре показал, что мои показатели намного превосходят прежние. Теперь эти продукты — часть моей повседневной жизни, путешествий и тренировок».
-        <cite>Йенс Рот, вице-чемпион Европы по кросс-триатлону (из справочника, сокращённо)</cite>
-      </blockquote>
+      <div class="study2-n"><b>+24%</b><span>максимальное жиросжигание</span></div>
+      <div class="study2-n"><b>+7,2%</b><span>лактатный порог</span></div>
     </div>
-
     <div class="ath-head">
       <h3 class="sub-h" style="margin:0">Спортсмены FitLine</h3>
-      <div class="ath-tools">
-        <select id="athSport" aria-label="Вид спорта"></select>
-        <select id="athCountry" aria-label="Страна"></select>
-      </div>
+      <a class="ath-all" href="sport/">Все 44 спортсмена и федерации →</a>
     </div>
     <div class="ath-grid" id="athGrid"></div>
-    <div class="center"><button class="btn btn-ghost" id="athMore">Показать ещё</button></div>
   </div>
 </section>
 
 <!-- LIFESTYLE -->
-<section class="alt" id="lifestyle">
+<section id="lifestyle">
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">LifeStyle</span>
       <h2>Двигайтесь легко. Живите активно</h2>
       <p class="lead">Рецепты рекомендует д-р Маркус Икен — эксперт по питанию, член IFBB и научного совета: до 600 ккал, много белка, мало углеводов, минимум обработки.</p>
     </div>
+    <div class="life-wrap">
     <div class="tabs" id="lifeTabs" role="tablist">
       <button class="tab on" data-life="recipes">🥗 Рецепты</button>
       <button class="tab" data-life="workouts">🏃 Тренировки</button>
       <button class="tab" data-life="blog">📖 Статьи</button>
     </div>
+    <div class="life-box">
     <div class="life-panel" id="life-recipes">
       <div class="chips" id="recChips"></div>
       <div class="rec-grid" id="recGrid"></div>
@@ -402,6 +389,8 @@
     <div class="life-panel" id="life-blog" hidden>
       <p class="muted">Статьи о питании, здоровье, фитнесе и красоте. Полные тексты — на официальном сайте FitLine.</p>
       <div class="blog-grid" id="blogGrid"></div>
+    </div>
+    </div>
     </div>
   </div>
 </section>
@@ -585,7 +574,7 @@
       </div>
       <div>
         <h4>О FitLine</h4>
-        <a href="#about">8 причин</a><a href="#science">Наука и качество</a><a href="#council">Научный совет</a><a href="#athletes">Спортсмены</a><a href="partner/">Как стать партнёром</a><a href="blog/fitline-original/">Как купить оригинал</a><a href="optimal-set/">Оптимальный сет</a><a href="blog/">Статьи</a><a href="workouts/">Тренировки</a><a href="#athletes">Спорт и чемпионы</a>
+        <a href="#about">8 причин</a><a href="#science">Наука и качество</a><a href="#council">Научный совет</a><a href="#athletes">Спортсмены</a><a href="partner/">Как стать партнёром</a><a href="blog/fitline-original/">Как купить оригинал</a><a href="optimal-set/">Оптимальный сет</a><a href="blog/">Статьи</a><a href="workouts/">Тренировки</a><a href="sport/">Спорт и чемпионы</a>
       </div>
       <div>
         <h4>Связаться</h4>
@@ -614,7 +603,7 @@
 <a class="wa-float" data-wa href="#" target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.5-.3z"/></svg></a>
 <div class="toast" id="toast"></div>
 
-<script src="data.js?v=84"></script>
-<script src="app.js?v=84"></script>
+<script src="data.js?v=86"></script>
+<script src="app.js?v=86"></script>
 </body>
 </html>

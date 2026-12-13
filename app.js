@@ -128,21 +128,8 @@ function showProg(i){
 }
 progTabs.onclick=e=>{const b=e.target.closest(".prog-tab");if(b)showProg(+b.dataset.i)};
 
-/* ---------- athletes ---------- */
-$("#feds").innerHTML=FEDS.map(([a,n])=>`<span><b>${a}</b>${n}</span>`).join("");
-const sports=[...new Set(ATHLETES.map(a=>a[2]))].sort((a,b)=>a.localeCompare(b,"ru"));
-const countries=[...new Set(ATHLETES.map(a=>a[1]))].sort((a,b)=>a.localeCompare(b,"ru"));
-$("#athSport").innerHTML=`<option value="">Все виды спорта</option>`+sports.map(s=>`<option>${s}</option>`).join("");
-$("#athCountry").innerHTML=`<option value="">Все страны</option>`+countries.map(s=>`<option>${s}</option>`).join("");
-let athShown=12;
-function renderAth(){
-  const sp=$("#athSport").value, co=$("#athCountry").value;
-  const res=ATHLETES.filter(a=>(!sp||a[2]===sp)&&(!co||a[1]===co));
-  $("#athGrid").innerHTML=res.slice(0,athShown).map(([n,c,s,d])=>`<div class="ath"><div class="av">${SPORT_IC[s]||"🏅"}</div><div><span class="meta">${s} · ${c}</span><b>${n}</b><p>${d}</p></div></div>`).join("")||`<p class="muted">Нет спортсменов по этому фильтру.</p>`;
-  $("#athMore").hidden=res.length<=athShown;
-}
-$("#athSport").onchange=$("#athCountry").onchange=()=>{athShown=12;renderAth()};
-$("#athMore").onclick=()=>{athShown+=12;renderAth()};
+/* ---------- athletes (на главной — 4 карточки, полный список на /sport/) ---------- */
+$("#athGrid").innerHTML=ATHLETES.slice(0,4).map(([n,c,s,d])=>`<div class="ath"><div class="av">${SPORT_IC[s]||"🏅"}</div><div><span class="meta">${s} · ${c}</span><b>${n}</b><p>${d}</p></div></div>`).join("");
 
 /* ---------- lifestyle ---------- */
 const lifeTabs=$("#lifeTabs");
@@ -466,7 +453,7 @@ addEventListener("scroll",()=>document.querySelector("header").classList.toggle(
 const rvObs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");rvObs.unobserve(en.target)}}),{threshold:.15});
 document.querySelectorAll(".rv,.ntc,.study").forEach(el=>rvObs.observe(el));
 
-render(); showSys(0); showProg(0); renderAth(); renderRec(); syncList();
+render(); showSys(0); showProg(0); renderRec(); syncList();
 
 /* прямая ссылка на тест: fitline-club.asia/test или /#test */
 function quizFromLink(){

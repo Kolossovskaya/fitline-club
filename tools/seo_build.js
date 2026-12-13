@@ -200,7 +200,7 @@ const pageUrl = (lang, slug) => SITE + (lang === "kk" ? "/kk/" : "/") + slug + "
 function ctxFor(lang) {
   return {
     price: id => { const q = D.ru.PRICES[id], p = D[lang].P.find(x => x.id === id); return q && p ? { name: p.name, retail: fmt(q[2]), partner: fmt(q[0]) } : null; },
-    raw: id => D.ru.PRICES[id], fmt,
+    raw: id => D.ru.PRICES[id], fmt, lang, data: D[lang],
     reg: D.ru.REG_URL, wa: t => `https://wa.me/${D.ru.WHATSAPP}?text=${encodeURIComponent(t)}`,
     cat: PBASE[lang], home: HOME[lang], partner: (lang === "kk" ? "/kk/" : "/") + "partner/",
   };
