@@ -97,7 +97,7 @@ kk = re.sub(r'src="app\.js\?', 'src="app.kk.js?', kk)
 # переключатель языка: на казахской странице ведёт на русскую
 kk = kk.replace('<a class="lang-btn" data-lang href="kk.html" hreflang="kk" lang="kk" title="Қазақ тілі">ҚАЗ</a>',
                 '<a class="lang-btn" data-lang href="./" hreflang="ru" lang="ru" title="Русский язык">РУС</a>', 1)
-kk = re.sub(r'href="((?:products|partner|blog|optimal-set)/[^"]*)"', r'href="kk/\1"', kk)
+kk = re.sub(r'href="((?:products|partner|blog|optimal-set|workouts)/[^"]*)"', r'href="kk/\1"', kk)
 open('kk.html', 'w', encoding='utf-8', newline='').write(kk)
 open('data.kk.js', 'w', encoding='utf-8', newline='').write(build_js(open('data.js', encoding='utf-8').read()))
 app = build_js(open('app.js', encoding='utf-8').read())
