@@ -1232,3 +1232,22 @@ a.guarantee:hover .g-go{background:#1d5e2a}
 @media (max-width:520px){.life-box .rec-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.life-box .rec .tags i:not(.veg){display:none}.life-box .rec p{-webkit-line-clamp:2}}
 .life-box .rec .tags{right:10px;overflow:hidden}.life-box .rec .tags i{white-space:nowrap}.life-box .rec .tags i:nth-child(n+3){display:none}
 @media (max-width:520px){.life-box .rec h3{font-size:14px;hyphens:auto;overflow-wrap:anywhere}.life-box .rec .body{padding:12px}}
+/* NTC — компактный премиальный блок */
+.ntc2{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 1.05fr;gap:36px;align-items:center;margin-top:22px;padding:34px 38px;border-radius:28px;background:#141414;color:#fff;isolation:isolate}
+.ntc2::before{content:"";position:absolute;z-index:-1;width:560px;height:560px;left:-180px;top:-260px;border-radius:50%;background:radial-gradient(circle,rgba(200,16,46,.55),transparent 62%)}
+.ntc2::after{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;border:1px solid rgba(255,255,255,.08);pointer-events:none}
+.ntc2-k{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#ff6b80}
+.ntc2 h2{font-size:clamp(22px,2.3vw,28px);line-height:1.2;margin:8px 0 10px}
+.ntc2-h>p{color:#c9c9cf;font-size:15px;line-height:1.55;margin:0}
+.ntc2-stat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.ntc2-stat div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:12px 14px}
+.ntc2-stat b{display:block;font-family:var(--head);font-weight:800;font-size:26px;line-height:1.1;color:#ff6b80}
+.ntc2-stat span{font-size:12.5px;line-height:1.35;color:#c9c9cf}
+.ntc2-steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ntc2-steps li{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px 16px;transition:background .25s,transform .25s}
+.ntc2-steps li:hover{background:rgba(255,255,255,.09);transform:translateX(4px)}
+.ntc2-steps i{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:var(--head);font-weight:800;font-size:14px;background:var(--red);color:#fff;box-shadow:0 0 0 4px rgba(200,16,46,.22)}
+.ntc2-steps b{display:block;font-family:var(--head);font-size:15.5px;line-height:1.3}
+.ntc2-steps p{margin:3px 0 0;font-size:13.5px;line-height:1.45;color:#c9c9cf}
+@media (max-width:900px){.ntc2{grid-template-columns:minmax(0,1fr);gap:20px;padding:26px 20px;border-radius:22px}}
+@media (max-width:420px){.ntc2-stat b{font-size:22px}}
