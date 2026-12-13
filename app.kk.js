@@ -261,7 +261,7 @@ function quizCalc(){
   extras=extras.slice(0,4);
   const areas=Object.entries(QUIZ_AREAS).map(([k,a])=>{
     const qs=QUIZ.map((q,i)=>[q,i]).filter(([q])=>q.area===k), n=qs.length, y=qs.filter(([q,i])=>yes(i)).length;
-    const r=n?y/n:0; return {k,...a,r,lv:r===0?"ok":r<.5?"mid":"hi"};
+    const r=n?y/n:0; return {k,...a,r,lv:y===0?"ok":(y>=2&&r>.5)?"hi":"mid"}; // один ответ «да» — «стоит поддержать», а не «нужна поддержка»
   });
   const schemes=[...new Set(QUIZ.map((q,i)=>yes(i)&&q.scheme).filter(Boolean))];
   const tips=Object.entries(QUIZ_TIPS).filter(([i])=>yes(+i)).map(([,t])=>t);
