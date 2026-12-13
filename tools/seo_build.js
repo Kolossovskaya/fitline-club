@@ -116,7 +116,7 @@ function foot(lang) {
 function priceHTML(lang, p) {
   const q = D.ru.PRICES[p.id], t = T[lang];
   if (!q) return `<div class="price"><span class="none">${D.ru.P.find(x => x.id === p.id).badge === "Скоро в KZ" ? t.soon : t.none}</span></div>`;
-  return `<div class="price"><div class="main"><b>${fmt(q[0])} <small>₸</small></b><span class="pt">${q[1]}<i>P</i></span></div><span class="lbl">${t.priceMain}</span><span class="rt">${t.retail}: ${fmt(q[2])} ₸</span><span class="unit">${q[3]}</span></div>`;
+  return `<div class="price"><div class="main"><b>${fmt(q[0])} <small>₸</small></b><span class="pt">${q[1]}<i>P</i></span></div><span class="lbl">${t.priceMain}</span><span class="rt">${t.retail}: ${fmt(q[2])} ₸</span></div>`;
 }
 const crumbs = (lang, items) => `<nav class="crumbs" aria-label="breadcrumbs">${items.map(([n, u], i) => u && i < items.length - 1 ? `<a href="${u}">${esc(n)}</a>` : `<span>${esc(n)}</span>`).join(" › ")}</nav>`;
 const crumbsLD = items => ({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items.map(([n, u], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: u.startsWith("http") ? u : SITE + u })) });

@@ -51,7 +51,7 @@ function setDiet(d){
 }
 const fmt=n=>n.toLocaleString("ru-RU").replace(/\s/g,"\u00a0");
 const priceBox=id=>{const q=PRICES[id]; if(!q) return `<div class="kzp"><span class="kzp-none">Бағасын нақтылаңыз</span></div>`;
-  return `<div class="kzp"><div class="kzp-main"><b>${fmt(q[0])}<sup>00</sup> <small>₸</small></b><span class="kzp-pt">${q[1]}<i>P</i></span></div><span class="kzp-rt">Бөлшек сауда бағасы: ${fmt(q[2])} ₸</span><span class="kzp-unit">${q[3]}</span></div>`};
+  return `<div class="kzp"><div class="kzp-main"><b>${fmt(q[0])}<sup>00</sup> <small>₸</small></b><span class="kzp-pt">${q[1]}<i>P</i></span></div><span class="kzp-rt">Бөлшек сауда бағасы: ${fmt(q[2])} ₸</span></div>`};
 const PROD=document.documentElement.lang==="kk"?"kk/products/":"products/";
 function card(p){
   const inL=list.includes(p.id);
