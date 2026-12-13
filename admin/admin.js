@@ -196,17 +196,21 @@ V.security = () => {
   (doc.match(/(?:src|href)="https?:\/\/([^/"]+)/g) || []).forEach(m => hosts.add(m.replace(/.*\/\//, "")));
   const scripts = (doc.match(/<script[^>]+src="([^"]+)"/g) || []).map(m => m.match(/src="([^"]+)"/)[1]);
   const ext = scripts.filter(s => /^https?:/.test(s));
+  const known = [];
+  if (/ym\.js|mc\.yandex\.ru/.test(doc)) { known.push("Яндекс Метрика"); hosts.add("mc.yandex.ru"); }
+  if (/googletagmanager\.com|gtag\(/.test(doc)) { known.push("Google Analytics"); hosts.add("www.googletagmanager.com"); }
+  const allExt = [...known, ...ext.map(esc)];
   const forms = (doc.match(/<form/g) || []).length;
   const row = (t, s, lv, txt) => `<div class="row"><div><b>${t}</b><small>${s}</small></div>${pill(lv, txt)}</div>`;
   return `<div class="panel"><h3>Состояние</h3><p class="sub">Сайт статический: нет базы данных, личного кабинета и форм с паролями — поэтому и ломать в нём почти нечего.</p>
     ${row("HTTPS", "все страницы открываются только по защищённому соединению", location.protocol === "https:" || LOCAL ? "ok" : "bad", "включён")}
     ${row("Сертификат", c?.ok ? `${esc(c.issuer)} · действует до ${c.until} · продлевается автоматически` : "данные появятся после первой проверки", certLv(), c?.ok ? c.days_left + " дн." : "нет данных")}
-    ${row("Сторонние скрипты", ext.length ? ext.map(esc).join(", ") : "на страницах работают только собственные скрипты сайта", ext.length ? "warn" : "ok", ext.length ? ext.length + " шт." : "нет")}
+    ${row("Сторонние скрипты", allExt.length ? allExt.join(", ") + (ext.length ? "" : " — счётчик посещаемости, подключён сознательно") : "на страницах работают только собственные скрипты сайта", ext.length ? "warn" : "ok", allExt.length ? allExt.length + " шт." : "нет")}
     ${row("Формы ввода данных", forms ? forms + " форм на главной" : "сайт не собирает личные данные — заявки уходят в WhatsApp", forms ? "warn" : "ok", forms ? "есть" : "нет")}
     ${row("Платформа /admin", "скрыта от поисковиков (noindex), в меню сайта не показывается; данные здесь только публичные", "ok", "скрыта")}
     ${row("Ключи и пароли", "на сайте и в платформе нет ни одного ключа — GitHub читается без авторизации", "ok", "нет")}</div>
     <div class="panel"><h3>Внешние подключения главной страницы</h3><p class="sub">домены, к которым обращается сайт — шрифты, видео, мессенджер, регистрация</p>
-    <table class="tbl"><tr><th>Домен</th><th>Для чего</th></tr>${[...hosts].sort().map(h => `<tr><td class="mono">${esc(h)}</td><td>${/fonts/.test(h) ? "шрифты Google" : /youtube|ytimg/.test(h) ? "видео YouTube" : /wa\.me|whatsapp/.test(h) ? "WhatsApp" : /registration/.test(h) ? "регистрация PM-International" : /fitline/.test(h) ? "официальный сайт FitLine" : /instagram/.test(h) ? "Instagram" : "ссылка"}</td></tr>`).join("")}</table></div>`;
+    <table class="tbl"><tr><th>Домен</th><th>Для чего</th></tr>${[...hosts].sort().map(h => `<tr><td class="mono">${esc(h)}</td><td>${/fonts/.test(h) ? "шрифты Google" : /youtube|ytimg/.test(h) ? "видео YouTube" : /wa\.me|whatsapp/.test(h) ? "WhatsApp" : /registration/.test(h) ? "регистрация PM-International" : /fitline/.test(h) ? "официальный сайт FitLine" : /instagram/.test(h) ? "Instagram" : /yandex/.test(h) ? "счётчик Яндекс Метрики (статистика посещений)" : /googletagmanager|google-analytics/.test(h) ? "Google Analytics" : "ссылка"}</td></tr>`).join("")}</table></div>`;
 };
 
 V.deploys = () => {
