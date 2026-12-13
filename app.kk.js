@@ -174,7 +174,8 @@ function openRec(id){
 }
 $("#recGrid").onclick=e=>{const b=e.target.closest(".rec");if(b)openRec(b.dataset.rec)};
 document.querySelector("[data-recipes-veg]").onclick=()=>{showLife("recipes");recF="Вегетариандық";renderRec();goTo("#lifestyle")};
-$("#woGrid").innerHTML=WORKOUTS.map(([ic,t,c,m,sl])=>`<a class="wo" href="${document.documentElement.lang==="kk"?"kk/":""}workouts/#${sl}"><div class="top"><span class="ic">${ic}</span><span class="min">${m} мин</span></div><b>${t}</b><span>${c}</span></a>`).join("");
+{const WB=(document.documentElement.lang==="kk"?"kk/":"")+"workouts/",TOP=["abs-workout","glutes-workout","low-impact-cardio","morning-yoga-flow","lower-abs-workout","stretching","chair-yoga","full-body-workout"];
+$("#woGrid").innerHTML=TOP.map(sl=>WORKOUTS.find(w=>w[4]===sl)).filter(Boolean).map(([ic,t,c,m,sl,yt])=>`<a class="wo wo-v" href="${WB}#${sl}"><span class="th"><img src="https://i.ytimg.com/vi/${yt}/mqdefault.jpg" alt="${t}" loading="lazy" width="320" height="180"><i></i><em>${m} ${MIN_TXT}</em></span><b>${t}</b><span>${c}</span></a>`).join("")+`<a class="wo-all" href="${WB}">${ALL_WO_TXT}</a>`;}
 $("#blogGrid").innerHTML=BLOG.map(([c,t,a])=>a?`<button class="post post-in" data-art="${a}"><span>${c}</span><b>${t}</b><em>Мақаланы оқу →</em></button>`:`<a class="post" href="${off("/blogs")}" target="_blank" rel="noopener"><span>${c}</span><b>${t}</b><em>fitline.com-да оқу ↗</em></a>`).join("");
 function openArt(id){const a=ARTICLES[id];if(!a)return;const p=a.prod&&byId[a.prod];
   openModal(`<button class="close" data-close aria-label="Жабу">×</button><article class="art"><span class="eyebrow">${a.cat}</span><h3>${a.title}</h3><p class="art-lead">${a.lead}</p>${a.body}

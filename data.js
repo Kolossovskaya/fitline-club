@@ -311,15 +311,16 @@ const RECIPES = [
 ];
 
 /* ================= ТРЕНИРОВКИ и СТАТЬИ (fitline.com) ================= */
+const MIN_TXT = "мин", ALL_WO_TXT = "Все 22 тренировки с видео →";
 const WORKOUTS = [
- ["🏃","Кардио без прыжков","С весом тела",6,"low-impact-cardio"],["🍑","Ягодицы","С весом тела",6,"glutes-workout"],["💪","Пресс","Силовая",6,"abs-workout"],
- ["🔥","Нижний пресс","Функциональная",6,"lower-abs-workout"],["🧱","Весь кор","С весом тела",7,"whole-core-workout"],["↔️","Косые мышцы","С весом тела",8,"obliques-workout"],
- ["⚡","Интенсивный пресс","Функциональная",5,"intense-abs-workout"],["🌅","Утренняя йога","Йога",8,"morning-yoga-flow"],["🌙","Вечерняя йога","Йога",10,"evening-yoga-flow"],
- ["🦵","Мобильность бёдер","Гибкость",9,"hips-mobility"],["🪑","Йога на стуле","Йога",7,"chair-yoga"],["🧘","Снятие напряжения в спине","Йога",9,"release-back-tensions"],
- ["🤸","Растяжка всего тела","Функциональная",6,"full-body-workout"],["🏋️","Тренировка всего тела","С весом тела",5,"hit-workout"],
- ["⏱️","HIIT за 4 минуты","Интервальная",4,"stretching"],["🎗️","Мобильность с резинкой","Гибкость",5,"mobility-workout"],["🙌","Верх тела","Силовая",4,"upper-body-workout"],
- ["⭐","Джампинг джек","Кардио",6,"jump-squats-lunges-workout"],["🦘","Приседания с прыжком","Силовая",5,"squats-workout"],["🧗","Скалолаз","Кардио",4,"mountain-climbers-workout"],
- ["💥","Бёрпи","Функциональная",5,"burpees-workout"],["🪵","Планка","Силовая",5,"core-plank-workout"]
+ ["🏃","Кардио без прыжков","С весом тела",6,"low-impact-cardio","KrvnVPWn-t4"],["🍑","Ягодицы","С весом тела",6,"glutes-workout","IBtcZ36hbaE"],["💪","Пресс","Силовая",6,"abs-workout","wFe1IYxqSTM"],
+ ["🔥","Нижний пресс","Функциональная",6,"lower-abs-workout","7fqSqFnZlM8"],["🧱","Весь кор","С весом тела",7,"whole-core-workout","-OHlMx21iN4"],["↔️","Косые мышцы","С весом тела",8,"obliques-workout","0uTUR-cHeSQ"],
+ ["⚡","Интенсивный пресс","Функциональная",5,"intense-abs-workout","dLVkYfObFPU"],["🌅","Утренняя йога","Йога",8,"morning-yoga-flow","FFu9uNuvKJI"],["🌙","Вечерняя йога","Йога",10,"evening-yoga-flow","2rRtr9QpPBg"],
+ ["🦵","Мобильность бёдер","Гибкость",9,"hips-mobility","YthUcri9Pjs"],["🪑","Йога на стуле","Йога",7,"chair-yoga","pEf0uRc4e78"],["🧘","Снятие напряжения в спине","Йога",9,"release-back-tensions","FJs6MVyehCY"],
+ ["🤸","Растяжка всего тела","Функциональная",6,"full-body-workout","PODB_A69e2o"],["🏋️","Тренировка всего тела","С весом тела",5,"hit-workout","qpkXgIZTalk"],
+ ["⏱️","HIIT за 4 минуты","Интервальная",4,"stretching","COXm01a9Xrg"],["🎗️","Мобильность с резинкой","Гибкость",5,"mobility-workout","wOIRGYP8kYQ"],["🙌","Верх тела","Силовая",4,"upper-body-workout","h1kyFOQXllY"],
+ ["⭐","Джампинг джек","Кардио",6,"jump-squats-lunges-workout","eqM1F1wOGlE"],["🦘","Приседания с прыжком","Силовая",5,"squats-workout","MmCb6yNHucY"],["🧗","Скалолаз","Кардио",4,"mountain-climbers-workout","QcxnG_TSlW4"],
+ ["💥","Бёрпи","Функциональная",5,"burpees-workout","TeQEUz3xHV0"],["🪵","Планка","Силовая",5,"core-plank-workout","h_bAHhdVV6E"]
 ];
 const BLOG = [
  ["Здоровье","Как есть углеводы летом и не чувствовать тяжести","summer"],["Здоровье","Как питание поддерживает иммунитет каждый день","immune"],
