@@ -6,6 +6,8 @@ const toast = t=>{const el=$("#toast");el.textContent=t;el.classList.add("on");c
 const centerIn=(box,el)=>{if(box&&el)box.scrollTo({left:el.offsetLeft-box.clientWidth/2+el.offsetWidth/2,behavior:"smooth"})};
 const goTo = sel=>document.querySelector(sel)?.scrollIntoView({behavior:"smooth"});
 let list = JSON.parse(localStorage.getItem("fl-list")||"[]").filter(id=>byId[id]);
+let qty = JSON.parse(localStorage.getItem("fl-qty")||"{}");
+const qn = id=>Math.max(1,parseInt(qty[id])||1);
 
 /* official links */
 document.querySelectorAll("[data-reg]").forEach(a=>a.href=REG_URL);
@@ -95,18 +97,32 @@ overlay.onclick=closeAll;
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll();if(e.key==="Enter"&&e.target.matches(".p-card"))openP(e.target.dataset.open)});
 
 /* ---------- my list ---------- */
-function msg(){return "Здравствуйте! Пишу с сайта FitLine-Club. Хочу узнать подробнее о продуктах FitLine:\n"+list.map((id,i)=>`${i+1}. ${byId[id].name}`).join("\n")}
+function totals(){let p=0,r=0,pt=0,miss=0;list.forEach(id=>{const q=PRICES[id],k=qn(id);if(q){p+=q[0]*k;r+=q[2]*k;pt+=q[1]*k}else miss++});return {p,r,pt,miss}}
+function msgLine(id,i){const q=PRICES[id],k=qn(id);return `${i+1}. ${byId[id].name} — ${k} шт.`+(q?" — "+fmt(q[0]*k)+" ₸":"")}
+function msg(){const t=totals();return "Здравствуйте! Пишу с сайта FitLine-Club. Хочу узнать подробнее о продуктах FitLine:\n"+list.map(msgLine).join("\n")+(t.p?"\n"+`Итого: ${fmt(t.p)} ₸ по цене для партнёров (розничная цена: ${fmt(t.r)} ₸), ${t.pt} P`:"")}
 function waLink(text){return WHATSAPP?`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`:"#"}
+function dItem(id){const q=PRICES[id],k=qn(id);
+  const unit=q?fmt(q[0])+" ₸ · "+q[1]+" P":"Цену уточняйте";
+  const tot=q?fmt(q[0]*k)+" ₸":"—";
+  return `<div class="d-item"><img src="img/${id}.jpg" alt=""><div class="d-info"><b>${esc(byId[id].name)}</b><span>${unit}</span></div><div class="d-right"><strong>${tot}</strong><div class="d-qty"><button data-dec="${id}" aria-label="Меньше">−</button><i>${k}</i><button data-inc="${id}" aria-label="Больше">+</button></div></div><button class="d-rm" data-rm="${id}" aria-label="Убрать">×</button></div>`}
+function dSum(){const t=totals();
+  const save=t.r>t.p?`<a class="ds-save" href="${REG_URL}" target="_blank" rel="noopener">💡 С регистрацией в клубе экономия ${fmt(t.r-t.p)} ₸ →</a>`:"";
+  const miss=t.miss?`<small class="ds-miss">Без учёта товаров, цену которых нужно уточнить: ${t.miss}</small>`:"";
+  return `<div class="ds-row"><span>Розничная цена</span><span class="ds-r">${fmt(t.r)} ₸</span></div><div class="ds-row ds-main"><span>Итого для партнёров</span><b>${fmt(t.p)} ₸</b></div><div class="ds-row ds-pt"><span>Баллы</span><span>${t.pt} P</span></div>`+save+miss}
 function syncList(){
   localStorage.setItem("fl-list",JSON.stringify(list));
-  const c=$("#listCount");c.textContent=list.length;c.classList.toggle("on",list.length>0);
-  $("#dItems").innerHTML=list.length?list.map(id=>`<div class="d-item"><img src="img/${id}.jpg" alt=""><b>${esc(byId[id].name)}</b><button data-rm="${id}" aria-label="Убрать">×</button></div>`).join("")
+  Object.keys(qty).forEach(k=>{if(!list.includes(k))delete qty[k]});
+  localStorage.setItem("fl-qty",JSON.stringify(qty));
+  const n=list.reduce((s,id)=>s+qn(id),0);
+  const c=$("#listCount");c.textContent=n;c.classList.toggle("on",n>0);
+  $("#dItems").innerHTML=list.length?list.map(dItem).join("")
     :`<p style="color:var(--muted);padding:20px 0">Список пуст. Нажмите ＋ на карточке продукта, чтобы добавить.</p>`;
+  $("#dSum").innerHTML=list.length?dSum():"";
   $("#sendList").href=waLink(msg());
   document.querySelectorAll("[data-add]").forEach(b=>{const on=list.includes(b.dataset.add);b.classList.toggle("in",on);
     b.textContent=b.classList.contains("btn")?(on?"✓ В списке":"＋ Добавить в список"):(on?"✓":"＋")});
 }
-function toggle(id){if(list.includes(id)){list=list.filter(x=>x!==id);toast("Убрано из списка")}else{list.push(id);toast("Добавлено в список")}syncList()}
+function toggle(id){if(list.includes(id)){list=list.filter(x=>x!==id);toast("Убрано из списка")}else{list.push(id);syncList();const t=totals();return toast(t.p?`Добавлено в список · итого ${fmt(t.p)} ₸`:"Добавлено в список")}syncList()}
 function openDrawer(){drawer.classList.add("on");overlay.classList.add("on");document.body.style.overflow="hidden"}
 $("#openList").onclick=openDrawer; $("#ctaList").onclick=openDrawer; $("#closeDrawer").onclick=closeAll;
 $("#copyList").onclick=()=>{if(!list.length)return toast("Список пуст");navigator.clipboard.writeText(msg()).then(()=>toast("Скопировано"))};
@@ -387,6 +403,8 @@ document.addEventListener("click",e=>{
   const aa=e.target.closest("[data-addall]"); if(aa){const ids=healthProducts(HEALTH.find(x=>x.id===aa.dataset.addall));ids.forEach(id=>{if(!list.includes(id))list.push(id)});syncList();toast("Продукты схемы добавлены в список");return}
   const add=e.target.closest("[data-add]"); if(add){e.stopPropagation();toggle(add.dataset.add);return}
   const rm=e.target.closest("[data-rm]"); if(rm){toggle(rm.dataset.rm);return}
+  const inc=e.target.closest("[data-inc]"); if(inc){const id=inc.dataset.inc;qty[id]=Math.min(99,qn(id)+1);syncList();return}
+  const dec=e.target.closest("[data-dec]"); if(dec){const id=dec.dataset.dec;if(qn(id)>1){qty[id]=qn(id)-1;syncList()}return}
   const pr=e.target.closest("[data-prog]"); if(pr){showProg(+pr.dataset.prog)}
   if(e.target.closest("[data-close]")){closeAll();return}
   const ar=e.target.closest("[data-art]"); if(ar){openArt(ar.dataset.art);return}
