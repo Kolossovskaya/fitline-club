@@ -108,7 +108,7 @@ function foot(lang) {
 <footer class="pf"><div class="pw">
   <p class="disc"><b>⚠</b> ${t.disc}</p>
   <p>${t.partner}</p>
-  <p><a href="${HOME[lang]}">fitline-club.asia</a> · <a href="tel:${D.ru.PHONE}">${D.ru.PHONE_TXT}</a> · <a href="https://wa.me/${D.ru.WHATSAPP}" target="_blank" rel="noopener">WhatsApp</a></p>
+  <p><a href="${HOME[lang]}">fitline-club.asia</a> · <a href="tel:${D.ru.PHONE}">${D.ru.PHONE_TXT}</a> · <a href="https://wa.me/${D.ru.WHATSAPP}" target="_blank" rel="noopener">WhatsApp</a> · <a href="${lang === "kk" ? "/kk/" : "/"}ethics/">${lang === "kk" ? "PM-International этика кодексі" : "Кодекс этики PM-International"}</a></p>
 </div></footer>
 </body>
 </html>

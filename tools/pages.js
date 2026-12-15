@@ -206,5 +206,5 @@ module.exports = ctx => {
       ],
     },
   },
-  ], ...require("./commerce.js")(ctx), ...require("./articles.js")(ctx), ...require("./science.js")(ctx), ...require("./workouts.js")(ctx), ...require("./sport.js")(ctx)];
+  ], ...require("./commerce.js")(ctx), ...require("./articles.js")(ctx), ...require("./science.js")(ctx), ...require("./workouts.js")(ctx), ...require("./sport.js")(ctx), ...require("./ethics.js")(ctx)];
 };
