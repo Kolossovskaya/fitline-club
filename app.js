@@ -400,7 +400,7 @@ document.addEventListener("keydown",e=>{
 /* ---------- global clicks ---------- */
 document.addEventListener("click",e=>{
   const bf=e.target.closest("[data-bigfont]"); if(bf){const on=modal.classList.toggle("big");bf.textContent=on?"A−":"A+";return}
-  const aa=e.target.closest("[data-addall]"); if(aa){const ids=healthProducts(HEALTH.find(x=>x.id===aa.dataset.addall));ids.forEach(id=>{if(!list.includes(id))list.push(id)});syncList();toast("Продукты схемы добавлены в список");return}
+  const aa=e.target.closest("[data-addall]"); if(aa){const ids=healthProducts(HEALTH.find(x=>x.id===aa.dataset.addall)).filter(id=>byId[id].badge!=="Скоро в KZ");ids.forEach(id=>{if(!list.includes(id))list.push(id)});syncList();toast("Продукты схемы добавлены в список");return}
   const add=e.target.closest("[data-add]"); if(add){e.stopPropagation();toggle(add.dataset.add);return}
   const rm=e.target.closest("[data-rm]"); if(rm){toggle(rm.dataset.rm);return}
   const inc=e.target.closest("[data-inc]"); if(inc){const id=inc.dataset.inc;qty[id]=Math.min(99,qn(id)+1);syncList();return}
