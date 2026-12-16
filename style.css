@@ -1291,3 +1291,16 @@ a.guarantee:hover .g-go{background:#1d5e2a}
 .rh-note{background:#fff7e6;border-radius:12px;padding:12px 14px;margin:0 0 4px;font-size:14.5px}
 .rh .m-actions .btn-reg{color:#fff}
 @media (max-width:600px){.rh{padding:22px 16px 18px}.rh-steps{grid-template-columns:minmax(0,1fr)}.rh h3{font-size:20px;padding-right:30px}}
+
+/* ---------- компактнее: отступ перед каталогом и карточки «Подбор по здоровью» ---------- */
+section#health{padding-bottom:44px}
+section#catalog{padding-top:52px}
+@media (min-width:601px){
+  .h-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,255px),1fr));gap:10px}
+  .h-card{gap:10px;padding:9px 12px;min-height:62px;border-radius:15px;border-width:1.5px}
+  .h-card .hic{width:40px;height:40px;border-radius:12px;font-size:21px}
+  .h-card b{font-size:clamp(14px,5.2cqi,15.5px)}
+  .h-card small{font-size:12.5px;margin-top:1px}
+  .h-card .go{width:24px;height:24px;font-size:15px}
+}
+@media (max-width:600px){section#health{padding-bottom:36px}section#catalog{padding-top:44px}.h-grid{gap:8px}.h-card{gap:6px;padding:10px 10px 10px;border-radius:14px}.h-card .hic{width:36px;height:36px;border-radius:11px;font-size:20px}.h-card b{font-size:14.5px}.h-card small{font-size:12px}}
