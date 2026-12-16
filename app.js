@@ -473,6 +473,24 @@ document.querySelectorAll(".rv,.ntc,.study").forEach(el=>rvObs.observe(el));
 
 render(); showSys(0); showProg(0); renderRec(); syncList();
 
+/* ---------- помощь в регистрации (видео + шаги) ---------- */
+const REG_STEPS=["Откройте ссылку «Регистрация» — она уже содержит номер вашего спонсора","Выберите стартовый набор — например, Manager Quickstart","Добавьте выбранные продукты в автозаказ (по желанию)","Заполните личные данные: имя, адрес, телефон и e-mail","Выберите способ доставки","Проверьте сводку заказа","Выберите способ оплаты и подтвердите заказ","Готово: вы получите личный номер партнёра"];
+function openRegHelp(){
+  openModal('<button class="close" data-close aria-label="Закрыть">×</button>'+
+   '<div class="rh"><span class="eyebrow">Помощь в регистрации</span><h3>Как зарегистрироваться в PM-International</h3>'+
+   '<p class="rh-sub">Видеоинструкция на 2 минуты: весь путь от ссылки до личного номера партнёра.</p>'+
+   '<div class="rh-video"><video controls playsinline preload="none" poster="img/reg-video-poster.jpg"><source src="video/registration-ru.mp4" type="video/mp4"></video></div>'+
+   '<p class="rh-lang">Видео на русском языке</p>'+
+   '<ol class="rh-steps">'+REG_STEPS.map(t=>"<li>"+t+"</li>").join("")+'</ol>'+
+   '<p class="rh-note">💬 Что-то не получается? Напишите мне — помогу пройти регистрацию шаг за шагом.</p>'+
+   '<div class="m-actions"><a class="btn btn-reg" href="'+REG_URL+'" target="_blank" rel="noopener">✨ Перейти к регистрации</a>'+
+   '<a class="btn btn-primary" href="'+waLink("Здравствуйте! Пишу с сайта FitLine-Club. Помогите, пожалуйста, с регистрацией в PM-International.")+'" target="_blank" rel="noopener">💬 Нужна помощь — WhatsApp</a></div></div>',true);
+  if(window.ym)ym(115043559,"reachGoal","reg_help");
+}
+document.addEventListener("click",e=>{if(e.target.closest("[data-reghelp]"))openRegHelp()});
+if(location.hash==="#reg-help")setTimeout(openRegHelp,300);
+addEventListener("hashchange",()=>{if(location.hash==="#reg-help")openRegHelp()});
+
 /* прямая ссылка на тест: fitline-club.asia/test или /#test */
 function quizFromLink(){
   if(location.hash==="#test"){

@@ -1276,3 +1276,18 @@ a.guarantee:hover .g-go{background:#1d5e2a}
 .ds-save{font-size:13px;font-weight:700;color:var(--green,#2e7d32);text-decoration:none;margin-top:2px}
 .ds-save:hover{text-decoration:underline}
 .ds-miss{font-size:12px;color:var(--muted)}
+
+/* ---------- помощь в регистрации ---------- */
+.btn-help{border-color:#e3a008!important}
+.rh{padding:30px 30px 26px}
+.rh h3{font-family:var(--head,inherit);font-size:24px;margin:6px 0 6px;line-height:1.2}
+.rh-sub{color:#55555b;margin:0 0 14px}
+.rh-video{border-radius:16px;overflow:hidden;background:#000;aspect-ratio:16/9}
+.rh-video video{width:100%;height:100%;display:block}
+.rh-lang{font-size:12.5px;color:#85858b;margin:6px 0 14px}
+.rh-steps{list-style:none;counter-reset:rh;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 14px;padding:0}
+.rh-steps li{counter-increment:rh;position:relative;background:#f6f6f4;border-radius:12px;padding:10px 12px 10px 44px;font-size:14.5px;line-height:1.4}
+.rh-steps li::before{content:counter(rh);position:absolute;left:10px;top:9px;width:24px;height:24px;border-radius:8px;background:linear-gradient(120deg,#e3a008,#d97706);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
+.rh-note{background:#fff7e6;border-radius:12px;padding:12px 14px;margin:0 0 4px;font-size:14.5px}
+.rh .m-actions .btn-reg{color:#fff}
+@media (max-width:600px){.rh{padding:22px 16px 18px}.rh-steps{grid-template-columns:minmax(0,1fr)}.rh h3{font-size:20px;padding-right:30px}}
