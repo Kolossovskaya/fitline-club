@@ -1304,3 +1304,12 @@ section#catalog{padding-top:52px}
   .h-card .go{width:24px;height:24px;font-size:15px}
 }
 @media (max-width:600px){section#health{padding-bottom:36px}section#catalog{padding-top:44px}.h-grid{gap:8px}.h-card{gap:6px;padding:10px 10px 10px;border-radius:14px}.h-card .hic{width:36px;height:36px;border-radius:11px;font-size:20px}.h-card b{font-size:14.5px}.h-card small{font-size:12px}}
+
+/* ---------- компактные отступы между разделами (было 100px + 100px) ---------- */
+section{padding:56px 0}
+.biz,.cta2{padding:60px 0}
+@media (max-width:600px){section{padding:44px 0}.biz,.cta2{padding:44px 0}}
+section.hero{padding:84px 0 96px}
+@media (max-width:600px){section.hero{padding:44px 0 56px}}
+section#health{padding-bottom:40px}
+section#catalog{padding-top:44px}
