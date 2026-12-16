@@ -3,6 +3,20 @@
    В body можно использовать ctx: цены (ctx.price), ссылки (ctx.reg, ctx.wa, ctx.shop, ctx.cat). */
 module.exports = ctx => {
   const { price, reg, wa, cat, home } = ctx;
+  const regHelp = kk => {
+    const steps = kk
+      ? ["«Тіркелу» сілтемесін ашыңыз — онда демеушіңіздің нөмірі бар", "Бастапқы жиынтықты таңдаңыз — мысалы, Manager Quickstart", "Таңдалған өнімдерді автотапсырысқа қосыңыз (қалауыңыз бойынша)", "Жеке деректерді толтырыңыз: аты-жөні, мекенжай, телефон және e-mail", "Жеткізу тәсілін таңдаңыз", "Тапсырыс қорытындысын тексеріңіз", "Төлем тәсілін таңдап, тапсырысты растаңыз", "Дайын: сіз серіктестің жеке нөмірін аласыз"]
+      : ["Откройте ссылку «Регистрация» — она уже содержит номер вашего спонсора", "Выберите стартовый набор — например, Manager Quickstart", "Добавьте выбранные продукты в автозаказ (по желанию)", "Заполните личные данные: имя, адрес, телефон и e-mail", "Выберите способ доставки", "Проверьте сводку заказа", "Выберите способ оплаты и подтвердите заказ", "Готово: вы получите личный номер партнёра"];
+    return `<div class="rh2" id="reg-help" hidden>
+<h3>${kk ? "PM-International-ға қалай тіркелуге болады — 2 минуттық бейне" : "Как зарегистрироваться в PM-International — видео на 2 минуты"}</h3>
+<div class="rh2-video"><video controls playsinline preload="none" poster="/img/reg-video-poster.jpg"><source src="/video/registration-ru.mp4" type="video/mp4"></video></div>
+<p class="rh2-lang">${kk ? "Бейне орыс тілінде" : "Видео на русском языке"}</p>
+<ol class="rh2-steps">${steps.map(t => `<li>${t}</li>`).join("")}</ol>
+<p class="rh2-note">${kk ? "💬 Бірдеңе шықпай жатыр ма? Маған жазыңыз — тіркелуден қадам-қадаммен өтуге көмектесемін." : "💬 Что-то не получается? Напишите мне — помогу пройти регистрацию шаг за шагом."}</p>
+<div class="acts"><a class="btn wa" href="${wa(kk ? "Сәлеметсіз бе! FitLine-Club сайтынан жазып отырмын. PM-International-ға тіркелуге көмектесіңізші." : "Здравствуйте! Пишу с сайта FitLine-Club. Помогите, пожалуйста, с регистрацией в PM-International.")}" target="_blank" rel="noopener">${kk ? "💬 Көмек керек — WhatsApp" : "💬 Нужна помощь — WhatsApp"}</a></div>
+</div>
+<script>document.querySelectorAll("[data-rh2]").forEach(b=>b.addEventListener("click",()=>{const h=document.getElementById("reg-help");h.hidden=false;h.scrollIntoView({behavior:"smooth",block:"start"});if(window.ym)ym(115043559,"reachGoal","reg_help")}));if(location.hash==="#reg-help"){const h=document.getElementById("reg-help");h.hidden=false;setTimeout(()=>h.scrollIntoView({block:"start"}),200)}</script>`;
+  };
   const ex = ["activize", "powercocktail", "restorate", "omega"];
   const top = ["powercocktail", "activize", "basics", "restorate", "omega", "q10", "proshape", "gen50"];
   const topRows = top.map(id => { const p = price(id); return p ? `<tr><td><a href="${cat}${id}/">FitLine ${p.name}</a></td><td class="r">${p.retail} ₸</td><td class="r"><b>${p.partner} ₸</b></td></tr>` : ""; }).join("");
@@ -44,7 +58,8 @@ module.exports = ctx => {
 <li><b>Напишите мне в WhatsApp</b> — помогу оформить первый заказ со скидкой и подобрать продукты.</li>
 <li><b>Учитесь и растите,</b> если хотите развивать дело: обучение компании, готовые материалы и поддержка наставника.</li>
 </ol>
-<div class="acts"><a class="btn red" href="${reg}" target="_blank" rel="noopener">✨ Зарегистрироваться</a><a class="btn wa" href="${wa("Здравствуйте! Пишу с сайта FitLine-Club. Хочу стать партнёром FitLine — расскажите подробнее.")}" target="_blank" rel="noopener">💬 Задать вопрос</a></div>
+<div class="acts"><a class="btn red" href="${reg}" target="_blank" rel="noopener">✨ Зарегистрироваться</a><button type="button" class="btn help" data-rh2>🙋 Помощь в регистрации</button><a class="btn wa" href="${wa("Здравствуйте! Пишу с сайта FitLine-Club. Хочу стать партнёром FitLine — расскажите подробнее.")}" target="_blank" rel="noopener">💬 Задать вопрос</a></div>
+${regHelp(false)}
 </section>
 
 <section class="blk"><h2>Кому подходит</h2><p>Мамам в декрете, активным пенсионерам, тренерам и спортсменам, специалистам по здоровью, тем, кто ищет дополнительный доход или хочет работать онлайн из любого города Казахстана. И всем, кто уже пьёт FitLine и хочет платить меньше.</p></section>`,
@@ -88,7 +103,8 @@ module.exports = ctx => {
 <li><b>Маған WhatsApp-қа жазыңыз</b> — жеңілдікпен алғашқы тапсырысты рәсімдеуге және өнімдерді таңдауға көмектесемін.</li>
 <li><b>Оқып, өсіңіз,</b> егер ісіңізді дамытқыңыз келсе: компанияның оқуы, дайын материалдар және тәлімгердің қолдауы.</li>
 </ol>
-<div class="acts"><a class="btn red" href="${reg}" target="_blank" rel="noopener">✨ Тіркелу</a><a class="btn wa" href="${wa("Сәлеметсіз бе! FitLine-Club сайтынан жазып отырмын. FitLine серіктесі болғым келеді — толығырақ айтып беріңізші.")}" target="_blank" rel="noopener">💬 Сұрақ қою</a></div>
+<div class="acts"><a class="btn red" href="${reg}" target="_blank" rel="noopener">✨ Тіркелу</a><button type="button" class="btn help" data-rh2>🙋 Тіркелуге көмек</button><a class="btn wa" href="${wa("Сәлеметсіз бе! FitLine-Club сайтынан жазып отырмын. FitLine серіктесі болғым келеді — толығырақ айтып беріңізші.")}" target="_blank" rel="noopener">💬 Сұрақ қою</a></div>
+${regHelp(true)}
 </section>
 
 <section class="blk"><h2>Кімге қолайлы</h2><p>Декреттегі аналарға, белсенді зейнеткерлерге, жаттықтырушылар мен спортшыларға, денсаулық мамандарына, қосымша табыс іздейтіндерге немесе Қазақстанның кез келген қаласынан онлайн жұмыс істегісі келетіндерге. Және FitLine-ды қазірдің өзінде ішіп, аз төлегісі келетіндердің барлығына.</p></section>`,
