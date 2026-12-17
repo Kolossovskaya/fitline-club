@@ -503,14 +503,17 @@ document.querySelectorAll(".rv,.ntc,.study").forEach(el=>rvObs.observe(el));
 render(); showSys(0); showProg(0); renderRec(); syncList();
 
 /* ---------- видео о продукте ---------- */
+function vidEyebrow(v,p){return v.eyebrow?v.eyebrow:p?"Өнім туралы бейне":"Жиынтық туралы бейне"}
+function vidNote(v){return v.note?esc(v.note)+" · ":""}
+function vidLinkBtn(v){return '<a class="btn btn-primary" href="'+(document.documentElement.lang==="kk"?"kk/":"")+v.link+'">'+esc(v.linkLabel)+'</a>'}
 function openVideo(id){
-  const v=VIDEOS[id]; if(!v) return; const p=byId[id], s=SETS.find(x=>x.video===id); if(!p&&!s) return;
-  const name=p?"FitLine "+p.name:s.name;
+  const v=VIDEOS[id]; if(!v) return; const p=byId[id], s=SETS.find(x=>x.video===id); if(!p&&!s&&!v.name) return;
+  const name=p?"FitLine "+p.name:s?s.name:v.name;
   openModal(`<button class="close" data-close aria-label="Жабу">×</button>
-   <div class="rh pv"><span class="eyebrow">${p?"Өнім туралы бейне":"Жиынтық туралы бейне"}</span><h3>${esc(name)}</h3>
+   <div class="rh pv"><span class="eyebrow">${vidEyebrow(v,p)}</span><h3>${esc(name)}</h3>
    <div class="rh-video"><video controls playsinline autoplay preload="metadata" poster="${v.poster}"><source src="${v.src}" type="video/mp4"></video></div>
-   <p class="rh-lang">${vidLangLong(v)} · ${v.dur}</p>
-   <div class="m-actions">${p?prodDetailBtn(id):setDetailBtn(s)}
+   <p class="rh-lang">${vidNote(v)}${vidLangLong(v)} · ${v.dur}</p>
+   <div class="m-actions">${p?prodDetailBtn(id):s?setDetailBtn(s):vidLinkBtn(v)}
    <a class="btn btn-ghost" href="${waLink("Сәлеметсіз бе! FitLine-Club сайтынан бейнені көрдім: "+name+". Толығырақ білгім келеді.")}" target="_blank" rel="noopener">💬 WhatsApp-та сұрау</a></div></div>`,true);
   if(window.ym)ym(115043559,"reachGoal","product_video",{product:id});
 }
