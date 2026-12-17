@@ -773,6 +773,12 @@ const QUIZ_BASICS = [
 ];
 
 // Цены FitLine Казахстан, ₸ (fitline.com/kz, декабрь 2026): [цена, баллы, розничная цена, цена за единицу]
+/* ---------- Видео о продуктах ----------
+   Чтобы привязать новое видео: файл — в папку video/, обложку — в img/,
+   и добавить сюда одну строку с id продукта (как в списке P). */
+const VIDEOS={
+  zellschutz:{src:"video/zellschutz-ru.mp4",poster:"img/video-zellschutz.jpg",title:"Zellschutz (Antioxy) 1 минутта",dur:"1:01",iso:"PT1M1S",date:"2026-12-17"}
+};
 const PRICES={activize:[16065,33,22950,"91 800 ₸ / кг"],
 basics:[31416,58,44880,"87 266,67 ₸ / кг"],
 powercocktail:[48195,91,68850,"107 100 ₸ / кг"],

@@ -55,12 +55,14 @@ const fmt=n=>n.toLocaleString("ru-RU").replace(/\s/g,"\u00a0");
 const priceBox=id=>{const q=PRICES[id]; if(!q) return `<div class="kzp"><span class="kzp-none">Цену уточняйте</span></div>`;
   return `<div class="kzp"><div class="kzp-main"><b>${fmt(q[0])}<sup>00</sup> <small>₸</small></b><span class="kzp-pt">${q[1]}<i>P</i></span></div><span class="kzp-rt">Розничная цена: ${fmt(q[2])} ₸</span></div>`};
 const PROD=document.documentElement.lang==="kk"?"kk/products/":"products/";
+function vidBtn(id){if(!VIDEOS[id])return "";return `<button type="button" class="p-vid" data-video="${id}" title="Смотреть видео"><i>▶</i>Видео</button>`}
+function vidBig(id){if(!VIDEOS[id])return "";return `<button type="button" class="m-vid" data-video="${id}"><i>▶</i><span><b>Смотреть видео о продукте</b><small>на русском · ${VIDEOS[id].dur}</small></span></button>`}
 function card(p){
   const inL=list.includes(p.id);
   const tags=[...p.diet].map(d=>`<i>${{v:"Vegan",g:"GF",l:"LF"}[d]}</i>`).join("");
   return `<article class="p-card" data-open="${p.id}" tabindex="0" role="button" aria-label="${esc(p.name)}">
     <div class="img">${p.badge?`<b class="p-badge${p.badge==="Лимитировано"?" lim":""}">${p.badge}</b>`:""}<img src="img/${p.id}.jpg" alt="${esc(p.name)}" loading="lazy"></div>
-    <div class="body"><span class="cat">${CATS[p.cats[0]]}</span><h3><a class="p-link" href="${PROD}${p.id}/" tabindex="-1">${esc(p.name)}</a></h3><p>${esc(p.tag)}</p>
+    <div class="body"><span class="cat">${CATS[p.cats[0]]}</span><div class="p-head"><h3><a class="p-link" href="${PROD}${p.id}/" tabindex="-1">${esc(p.name)}</a></h3>${vidBtn(p.id)}</div><p>${esc(p.tag)}</p>
     ${priceBox(p.id)}<div class="row"><div class="diet-tags">${tags}</div></div></div></article>`;
 }
 function render(){
@@ -85,14 +87,14 @@ function openP(id){
   const inL=list.includes(id);
   openModal(`<button class="close" data-close aria-label="Закрыть">×</button>
    <div class="m-img"><img src="img/${p.id}.jpg" alt="${esc(p.name)}"></div>
-   <div class="m-body"><span class="eyebrow">${p.cats.map(c=>CATS[c]).join(" · ")}</span><h3>FitLine ${esc(p.name)}</h3><p class="tag">${esc(p.tag)}</p><div class="m-pr">${priceBox(p.id)}</div>
+   <div class="m-body"><span class="eyebrow">${p.cats.map(c=>CATS[c]).join(" · ")}</span><h3>FitLine ${esc(p.name)}</h3><p class="tag">${esc(p.tag)}</p>${vidBig(id)}<div class="m-pr">${priceBox(p.id)}</div>
    ${p.diet?`<div class="diet-tags" style="margin-bottom:6px">${[...p.diet].map(d=>`<i>${DIETS[d]}</i>`).join("")}</div>`:""}
    <h4>Для чего</h4><ul>${p.ben.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>
    <h4>Состав</h4><p style="font-size:15px;color:var(--ink-2)">${esc(p.comp)}</p>
    <h4>Применение</h4><div class="use">${esc(p.use)}</div>
    <div class="m-actions"><button class="btn btn-primary" data-add="${p.id}">${inL?"✓ В списке":"＋ Добавить в список"}</button><a class="btn btn-ghost" href="${off("/products")}" target="_blank" rel="noopener">В магазин ↗</a><a class="btn btn-ghost" href="${PROD}${p.id}/">Страница продукта →</a></div></div>`);
 }
-function closeAll(){modal.classList.remove("on");drawer.classList.remove("on");overlay.classList.remove("on");document.body.style.overflow=""}
+function closeAll(){modal.querySelectorAll("video").forEach(v=>v.pause());modal.classList.remove("on");drawer.classList.remove("on");overlay.classList.remove("on");document.body.style.overflow=""}
 overlay.onclick=closeAll;
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll();if(e.key==="Enter"&&e.target.matches(".p-card"))openP(e.target.dataset.open)});
 
@@ -408,6 +410,7 @@ document.addEventListener("click",e=>{
   const pr=e.target.closest("[data-prog]"); if(pr){showProg(+pr.dataset.prog)}
   if(e.target.closest("[data-close]")){closeAll();return}
   const ar=e.target.closest("[data-art]"); if(ar){openArt(ar.dataset.art);return}
+  const vd=e.target.closest("[data-video]"); if(vd){openVideo(vd.dataset.video);return}
   const op=e.target.closest("[data-open]"); if(op){if(e.target.closest(".p-link")&&!(e.ctrlKey||e.metaKey||e.shiftKey))e.preventDefault();openP(op.dataset.open)}
 });
 
@@ -472,6 +475,18 @@ const rvObs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){e
 document.querySelectorAll(".rv,.ntc,.study").forEach(el=>rvObs.observe(el));
 
 render(); showSys(0); showProg(0); renderRec(); syncList();
+
+/* ---------- видео о продукте ---------- */
+function openVideo(id){
+  const v=VIDEOS[id],p=byId[id]; if(!v||!p) return;
+  openModal(`<button class="close" data-close aria-label="Закрыть">×</button>
+   <div class="rh pv"><span class="eyebrow">Видео о продукте</span><h3>FitLine ${esc(p.name)}</h3>
+   <div class="rh-video"><video controls playsinline autoplay preload="metadata" poster="${v.poster}"><source src="${v.src}" type="video/mp4"></video></div>
+   <p class="rh-lang">Видео на русском языке · ${v.dur}</p>
+   <div class="m-actions"><button class="btn btn-primary" data-open="${id}">Подробнее о продукте</button>
+   <a class="btn btn-ghost" href="${waLink("Здравствуйте! Посмотрел(а) видео о FitLine "+p.name+" на сайте FitLine-Club. Хочу узнать подробнее.")}" target="_blank" rel="noopener">💬 Спросить в WhatsApp</a></div></div>`,true);
+  if(window.ym)ym(115043559,"reachGoal","product_video",{product:id});
+}
 
 /* ---------- помощь в регистрации (видео + шаги) ---------- */
 const REG_STEPS=["Откройте ссылку «Регистрация» — она уже содержит номер вашего спонсора","Выберите стартовый набор — например, Manager Quickstart","Добавьте выбранные продукты в автозаказ (по желанию)","Заполните личные данные: имя, адрес, телефон и e-mail","Выберите способ доставки","Проверьте сводку заказа","Выберите способ оплаты и подтвердите заказ","Готово: вы получите личный номер партнёра"];

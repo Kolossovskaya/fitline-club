@@ -1313,3 +1313,17 @@ section.hero{padding:84px 0 96px}
 @media (max-width:600px){section.hero{padding:44px 0 56px}}
 section#health{padding-bottom:40px}
 section#catalog{padding-top:44px}
+
+/* ---------- видео о продукте: кнопка на карточке, в окне продукта ---------- */
+.p-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.p-head h3{min-width:0}
+.p-vid{flex:none;display:inline-flex;align-items:center;gap:6px;margin-top:-1px;border:0;cursor:pointer;background:var(--red-soft);color:var(--red);font:700 12.5px/1 var(--body);padding:5px 11px 5px 5px;border-radius:999px;transition:background .2s,color .2s,transform .2s}
+.p-vid i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font-style:normal;font-size:9px;padding-left:2px}
+.p-vid:hover,.p-vid:focus-visible{background:var(--red);color:#fff;transform:translateY(-1px)}
+.p-vid:hover i,.p-vid:focus-visible i{background:#fff;color:var(--red)}
+.m-vid{display:flex;align-items:center;gap:12px;width:100%;margin:4px 0 14px;padding:10px 14px 10px 10px;border:1.5px solid #f6c9d1;border-radius:16px;background:var(--red-soft);cursor:pointer;text-align:left;font:inherit;color:var(--ink);transition:border-color .2s,transform .2s}
+.m-vid:hover{border-color:var(--red);transform:translateY(-1px)}
+.m-vid i{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--red);color:#fff;font-style:normal;font-size:15px;padding-left:3px;box-shadow:0 6px 16px -6px rgba(200,16,46,.6)}
+.m-vid b{display:block;font-size:15px}
+.m-vid small{display:block;font-size:12.5px;color:var(--muted)}
+@media (max-width:600px){.p-head{flex-direction:column;gap:6px}.p-vid{font-size:12px;padding:4px 10px 4px 4px}.p-vid i{width:20px;height:20px}}
