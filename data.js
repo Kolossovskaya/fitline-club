@@ -779,7 +779,8 @@ const QUIZ_BASICS = [
 const VIDEOS={
   zellschutz:{src:"video/zellschutz-ru.mp4",poster:"img/video-zellschutz.jpg",title:"Zellschutz (Antioxy) за 1 минуту",dur:"1:01",iso:"PT1M1S",date:"2026-12-17"},
   q10:{src:"video/q10-microsolve.mp4",poster:"img/video-q10.jpg",title:"Q10 Plus: microSolve в стакане воды",dur:"0:49",iso:"PT49S",date:"2026-12-17",mute:true},
-  men:{src:"video/men-ru.mp4",poster:"img/video-men.jpg",title:"Men+: шафран, оксид азота и цинк",dur:"1:27",iso:"PT1M27S",date:"2026-12-17"}
+  men:{src:"video/men-ru.mp4",poster:"img/video-men.jpg",title:"Men+: шафран, оксид азота и цинк",dur:"1:27",iso:"PT1M27S",date:"2026-12-17"},
+  beauty:{src:"video/beauty-ru.mp4",poster:"img/video-beauty.jpg",title:"Beauty: коллаген для кожи, волос и ногтей",dur:"1:27",iso:"PT1M27S",date:"2026-12-17"}
 };
 /* Наборы: отдельные карточки в начале каталога (items — что кладётся в список и считается в цену) */
 const SETS=[
