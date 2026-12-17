@@ -139,7 +139,7 @@ function productPage(lang, p) {
     category: p.cats.map(c => d.CATS[c]).join(", "), url,
   };
   const vid = D.ru.VIDEOS && D.ru.VIDEOS[p.id], kk = lang === "kk";
-  if (vid) product.subjectOf = { "@type": "VideoObject", name: `FitLine ${p.name} — ${kk ? "өнім туралы бейне" : "видео о продукте"}`, description: p.tag, thumbnailUrl: `${SITE}/${vid.poster}`, contentUrl: `${SITE}/${vid.src}`, uploadDate: vid.date, duration: vid.iso, inLanguage: "ru" };
+  if (vid) product.subjectOf = { "@type": "VideoObject", name: `FitLine ${p.name} — ${kk ? "өнім туралы бейне" : "видео о продукте"}`, description: p.tag, thumbnailUrl: `${SITE}/${vid.poster}`, contentUrl: `${SITE}/${vid.src}`, uploadDate: vid.date, duration: vid.iso, ...(vid.mute ? {} : { inLanguage: "ru" }) };
   if (q) product.offers = { "@type": "Offer", price: q[2], priceCurrency: "KZT", availability: "https://schema.org/InStock", itemCondition: "https://schema.org/NewCondition", url, seller: ORG };
   const rel = d.P.filter(x => x.id !== p.id && x.cats.some(c => p.cats.includes(c))).slice(0, 4);
   const wa = `https://wa.me/${D.ru.WHATSAPP}?text=${encodeURIComponent(t.waText(p.name))}`;
@@ -157,7 +157,7 @@ ${crumbs(lang, items)}
     <div class="acts"><a class="btn wa" href="${wa}" target="_blank" rel="noopener">💬 ${t.ask}</a><a class="btn ghost" href="${D.ru.REG_URL}" target="_blank" rel="noopener">✨ ${t.reg}</a>${vid ? `<a class="btn vid" href="#video">▶ ${kk ? "Бейнені көру" : "Смотреть видео"}</a>` : ""}</div>
   </div>
 </article>
-${vid ? `<section class="blk pvid" id="video"><h2>${kk ? "Өнім туралы бейне" : "Видео о продукте"}</h2><div class="vwrap"><video controls playsinline preload="none" poster="/${vid.poster}"><source src="/${vid.src}" type="video/mp4"></video></div><p class="vnote">${kk ? "Бейне орыс тілінде" : "Видео на русском языке"} · ${vid.dur}</p></section>` : ""}
+${vid ? `<section class="blk pvid" id="video"><h2>${kk ? "Өнім туралы бейне" : "Видео о продукте"}</h2><div class="vwrap"><video controls playsinline preload="none" poster="/${vid.poster}"><source src="/${vid.src}" type="video/mp4"></video></div><p class="vnote">${vid.mute ? (kk ? "Көрнекі көрсетілім, сөзсіз" : "Наглядная демонстрация, без слов") : (kk ? "Бейне орыс тілінде" : "Видео на русском языке")} · ${vid.dur}</p></section>` : ""}
 <section class="blk"><h2>${t.why}</h2><ul>${p.ben.map(b => `<li>${esc(b)}</li>`).join("")}</ul></section>
 <section class="blk"><h2>${t.comp}</h2><p>${esc(p.comp)}</p></section>
 <section class="blk"><h2>${t.use}</h2><p>${esc(p.use)}</p></section>

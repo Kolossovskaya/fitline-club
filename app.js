@@ -55,8 +55,10 @@ const fmt=n=>n.toLocaleString("ru-RU").replace(/\s/g,"\u00a0");
 const priceBox=id=>{const q=PRICES[id]; if(!q) return `<div class="kzp"><span class="kzp-none">Цену уточняйте</span></div>`;
   return `<div class="kzp"><div class="kzp-main"><b>${fmt(q[0])}<sup>00</sup> <small>₸</small></b><span class="kzp-pt">${q[1]}<i>P</i></span></div><span class="kzp-rt">Розничная цена: ${fmt(q[2])} ₸</span></div>`};
 const PROD=document.documentElement.lang==="kk"?"kk/products/":"products/";
+function vidLang(v){return v.mute?"без слов":"на русском"}
+function vidLangLong(v){return v.mute?"Наглядная демонстрация, без слов":"Видео на русском языке"}
 function vidBtn(id){if(!VIDEOS[id])return "";return `<button type="button" class="p-vid" data-video="${id}" title="Смотреть видео"><i>▶</i>Видео</button>`}
-function vidBig(id){if(!VIDEOS[id])return "";return `<button type="button" class="m-vid" data-video="${id}"><i>▶</i><span><b>Смотреть видео о продукте</b><small>на русском · ${VIDEOS[id].dur}</small></span></button>`}
+function vidBig(id){if(!VIDEOS[id])return "";return `<button type="button" class="m-vid" data-video="${id}"><i>▶</i><span><b>Смотреть видео о продукте</b><small>${vidLang(VIDEOS[id])} · ${VIDEOS[id].dur}</small></span></button>`}
 function card(p){
   const inL=list.includes(p.id);
   const tags=[...p.diet].map(d=>`<i>${{v:"Vegan",g:"GF",l:"LF"}[d]}</i>`).join("");
@@ -482,7 +484,7 @@ function openVideo(id){
   openModal(`<button class="close" data-close aria-label="Закрыть">×</button>
    <div class="rh pv"><span class="eyebrow">Видео о продукте</span><h3>FitLine ${esc(p.name)}</h3>
    <div class="rh-video"><video controls playsinline autoplay preload="metadata" poster="${v.poster}"><source src="${v.src}" type="video/mp4"></video></div>
-   <p class="rh-lang">Видео на русском языке · ${v.dur}</p>
+   <p class="rh-lang">${vidLangLong(v)} · ${v.dur}</p>
    <div class="m-actions"><button class="btn btn-primary" data-open="${id}">Подробнее о продукте</button>
    <a class="btn btn-ghost" href="${waLink("Здравствуйте! Посмотрел(а) видео о FitLine "+p.name+" на сайте FitLine-Club. Хочу узнать подробнее.")}" target="_blank" rel="noopener">💬 Спросить в WhatsApp</a></div></div>`,true);
   if(window.ym)ym(115043559,"reachGoal","product_video",{product:id});
