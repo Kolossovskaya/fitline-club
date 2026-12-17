@@ -780,6 +780,10 @@ const VIDEOS={
   zellschutz:{src:"video/zellschutz-ru.mp4",poster:"img/video-zellschutz.jpg",title:"Zellschutz (Antioxy) 1 минутта",dur:"1:01",iso:"PT1M1S",date:"2026-12-17"},
   q10:{src:"video/q10-microsolve.mp4",poster:"img/video-q10.jpg",title:"Q10 Plus: microSolve бір стақан суда",dur:"0:49",iso:"PT49S",date:"2026-12-17",mute:true}
 };
+/* Наборы: отдельные карточки в начале каталога (items — что кладётся в список и считается в цену) */
+const SETS=[
+  {id:"optimal",name:"Оңтайлы жиынтық",tag:"Таңертең PowerCocktail, кешке Restorate — күнделікті тамақтанудың негізі.",items:["powercocktail","restorate"],img:"img/optimal-set.jpg",video:"",page:"optimal-set/",diet:"gl"}
+];
 /* mute:true — в видео нет речи (только музыка), подпись будет «без слов» */
 const PRICES={activize:[16065,33,22950,"91 800 ₸ / кг"],
 basics:[31416,58,44880,"87 266,67 ₸ / кг"],

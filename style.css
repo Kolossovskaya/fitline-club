@@ -1327,3 +1327,8 @@ section#catalog{padding-top:44px}
 .m-vid b{display:block;font-size:15px}
 .m-vid small{display:block;font-size:12.5px;color:var(--muted)}
 @media (max-width:600px){.p-head{flex-direction:column;gap:6px}.p-vid{font-size:12px;padding:4px 10px 4px 4px}.p-vid i{width:20px;height:20px}}
+
+/* карточка набора в каталоге */
+.p-badge.set{background:#2c3e66}
+.p-set{outline:2px solid #f6c9d1;outline-offset:-2px}
+.set-items{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 6px}

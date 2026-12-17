@@ -59,6 +59,27 @@ function vidLang(v){return v.mute?"сөзсіз":"орыс тілінде"}
 function vidLangLong(v){return v.mute?"Көрнекі көрсетілім, сөзсіз":"Бейне орыс тілінде"}
 function vidBtn(id){if(!VIDEOS[id])return "";return `<button type="button" class="p-vid" data-video="${id}" title="Бейнені көру"><i>▶</i>Бейне</button>`}
 function vidBig(id){if(!VIDEOS[id])return "";return `<button type="button" class="m-vid" data-video="${id}"><i>▶</i><span><b>Өнім туралы бейнені көру</b><small>${vidLang(VIDEOS[id])} · ${VIDEOS[id].dur}</small></span></button>`}
+function setSum(s){let a=0,b=0,c=0;for(const id of s.items){const q=PRICES[id];if(q){a+=q[0];b+=q[1];c+=q[2]}}return [a,b,c]}
+function setPrice(s){const q=setSum(s);return `<div class="kzp"><div class="kzp-main"><b>${fmt(q[0])}<sup>00</sup> <small>₸</small></b><span class="kzp-pt">${q[1]}<i>P</i></span></div><span class="kzp-rt">Бөлшек сауда бағасы: ${fmt(q[2])} ₸</span></div>`}
+function setCard(s){
+  const tags=[...s.diet].map(d=>`<i>${{v:"Vegan",g:"GF",l:"LF"}[d]}</i>`).join("");
+  return `<article class="p-card p-set" data-set="${s.id}" tabindex="0" role="button" aria-label="${esc(s.name)}">
+    <div class="img"><b class="p-badge set">Жиынтық</b><img src="${s.img}" alt="${esc(s.name)}" loading="lazy"></div>
+    <div class="body"><span class="cat">Жиынтық · ${s.items.length} қаптама</span><div class="p-head"><h3>${esc(s.name)}</h3>${vidBtn(s.video)}</div><p>${esc(s.tag)}</p>
+    ${setPrice(s)}<div class="row"><div class="diet-tags">${tags}</div></div></div></article>`;
+}
+function setMatch(s){return (curCat==="all"||curCat==="base")&&[...diets].every(d=>s.diet.includes(d))&&(!query||(s.name+" "+s.tag+" "+s.items.map(i=>byId[i].name).join(" ")).toLowerCase().includes(query))}
+function setDetailBtn(s){return '<button class="btn btn-primary" data-set="'+s.id+'">Жиынтық туралы толығырақ</button>'}
+function prodDetailBtn(id){return '<button class="btn btn-primary" data-open="'+id+'">Өнім туралы толығырақ</button>'}
+function openSet(id){
+  const s=SETS.find(x=>x.id===id); if(!s) return; const v=VIDEOS[s.video];
+  openModal(`<button class="close" data-close aria-label="Жабу">×</button>
+   <div class="rh pv"><span class="eyebrow">FitLine жиынтығы</span><h3>${esc(s.name)}</h3><p class="rh-sub">${esc(s.tag)}</p>
+   ${v?`<div class="rh-video"><video controls playsinline preload="metadata" poster="${v.poster}"><source src="${v.src}" type="video/mp4"></video></div><p class="rh-lang">${vidLangLong(v)} · ${v.dur}</p>`:""}
+   <div class="set-items">${s.items.map(i=>`<button class="mini" data-open="${i}"><img src="img/${i}.jpg" alt="">${byId[i].name}</button>`).join("")}</div>
+   <div class="m-pr">${setPrice(s)}</div>
+   <div class="m-actions"><button class="btn btn-primary" data-addset="${s.id}">＋ Жиынтықты тізімге қосу</button><a class="btn btn-ghost" href="${(document.documentElement.lang==="kk"?"kk/":"")+s.page}">Жиынтық туралы толығырақ →</a></div></div>`,true);
+}
 function card(p){
   const inL=list.includes(p.id);
   const tags=[...p.diet].map(d=>`<i>${{v:"Vegan",g:"GF",l:"LF"}[d]}</i>`).join("");
@@ -71,8 +92,9 @@ function render(){
   const res=P.filter(p=>(curCat==="all"||p.cats.includes(curCat))
     &&[...diets].every(d=>p.diet.includes(d))
     &&(!query||(p.name+" "+p.tag+" "+p.ben.join(" ")+" "+p.comp+" "+p.cats.map(c=>CATS[c]).join(" ")).toLowerCase().includes(query)));
-  $("#grid").innerHTML=res.map(card).join("");
-  $("#empty").style.display=res.length?"none":"block";
+  const sets=SETS.filter(setMatch);
+  $("#grid").innerHTML=sets.map(setCard).join("")+res.map(card).join("");
+  $("#empty").style.display=(res.length+sets.length)?"none":"block";
 }
 
 /* ---------- needs ---------- */
@@ -98,7 +120,7 @@ function openP(id){
 }
 function closeAll(){modal.querySelectorAll("video").forEach(v=>v.pause());modal.classList.remove("on");drawer.classList.remove("on");overlay.classList.remove("on");document.body.style.overflow=""}
 overlay.onclick=closeAll;
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll();if(e.key==="Enter"&&e.target.matches(".p-card"))openP(e.target.dataset.open)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll();if(e.key==="Enter"&&e.target.matches(".p-card")){if(e.target.dataset.set)openSet(e.target.dataset.set);else openP(e.target.dataset.open)}});
 
 /* ---------- my list ---------- */
 function totals(){let p=0,r=0,pt=0,miss=0;list.forEach(id=>{const q=PRICES[id],k=qn(id);if(q){p+=q[0]*k;r+=q[2]*k;pt+=q[1]*k}else miss++});return {p,r,pt,miss}}
@@ -413,6 +435,8 @@ document.addEventListener("click",e=>{
   if(e.target.closest("[data-close]")){closeAll();return}
   const ar=e.target.closest("[data-art]"); if(ar){openArt(ar.dataset.art);return}
   const vd=e.target.closest("[data-video]"); if(vd){openVideo(vd.dataset.video);return}
+  const ast=e.target.closest("[data-addset]"); if(ast){const s=SETS.find(x=>x.id===ast.dataset.addset);s.items.forEach(id=>{if(!list.includes(id))list.push(id)});syncList();toast("Жиынтық тізімге қосылды");return}
+  const st=e.target.closest("[data-set]"); if(st){openSet(st.dataset.set);return}
   const op=e.target.closest("[data-open]"); if(op){if(e.target.closest(".p-link")&&!(e.ctrlKey||e.metaKey||e.shiftKey))e.preventDefault();openP(op.dataset.open)}
 });
 
@@ -480,13 +504,14 @@ render(); showSys(0); showProg(0); renderRec(); syncList();
 
 /* ---------- видео о продукте ---------- */
 function openVideo(id){
-  const v=VIDEOS[id],p=byId[id]; if(!v||!p) return;
+  const v=VIDEOS[id]; if(!v) return; const p=byId[id], s=SETS.find(x=>x.video===id); if(!p&&!s) return;
+  const name=p?"FitLine "+p.name:s.name;
   openModal(`<button class="close" data-close aria-label="Жабу">×</button>
-   <div class="rh pv"><span class="eyebrow">Өнім туралы бейне</span><h3>FitLine ${esc(p.name)}</h3>
+   <div class="rh pv"><span class="eyebrow">${p?"Өнім туралы бейне":"Жиынтық туралы бейне"}</span><h3>${esc(name)}</h3>
    <div class="rh-video"><video controls playsinline autoplay preload="metadata" poster="${v.poster}"><source src="${v.src}" type="video/mp4"></video></div>
    <p class="rh-lang">${vidLangLong(v)} · ${v.dur}</p>
-   <div class="m-actions"><button class="btn btn-primary" data-open="${id}">Өнім туралы толығырақ</button>
-   <a class="btn btn-ghost" href="${waLink("Сәлеметсіз бе! FitLine-Club сайтынан FitLine "+p.name+" туралы бейнені көрдім. Толығырақ білгім келеді.")}" target="_blank" rel="noopener">💬 WhatsApp-та сұрау</a></div></div>`,true);
+   <div class="m-actions">${p?prodDetailBtn(id):setDetailBtn(s)}
+   <a class="btn btn-ghost" href="${waLink("Сәлеметсіз бе! FitLine-Club сайтынан бейнені көрдім: "+name+". Толығырақ білгім келеді.")}" target="_blank" rel="noopener">💬 WhatsApp-та сұрау</a></div></div>`,true);
   if(window.ym)ym(115043559,"reachGoal","product_video",{product:id});
 }
 
