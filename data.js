@@ -781,6 +781,7 @@ const VIDEOS={
   q10:{src:"video/q10-microsolve.mp4",poster:"img/video-q10.jpg",title:"Q10 Plus: microSolve в стакане воды",dur:"0:49",iso:"PT49S",date:"2026-12-17",mute:true},
   men:{src:"video/men-ru.mp4",poster:"img/video-men.jpg",title:"Men+: шафран, оксид азота и цинк",dur:"1:27",iso:"PT1M27S",date:"2026-12-17"},
   junior:{src:"video/junior-ru.mp4",poster:"img/video-junior.jpg",title:"PowerCocktail Junior: хорошее начало школьного дня",dur:"0:57",iso:"PT57S",date:"2026-12-18"},
+optimal:{src:"video/optimal-set-ru.mp4",poster:"img/video-optimal.jpg",title:"Оптимальный сет FitLine: Basics, Activize и Restorate",dur:"0:48",iso:"PT48S",date:"2026-12-18"},
 gen50:{src:"video/gen50-ru.mp4",poster:"img/video-gen50.jpg",title:"Generation 50+: поддержка мозга, сердца, зрения и гормонального баланса",dur:"1:21",iso:"PT1M21S",date:"2026-12-18"},
 restorate:{src:"video/restorate-ru.mp4",poster:"img/video-restorate.jpg",title:"Restorate: витамины и минералы для восстановления во время сна",dur:"1:20",iso:"PT1M20S",date:"2026-12-18"},
 proshape:{src:"video/proshape-ru.mp4",poster:"img/video-proshape.jpg",title:"ProShape Amino: 8 незаменимых аминокислот для тренировок",dur:"1:00",iso:"PT60S",date:"2026-12-18"},
@@ -790,7 +791,7 @@ beauty:{src:"video/beauty-ru.mp4",poster:"img/video-beauty.jpg",title:"Beauty: �
 };
 /* Наборы: отдельные карточки в начале каталога (items — что кладётся в список и считается в цену) */
 const SETS=[
-  {id:"optimal",name:"Оптимальный сет",tag:"PowerCocktail утром и Restorate вечером — основа питания на каждый день.",items:["powercocktail","restorate"],img:"img/optimal-set.jpg",video:"",page:"optimal-set/",diet:"gl"}
+  {id:"optimal",name:"Оптимальный сет",tag:"Basics и Activize утром, Restorate вечером — основа питания на каждый день.",items:["basics","activize","restorate"],img:"img/optimal-set3.jpg",video:"optimal",page:"optimal-set/",diet:"gl"}
 ];
 /* mute:true — в видео нет речи (только музыка), подпись будет «без слов» */
 const PRICES={activize:[16065,33,22950,"91 800 ₸ / кг"],
