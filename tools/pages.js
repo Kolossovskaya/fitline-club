@@ -129,7 +129,7 @@ ${regHelp(true)}
       body: `
 <section class="blk"><h2>Сколько стоит FitLine: цены в тенге</h2>
 <div class="tbl-wrap"><table class="tbl"><tr><th>Продукт</th><th class="r">Розничная цена</th><th class="r">Для партнёров</th></tr>${topRows}</table></div>
-<p>Цены на все продукты — в <a href="${cat}">каталоге FitLine</a>. Самый популярный набор — <a href="/optimal-set/">Оптимальный сет</a> (PowerCocktail + Restorate).</p></section>
+<p>Цены на все продукты — в <a href="${cat}">каталоге FitLine</a>. Самый популярный набор — <a href="/optimal-set/">Оптимальный сет</a> (Basics + Activize + Restorate).</p></section>
 
 <section class="blk"><h2>Где найти каталог FitLine</h2>
 <p>Каталог FitLine с ценами для Казахстана — <a href="${cat}">на этом сайте</a>: все продукты, состав, способ приёма, розничные цены и цены для партнёров в тенге. Каталог можно открыть с телефона, а по кнопке «В магазин» перейти к заказу в официальном магазине.</p></section>
@@ -179,7 +179,7 @@ ${regHelp(true)}
       body: `
 <section class="blk"><h2>FitLine қанша тұрады: теңгедегі бағалар</h2>
 <div class="tbl-wrap"><table class="tbl"><tr><th>Өнім</th><th class="r">Бөлшек баға</th><th class="r">Серіктестерге</th></tr>${topRows}</table></div>
-<p>Барлық өнімдердің бағалары — <a href="${cat}">FitLine каталогында</a>. Ең танымал жиынтық — <a href="/kk/optimal-set/">Оңтайлы жиынтық</a> (PowerCocktail + Restorate).</p></section>
+<p>Барлық өнімдердің бағалары — <a href="${cat}">FitLine каталогында</a>. Ең танымал жиынтық — <a href="/kk/optimal-set/">Оңтайлы жиынтық</a> (Basics + Activize + Restorate).</p></section>
 
 <section class="blk"><h2>FitLine каталогын қайдан табуға болады</h2>
 <p>Қазақстанға арналған бағалары бар FitLine каталогы — <a href="${cat}">осы сайтта</a>: барлық өнімдер, құрамы, қабылдау тәсілі, теңгедегі бөлшек және серіктес бағалары. Каталогты телефоннан ашуға болады, ал «Дүкенге» батырмасы арқылы ресми дүкенде тапсырыс беруге өтуге болады.</p></section>

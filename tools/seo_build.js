@@ -174,11 +174,11 @@ const HUB_FAQ = {
   ru: [["Где найти каталог FitLine с ценами?", "Здесь: на этой странице собраны все продукты FitLine, которые продаются в Казахстане, с розничными ценами и ценами для партнёров в тенге. На странице каждого продукта — состав и способ приёма."],
     ["Какова цена FitLine в Казахстане?", "Розничные цены — от 18 870 до 68 850 ₸ за упаковку. Партнёры PM-International покупают все продукты на 30% дешевле."],
     ["Где можно купить FitLine?", "В официальном магазине FitLine — самостоятельно или через партнёра PM-International, с доставкой по Казахстану. Напишите в WhatsApp — помогу оформить заказ."],
-    ["Сколько стоит Оптимальный сет FitLine?", "Оптимальный сет (PowerCocktail + Restorate) стоит 87 720 ₸ в рознице или 61 404 ₸ для партнёров."]],
+    ["Сколько стоит Оптимальный сет FitLine?", "Оптимальный сет (Basics + Activize + Restorate) стоит 86 700 ₸ в рознице или 60 690 ₸ для партнёров."]],
   kk: [["Бағалары бар FitLine каталогын қайдан табуға болады?", "Осында: бұл бетте Қазақстанда сатылатын FitLine-дың барлық өнімдері теңгедегі бөлшек және серіктес бағаларымен жинақталған. Әр өнім бетінде — құрамы мен қабылдау тәсілі."],
     ["Қазақстанда FitLine-дың бағасы қандай?", "Бөлшек бағалар — бір қаптама үшін 18 870-ден 68 850 ₸-ға дейін. PM-International серіктестері барлық өнімдерді 30% арзан сатып алады."],
     ["FitLine-ды қайдан сатып алуға болады?", "FitLine ресми дүкенінде — өз бетіңізше немесе PM-International серіктесі арқылы, Қазақстан бойынша жеткізумен. WhatsApp-қа жазыңыз — тапсырыс беруге көмектесемін."],
-    ["FitLine Оңтайлы жиынтығы қанша тұрады?", "Оңтайлы жиынтық (PowerCocktail + Restorate) бөлшек саудада 87 720 ₸ немесе серіктестерге 61 404 ₸ тұрады."]],
+    ["FitLine Оңтайлы жиынтығы қанша тұрады?", "Оңтайлы жиынтық (Basics + Activize + Restorate) бөлшек саудада 86 700 ₸ немесе серіктестерге 60 690 ₸ тұрады."]],
 };
 function hubPage(lang) {
   const t = T[lang], d = D[lang], url = pUrl(lang);
@@ -190,7 +190,7 @@ function hubPage(lang) {
 ${crumbs(lang, items)}
 <h1 class="hub-h">${t.hubTitle}</h1>
 <p class="lead">${t.hubLead}</p>
-<p class="hub-set">⭐ <a href="${lang === "kk" ? "/kk/" : "/"}optimal-set/">${lang === "kk" ? "Оңтайлы жиынтық: PowerCocktail + Restorate — бағасы және құрамы →" : "Оптимальный сет: PowerCocktail + Restorate — цена и состав →"}</a></p>
+<p class="hub-set">⭐ <a href="${lang === "kk" ? "/kk/" : "/"}optimal-set/">${lang === "kk" ? "Оңтайлы жиынтық: Basics + Activize + Restorate — бағасы және құрамы →" : "Оптимальный сет: Basics + Activize + Restorate — цена и состав →"}</a></p>
 ${groups.map(([c, ps]) => `<section class="blk"><h2>${esc(d.CATS[c])}</h2><div class="grid">${ps.map(cardHTML(lang)).join("")}</div></section>`).join("\n")}
 <section class="blk faq"><h2>${PAGE_LBL[lang].faq}</h2>${hf.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</section>
 ` + foot(lang);
