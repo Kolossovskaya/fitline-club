@@ -781,6 +781,7 @@ const VIDEOS={
   q10:{src:"video/q10-microsolve.mp4",poster:"img/video-q10.jpg",title:"Q10 Plus: microSolve бір стақан суда",dur:"0:49",iso:"PT49S",date:"2026-12-17",mute:true},
   men:{src:"video/men-ru.mp4",poster:"img/video-men.jpg",title:"Men+: запыран, азот оксиді және мырыш",dur:"1:27",iso:"PT1M27S",date:"2026-12-17"},
   junior:{src:"video/junior-ru.mp4",poster:"img/video-junior.jpg",title:"PowerCocktail Junior: мектеп күнінің жақсы басталуы",dur:"0:57",iso:"PT57S",date:"2026-12-18"},
+proshape:{src:"video/proshape-ru.mp4",poster:"img/video-proshape.jpg",title:"ProShape Amino: жаттығуларға арналған 8 алмастырылмайтын амин қышқылы",dur:"1:00",iso:"PT60S",date:"2026-12-18"},
 activize:{src:"video/activize-ru.mp4",poster:"img/video-activize.jpg",title:"Activize Oxyplus: энергия, күш және зейін",dur:"1:11",iso:"PT1M11S",date:"2026-12-18"},
 beauty:{src:"video/beauty-ru.mp4",poster:"img/video-beauty.jpg",title:"Beauty: теріге, шашқа және тырнаққа арналған коллаген",dur:"1:27",iso:"PT1M27S",date:"2026-12-17"},
   athletes:{src:"video/athletes-ru.mp4",poster:"img/video-athletes.jpg",title:"Спортшылар FitLine туралы",dur:"3:52",iso:"PT3M52S",date:"2026-12-17",name:"Спортшылар FitLine туралы",eyebrow:"Спорттағы FitLine",note:"Спортшылардың жеке тәжірибесі",link:"sport/",linkLabel:"FitLine-ның барлық спортшылары →"}
