@@ -782,6 +782,7 @@ const VIDEOS={
   men:{src:"video/men-ru.mp4",poster:"img/video-men.jpg",title:"Men+: запыран, азот оксиді және мырыш",dur:"1:27",iso:"PT1M27S",date:"2026-12-17"},
   junior:{src:"video/junior-ru.mp4",poster:"img/video-junior.jpg",title:"PowerCocktail Junior: мектеп күнінің жақсы басталуы",dur:"0:57",iso:"PT57S",date:"2026-12-18"},
 optimal:{src:"video/optimal-set-ru.mp4",poster:"img/video-optimal.jpg",title:"FitLine Оңтайлы жиынтығы: Basics, Activize және Restorate",dur:"0:48",iso:"PT48S",date:"2026-12-18"},
+basics:{src:"video/basics-ru.mp4",poster:"img/video-basics.jpg",title:"Basics: күн сайын жемістер, көкөністер, пробиотиктер және клетчатка",dur:"0:53",iso:"PT53S",date:"2026-12-18"},
 gen50:{src:"video/gen50-ru.mp4",poster:"img/video-gen50.jpg",title:"Generation 50+: ми, жүрек, көру және гормондық теңгерімді қолдау",dur:"1:21",iso:"PT1M21S",date:"2026-12-18"},
 restorate:{src:"video/restorate-ru.mp4",poster:"img/video-restorate.jpg",title:"Restorate: ұйқы кезінде қалпына келуге арналған дәрумендер мен минералдар",dur:"1:20",iso:"PT1M20S",date:"2026-12-18"},
 proshape:{src:"video/proshape-ru.mp4",poster:"img/video-proshape.jpg",title:"ProShape Amino: жаттығуларға арналған 8 алмастырылмайтын амин қышқылы",dur:"1:00",iso:"PT60S",date:"2026-12-18"},

@@ -782,6 +782,7 @@ const VIDEOS={
   men:{src:"video/men-ru.mp4",poster:"img/video-men.jpg",title:"Men+: шафран, оксид азота и цинк",dur:"1:27",iso:"PT1M27S",date:"2026-12-17"},
   junior:{src:"video/junior-ru.mp4",poster:"img/video-junior.jpg",title:"PowerCocktail Junior: хорошее начало школьного дня",dur:"0:57",iso:"PT57S",date:"2026-12-18"},
 optimal:{src:"video/optimal-set-ru.mp4",poster:"img/video-optimal.jpg",title:"Оптимальный сет FitLine: Basics, Activize и Restorate",dur:"0:48",iso:"PT48S",date:"2026-12-18"},
+basics:{src:"video/basics-ru.mp4",poster:"img/video-basics.jpg",title:"Basics: фрукты, овощи, пробиотики и клетчатка каждый день",dur:"0:53",iso:"PT53S",date:"2026-12-18"},
 gen50:{src:"video/gen50-ru.mp4",poster:"img/video-gen50.jpg",title:"Generation 50+: поддержка мозга, сердца, зрения и гормонального баланса",dur:"1:21",iso:"PT1M21S",date:"2026-12-18"},
 restorate:{src:"video/restorate-ru.mp4",poster:"img/video-restorate.jpg",title:"Restorate: витамины и минералы для восстановления во время сна",dur:"1:20",iso:"PT1M20S",date:"2026-12-18"},
 proshape:{src:"video/proshape-ru.mp4",poster:"img/video-proshape.jpg",title:"ProShape Amino: 8 незаменимых аминокислот для тренировок",dur:"1:00",iso:"PT60S",date:"2026-12-18"},
