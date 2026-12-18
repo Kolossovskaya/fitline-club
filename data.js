@@ -781,6 +781,7 @@ const VIDEOS={
   q10:{src:"video/q10-microsolve.mp4",poster:"img/video-q10.jpg",title:"Q10 Plus: microSolve в стакане воды",dur:"0:49",iso:"PT49S",date:"2026-12-17",mute:true},
   men:{src:"video/men-ru.mp4",poster:"img/video-men.jpg",title:"Men+: шафран, оксид азота и цинк",dur:"1:27",iso:"PT1M27S",date:"2026-12-17"},
   junior:{src:"video/junior-ru.mp4",poster:"img/video-junior.jpg",title:"PowerCocktail Junior: хорошее начало школьного дня",dur:"0:57",iso:"PT57S",date:"2026-12-18"},
+restorate:{src:"video/restorate-ru.mp4",poster:"img/video-restorate.jpg",title:"Restorate: витамины и минералы для восстановления во время сна",dur:"1:20",iso:"PT1M20S",date:"2026-12-18"},
 proshape:{src:"video/proshape-ru.mp4",poster:"img/video-proshape.jpg",title:"ProShape Amino: 8 незаменимых аминокислот для тренировок",dur:"1:00",iso:"PT60S",date:"2026-12-18"},
 activize:{src:"video/activize-ru.mp4",poster:"img/video-activize.jpg",title:"Activize Oxyplus: энергия, сила и концентрация",dur:"1:11",iso:"PT1M11S",date:"2026-12-18"},
 beauty:{src:"video/beauty-ru.mp4",poster:"img/video-beauty.jpg",title:"Beauty: коллаген для кожи, волос и ногтей",dur:"1:27",iso:"PT1M27S",date:"2026-12-17"},
