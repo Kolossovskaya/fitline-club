@@ -500,7 +500,7 @@ document.querySelectorAll(".video-box[data-yt]").forEach(b=>b.onclick=()=>{if(b.
 
 /* ---------- nav ---------- */
 $("#burger").onclick=()=>$("#menu").classList.toggle("open");
-$("#menu").onclick=e=>{if(e.target.tagName==="A")$("#menu").classList.remove("open")};
+$("#menu").onclick=e=>{if(e.target.closest("a"))$("#menu").classList.remove("open")};
 const links=[...document.querySelectorAll(".menu a")];
 const secObs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+en.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
 links.forEach(a=>{const s=document.querySelector(a.getAttribute("href"));if(s)secObs.observe(s)});
@@ -542,7 +542,7 @@ function openRegHelp(){
    '<a class="btn btn-primary" href="'+waLink("Сәлеметсіз бе! FitLine-Club сайтынан жазып отырмын. PM-International-ға тіркелуге көмектесіңізші.")+'" target="_blank" rel="noopener">💬 Көмек керек — WhatsApp</a></div></div>',true);
   if(window.ym)ym(115043559,"reachGoal","reg_help");
 }
-document.addEventListener("click",e=>{if(e.target.closest("[data-reghelp]"))openRegHelp()});
+document.addEventListener("click",e=>{if(e.target.closest("[data-reghelp]")){e.preventDefault();openRegHelp()}});
 if(location.hash==="#reg-help")setTimeout(openRegHelp,300);
 addEventListener("hashchange",()=>{if(location.hash==="#reg-help")openRegHelp()});
 
