@@ -1436,3 +1436,33 @@ section#catalog{padding-top:44px}
 /* кнопка «Зарегистрироваться» в плашке гарантии — тот же золотой стиль */
 .g-go{background:linear-gradient(120deg,#e3a008,#f5c542 45%,#d97706);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25);box-shadow:0 8px 22px -8px rgba(217,119,6,.7)}
 a.guarantee:hover .g-go{background:linear-gradient(120deg,#d99706,#f0bb30 45%,#c96a05)}
+/* ---- компактное окно «Схема на день» ---- */
+.modal.health-m{width:min(980px,100% - 24px)}
+.hm-head{gap:14px;padding:20px 28px 0}
+.hm-head .hic{width:54px;height:54px;border-radius:16px;font-size:30px}
+.hm-head h3{font-size:24px}.hm-head small{font-size:14px}
+.hm{padding:10px 28px 24px;font-size:16px}
+.hm .about{font-size:16px;padding:10px 14px;margin:6px 0 10px;border-radius:12px}
+.hm .tips{gap:6px;margin-bottom:14px}.hm .tips span{font-size:14px;padding:5px 11px}
+.hm .warn{font-size:15px;padding:10px 14px;margin:10px 0 12px}
+.day{grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;align-items:start}
+.slot{padding:12px;border-radius:16px;border-width:1.5px}
+.slot h4{font-size:17px;gap:8px;margin-bottom:4px}.slot h4 i{font-size:20px}
+.pr{gap:10px;padding:7px 9px;margin-top:6px;border-radius:12px;text-align:left;width:100%}
+.pr .pi{width:44px;height:44px;border-radius:10px;background:#fff}
+.pr .pi img{object-fit:contain}
+.pr b{font-size:15px;line-height:1.2}.pr span{font-size:13.5px;line-height:1.3;margin-top:2px}
+.hm>.pr{display:inline-flex;width:calc(50% - 4px);vertical-align:top;margin-right:4px}
+.hm h5{font-size:17px;margin:16px 0 2px}
+.hm .note{font-size:15px;padding:10px 14px;margin-top:12px}
+.hm .disc{font-size:13px;margin-top:10px}
+.hm .m-actions{gap:8px}.hm .m-actions .btn{font-size:15px;padding:11px 18px}
+.modal.big .hm,.modal.big .hm .about,.modal.big .pr b{font-size:19px}
+.modal.big .pr span,.modal.big .hm .note,.modal.big .hm .warn,.modal.big .hm .tips span{font-size:17px}
+.modal.big .hm-head h3{font-size:30px}.modal.big .pr .pi{width:56px;height:56px}
+@media (max-width:720px){
+  .hm-head{padding:16px 16px 0}.hm{padding:8px 14px 18px}
+  .hm-head .hic{width:46px;height:46px;font-size:26px}.hm-head h3{font-size:21px}
+  .pr .pi{width:40px;height:40px}.hm>.pr{display:flex;width:100%;margin-right:0}
+  .hm .m-actions .btn{flex:1 1 100%}
+}
