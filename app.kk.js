@@ -534,7 +534,7 @@ function openRegHelp(){
   openModal('<button class="close" data-close aria-label="Закрыть">×</button>'+
    '<div class="rh"><span class="eyebrow">Тіркелуге көмек</span><h3>PM-International-ға қалай тіркелуге болады</h3>'+
    '<p class="rh-sub">2 минуттық бейненұсқаулық: сілтемеден серіктестің жеке нөміріне дейінгі бүкіл жол.</p>'+
-   '<div class="rh-video"><video controls playsinline preload="none" poster="img/reg-video-poster.jpg"><source src="video/registration-ru.mp4" type="video/mp4"></video></div>'+
+   '<div class="rh-video"><video controls playsinline preload="none" poster="img/reg-video-poster.jpg"><source src="video/registration-ru.mp4?v=2" type="video/mp4"></video></div>'+
    '<p class="rh-lang">Бейне орыс тілінде</p>'+
    '<ol class="rh-steps">'+REG_STEPS.map(t=>"<li>"+t+"</li>").join("")+'</ol>'+
    '<p class="rh-note">💬 Бірдеңе шықпай жатыр ма? Маған жазыңыз — тіркелуден қадам-қадаммен өтуге көмектесемін.</p>'+

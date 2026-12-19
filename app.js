@@ -534,7 +534,7 @@ function openRegHelp(){
   openModal('<button class="close" data-close aria-label="Закрыть">×</button>'+
    '<div class="rh"><span class="eyebrow">Помощь в регистрации</span><h3>Как зарегистрироваться в PM-International</h3>'+
    '<p class="rh-sub">Видеоинструкция на 2 минуты: весь путь от ссылки до личного номера партнёра.</p>'+
-   '<div class="rh-video"><video controls playsinline preload="none" poster="img/reg-video-poster.jpg"><source src="video/registration-ru.mp4" type="video/mp4"></video></div>'+
+   '<div class="rh-video"><video controls playsinline preload="none" poster="img/reg-video-poster.jpg"><source src="video/registration-ru.mp4?v=2" type="video/mp4"></video></div>'+
    '<p class="rh-lang">Видео на русском языке</p>'+
    '<ol class="rh-steps">'+REG_STEPS.map(t=>"<li>"+t+"</li>").join("")+'</ol>'+
    '<p class="rh-note">💬 Что-то не получается? Напишите мне — помогу пройти регистрацию шаг за шагом.</p>'+
