@@ -547,3 +547,11 @@ quizFromLink(); addEventListener("hashchange",quizFromLink);
 
 // Переключатель языка: сохраняем место на странице
 document.querySelectorAll("[data-lang]").forEach(l=>l.addEventListener("click",()=>{l.href=l.getAttribute("href").split("#")[0]+location.hash}));
+
+document.addEventListener("play",e=>{if(e.target.id==="mpVideo")e.target.parentNode.classList.add("on")},true);
+/* видео «Маркетинг план»: плашки и главы открывают видео с нужного момента */
+document.addEventListener("click",e=>{const b=e.target.closest("[data-mp]");if(!b)return;const v=document.getElementById("mpVideo");if(!v)return;e.preventDefault();
+  v.parentNode.scrollIntoView({behavior:"smooth",block:"center"});
+  const t=+b.dataset.mp||0;v.parentNode.classList.add("on");const go=()=>{try{v.currentTime=t}catch(_){};v.play().catch(()=>{})};
+  if(v.readyState>=1)go();else{v.preload="metadata";v.addEventListener("loadedmetadata",go,{once:true});v.load()}
+  if(window.ym)ym(115043559,"reachGoal","marketing_plan",{t})});

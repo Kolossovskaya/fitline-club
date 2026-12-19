@@ -21,7 +21,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="alternate" hreflang="ru" href="https://fitline-club.asia/">
 <link rel="alternate" hreflang="kk" href="https://fitline-club.asia/kk.html">
-<link rel="stylesheet" href="style.css?v=106">
+<link rel="stylesheet" href="style.css?v=110">
 <script src="ym.js?v=1" async></script>
 <!--SEO-->
 <link rel="canonical" href="https://fitline-club.asia/kk.html">
@@ -47,6 +47,8 @@
         <li><a href="#science">Ғылым</a></li>
         <li><a href="#club">Клуб</a></li>
         <li><a href="#business" class="menu-biz">💼 Бизнес</a></li>
+        <li><a href="#marketing-plan">Маркетинг жоспар</a></li>
+        <li><a href="#video">Бизнес-презентация</a></li>
       </ul>
     </nav>
     <div class="nav-cta">
@@ -401,7 +403,7 @@
       <div class="club-top">
         <div>
           <span class="eyebrow light">Тіркелу · FitLine Club</span>
-          <h2>FitLine-Club клиенті болыңыз — бұл тегін</h2>
+          <h2>FitLine-Club клиенті болыңыз — бұл тиімді және тегін</h2>
           <p class="lead">Тіркеліңіз — және клубтық бағамен сатып алыңыз: тиімді пакеттер, бонустар, бөліп төлеу* және әр қадамда жеке кеңесші.</p>
         </div>
         <div class="club-btns"><a class="btn btn-reg" data-reg href="#" target="_blank" rel="noopener">✨ Тіркелу</a><a class="btn btn-light" data-club href="#" target="_blank" rel="noopener">Клуб туралы ↗</a></div>
@@ -432,7 +434,7 @@
         <div class="biz-acts">
           <a class="btn btn-reg" data-reg href="#" target="_blank" rel="noopener">✨ Серіктес болу</a>
           <a class="btn btn-light" data-wa data-wa-msg="Сәлеметсіз бе! FitLine-Club сайтынан жазып отырмын. FitLine-мен серіктестік пен табыс табу қызықтырады — толығырақ айтып беріңізші." href="#" target="_blank" rel="noopener">💬 Толығырақ білу</a>
-          <a class="btn btn-outline-light" href="#video">▶ Бизнес-презентация</a>
+          <a class="btn btn-outline-light" href="#marketing-plan" data-mp="0">▶ Маркетинг жоспар</a>
         </div>
       </div>
       <div class="biz-orb" aria-hidden="true">
@@ -442,11 +444,17 @@
       </div>
     </div>
 
-    <div class="sec-head biz-sub rv"><span class="eyebrow">Табыс көздері</span><h3>Серіктестің табысы неден құралады</h3></div>
-    <div class="biz-ways">
-      <article class="bw rv"><div class="bw-ic">🛍</div><span class="bw-n">01</span><h4>Ұсыныстар</h4><p>Өнімдермен достарыңыз бен клиенттеріңізге бөлісіңіз — және олардың сатып алуларынан сыйақы алыңыз.</p></article>
-      <article class="bw rv"><div class="bw-ic">🤝</div><span class="bw-n">02</span><h4>Өз командаңыз</h4><p>Серіктестерді шақырып, оларды оқытыңыз — және команда айналымынан бонус алыңыз.</p></article>
-      <article class="bw rv"><div class="bw-ic">🏆</div><span class="bw-n">03</span><h4>Мойындау және бағдарламалар</h4><p>Белсенді серіктестерге арналған біліктіліктер, автобағдарлама, сапарлар мен іс-шаралар.</p></article>
+    <div class="sec-head biz-sub rv" id="marketing-plan"><h3>Маркетинг жоспар: табыстың 7 түрі</h3><p class="mp-sub">Серіктестің табысы неден құралады</p></div>
+    <div class="biz-mp">
+      <div class="biz-ways">
+      <a class="bw rv" href="#marketing-plan" data-mp="155"><div class="bw-ic">🛍</div><div class="bw-t"><h4>Ұсыныстар</h4><p>Өнімдермен достарыңыз бен клиенттеріңізге бөлісіңіз — және олардың сатып алуларынан сыйақы алыңыз.</p><span class="bw-go">▶ Бейнеден көру</span></div></a>
+      <a class="bw rv" href="#marketing-plan" data-mp="295"><div class="bw-ic">🤝</div><div class="bw-t"><h4>Өз командаңыз</h4><p>Серіктестерді шақырып, оларды оқытыңыз — және команда айналымынан бонус алыңыз.</p><span class="bw-go">▶ Бейнеден көру</span></div></a>
+      <a class="bw rv" href="#marketing-plan" data-mp="380"><div class="bw-ic">🏆</div><div class="bw-t"><h4>Мойындау және бағдарламалар</h4><p>Белсенді серіктестерге арналған біліктіліктер, автобағдарлама, сапарлар мен іс-шаралар.</p><span class="bw-go">▶ Бейнеден көру</span></div></a>
+      </div>
+      <div class="mp-video rv">
+        <video id="mpVideo" controls playsinline preload="none" poster="img/video-mplan.jpg"><source src="video/marketing-plan-ru.mp4" type="video/mp4"></video>
+        <button type="button" class="mp-play" data-mp="0"><span class="mp-ic">▶</span><b>Бейнені көру</b><small>12 минут</small></button>
+      </div>
     </div>
 
     <div class="biz-grid">
@@ -605,6 +613,6 @@
 <div class="toast" id="toast"></div>
 
 <script src="data.kk.js?v=107"></script>
-<script src="app.kk.js?v=95"></script>
+<script src="app.kk.js?v=97"></script>
 </body>
 </html>
