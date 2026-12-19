@@ -59,8 +59,19 @@ function vidLang(v){return v.mute?"без слов":"на русском"}
 function vidLangLong(v){return v.mute?"Наглядная демонстрация, без слов":"Видео на русском языке"}
 function vidBtn(id){if(!VIDEOS[id])return "";return `<button type="button" class="p-vid" data-video="${id}" title="Смотреть видео"><i>▶</i>Видео</button>`}
 function vidBig(id){if(!VIDEOS[id])return "";return `<button type="button" class="m-vid" data-video="${id}"><i>▶</i><span><b>Смотреть видео о продукте</b><small>${vidLang(VIDEOS[id])} · ${VIDEOS[id].dur}</small></span></button>`}
-function setSum(s){let a=0,b=0,c=0;for(const id of s.items){const q=PRICES[id];if(q){a+=q[0];b+=q[1];c+=q[2]}}return [a,b,c]}
-function setPrice(s){const q=setSum(s);return `<div class="kzp"><div class="kzp-main"><b>${fmt(q[0])}<sup>00</sup> <small>₸</small></b><span class="kzp-pt">${q[1]}<i>P</i></span></div><span class="kzp-rt">Розничная цена: ${fmt(q[2])} ₸</span></div>`}
+const SAVE_TXT="Комплектом выгоднее на";
+function setSum(s){if(s.price)return s.price;let a=0,b=0,c=0;for(const id of s.items){const q=PRICES[id];if(q){a+=q[0];b+=q[1];c+=q[2]}}return [a,b,c]}
+function setPrice(s){const q=setSum(s);return `<div class="kzp"><div class="kzp-main"><b>${fmt(q[0])}<sup>00</sup> <small>₸</small></b><span class="kzp-pt">${q[1]}<i>P</i></span></div><span class="kzp-rt">Розничная цена: ${fmt(q[2])} ₸</span>${s.price?`<span class="kzp-save">${SAVE_TXT} ${fmt(s.items.reduce((a,id)=>a+(PRICES[id]?PRICES[id][2]:0),0)-q[2])} ₸</span>`:""}</div>`}
+/* ---------- раскрывающиеся разделы карточки (как в официальном магазине) ---------- */
+function acc(rows){return `<div class="acc">${rows.filter(r=>r[1]).map(([t,h],i)=>`<details${i?"":" open"}><summary>${t}</summary><div class="acc-b">${h}</div></details>`).join("")}</div>`}
+const pp=s=>`<p>${esc(s)}</p>`;
+function marksHTML(p){const I=INFO[p.id];const a=[...(p.diet||"")].map(d=>DIETS[d]).concat(I?[...I.marks].map(m=>MARKS[m]):[]);return a.length?`<ul class="marks">${a.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}
+function prodAcc(p){const I=INFO[p.id];
+  if(!I)return acc([["Для чего",`<ul>${p.ben.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>`],["Состав",pp(p.comp)],["Применение",pp(p.use)]]);
+  return acc([["Описание",pp(I.desc)],["Преимущества",`<ul class="acc-ben">${I.ben.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>`],["С технологией NTC®",pp(NTC_TXT)],["Состав",pp(I.comp)],["Способ применения",pp(I.use)],["Производитель и дополнительная информация",pp(I.more)+pp(I.pack)+pp(MAKER)],["Артикул",pp("#"+I.art)]])+`<div class="acc-foot">${I.foot.map(pp).join("")}</div>`}
+function setAcc(s){const its=s.items.filter(i=>INFO[i]);if(!its.length)return "";
+  const per=(f,wrap)=>its.map(i=>`<h5>FitLine ${esc(byId[i].name)}</h5>${wrap(INFO[i][f],i)}`).join("");
+  return acc([["Описание",per("desc",pp)],["Преимущества",per("ben",(b,i)=>`<ul class="acc-ben">${b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="acc-foot">${INFO[i].foot.map(pp).join("")}</div>`)],["С технологией NTC®",pp(NTC_TXT)],["Состав",per("comp",pp)],["Способ применения",per("use",pp)],["Производитель и дополнительная информация",its.map(i=>`<h5>FitLine ${esc(byId[i].name)}</h5>${pp(INFO[i].more)}${pp(INFO[i].pack)}`).join("")+pp(MAKER)],["Артикул",s.art?pp("#"+s.art):""]])}
 function setCard(s){
   const tags=[...s.diet].map(d=>`<i>${{v:"Vegan",g:"GF",l:"LF"}[d]}</i>`).join("");
   return `<article class="p-card p-set" data-set="${s.id}" tabindex="0" role="button" aria-label="${esc(s.name)}">
@@ -78,6 +89,7 @@ function openSet(id){
    ${v?`<div class="rh-video"><video controls playsinline preload="metadata" poster="${v.poster}"><source src="${v.src}" type="video/mp4"></video></div><p class="rh-lang">${vidLangLong(v)} · ${v.dur}</p>`:""}
    <div class="set-items">${s.items.map(i=>`<button class="mini" data-open="${i}"><img src="img/${i}.jpg" alt="">${byId[i].name}</button>`).join("")}</div>
    <div class="m-pr">${setPrice(s)}</div>
+   ${setAcc(s)}
    <div class="m-actions"><button class="btn btn-primary" data-addset="${s.id}">＋ Добавить сет в список</button><a class="btn btn-ghost" href="${(document.documentElement.lang==="kk"?"kk/":"")+s.page}">Подробнее о сете →</a></div></div>`,true);
 }
 function card(p){
@@ -112,10 +124,8 @@ function openP(id){
   openModal(`<button class="close" data-close aria-label="Закрыть">×</button>
    <div class="m-img"><img src="img/${p.id}.jpg" alt="${esc(p.name)}"></div>
    <div class="m-body"><span class="eyebrow">${p.cats.map(c=>CATS[c]).join(" · ")}</span><h3>FitLine ${esc(p.name)}</h3><p class="tag">${esc(p.tag)}</p>${vidBig(id)}<div class="m-pr">${priceBox(p.id)}</div>
-   ${p.diet?`<div class="diet-tags" style="margin-bottom:6px">${[...p.diet].map(d=>`<i>${DIETS[d]}</i>`).join("")}</div>`:""}
-   <h4>Для чего</h4><ul>${p.ben.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>
-   <h4>Состав</h4><p style="font-size:15px;color:var(--ink-2)">${esc(p.comp)}</p>
-   <h4>Применение</h4><div class="use">${esc(p.use)}</div>
+   ${marksHTML(p)}
+   ${prodAcc(p)}
    <div class="m-actions"><button class="btn btn-primary" data-add="${p.id}">${inL?"✓ В списке":"＋ Добавить в список"}</button><a class="btn btn-ghost" href="${off("/products")}" target="_blank" rel="noopener">В магазин ↗</a><a class="btn btn-ghost" href="${PROD}${p.id}/">Страница продукта →</a></div></div>`);
 }
 function closeAll(){modal.querySelectorAll("video").forEach(v=>v.pause());modal.classList.remove("on");drawer.classList.remove("on");overlay.classList.remove("on");document.body.style.overflow=""}

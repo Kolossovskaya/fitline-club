@@ -31,6 +31,7 @@ const T = {
     descP: (p, q) => cut(`FitLine ${p.name}: ${lc(p.tag.replace(/\.$/, ""))}. ${q ? `Цена ${fmt(q[2])} ₸, для партнёров ${fmt(q[0])} ₸.` : ""} Состав и приём.`, 155),
     priceMain: "цена для партнёров", retail: "Розничная цена", none: "Цену уточняйте", soon: "Скоро в Казахстане",
     why: "Для чего", comp: "Состав", use: "Применение",
+    acc: ["О продукте", "Описание", "Преимущества", "С технологией NTC®", "Способ применения", "Производитель и дополнительная информация", "Артикул"],
     ask: "Спросить в WhatsApp", reg: "Стать партнёром", shop: "Официальный магазин ↗",
     waText: n => `Здравствуйте! Пишу с сайта FitLine-Club. Интересует FitLine ${n}.`,
     related: "Похожие продукты", all: "Все продукты FitLine", more: "Подробнее",
@@ -48,6 +49,7 @@ const T = {
     descP: (p, q) => cut(`FitLine ${p.name}: ${lc(p.tag.replace(/\.$/, ""))}. ${q ? `Бағасы ${fmt(q[2])} ₸, серіктестерге ${fmt(q[0])} ₸.` : ""} Құрамы және қолданылуы.`, 155),
     priceMain: "серіктестерге арналған баға", retail: "Бөлшек сауда бағасы", none: "Бағасын нақтылаңыз", soon: "Жақында Қазақстанда",
     why: "Не үшін", comp: "Құрамы", use: "Қолданылуы",
+    acc: ["Өнім туралы", "Сипаттамасы", "Артықшылықтары", "NTC® технологиясымен", "Қолдану тәсілі", "Өндіруші және қосымша ақпарат", "Артикул"],
     ask: "WhatsApp-та сұрау", reg: "Серіктес болу", shop: "Ресми дүкен ↗",
     waText: n => `Сәлеметсіз бе! FitLine-Club сайтынан жазып отырмын. FitLine ${n} қызықтырады.`,
     related: "Ұқсас өнімдер", all: "FitLine-дың барлық өнімдері", more: "Толығырақ",
@@ -143,7 +145,13 @@ function productPage(lang, p) {
   if (q) product.offers = { "@type": "Offer", price: q[2], priceCurrency: "KZT", availability: "https://schema.org/InStock", itemCondition: "https://schema.org/NewCondition", url, seller: ORG };
   const rel = d.P.filter(x => x.id !== p.id && x.cats.some(c => p.cats.includes(c))).slice(0, 4);
   const wa = `https://wa.me/${D.ru.WHATSAPP}?text=${encodeURIComponent(t.waText(p.name))}`;
+  const I = d.INFO && d.INFO[p.id];
   const diets = [...(p.diet || "")].map(x => `<i>${esc(d.DIETS[x])}</i>`).join("");
+  const marks = [...(p.diet || "")].map(x => d.DIETS[x]).concat(I ? [...I.marks].map(m => d.MARKS[m]) : []);
+  const A = t.acc, pp = x => `<p>${esc(x)}</p>`;
+  const accRows = I ? [[A[1], pp(I.desc)], [A[2], `<ul class="acc-ben">${I.ben.map(b => `<li>${esc(b)}</li>`).join("")}</ul>`], [A[3], pp(d.NTC_TXT)], [t.comp, pp(I.comp)], [A[4], pp(I.use)], [A[5], pp(I.more) + pp(I.pack) + pp(d.MAKER)], [A[6], pp("#" + I.art)]]
+    : [[t.why, `<ul>${p.ben.map(b => `<li>${esc(b)}</li>`).join("")}</ul>`], [t.comp, pp(p.comp)], [t.use, pp(p.use)]];
+  const accHTML = `<section class="blk pacc"><h2>${A[0]}</h2>${marks.length ? `<ul class="marks">${marks.map(m => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}<div class="acc">${accRows.map(([h, b], i) => `<details${i ? "" : " open"}><summary>${h}</summary><div class="acc-b">${b}</div></details>`).join("")}</div>${I ? `<div class="acc-foot">${I.foot.map(pp).join("")}</div>` : ""}</section>`;
   return head(lang, { title: t.titleP(p.name), desc: t.descP(p, q), url, img, alt: { ru: pUrl("ru", p.id), kk: pUrl("kk", p.id) }, extra: ld(product) + "\n" + ld(crumbsLD(items)) }) + `
 ${crumbs(lang, items)}
 <article class="prod">
@@ -153,14 +161,12 @@ ${crumbs(lang, items)}
     <h1>FitLine ${esc(p.name)}</h1>
     <p class="tag">${esc(p.tag)}</p>
     ${priceHTML(lang, p)}
-    ${diets ? `<div class="diets">${diets}</div>` : ""}
+    ${diets && !I ? `<div class="diets">${diets}</div>` : ""}
     <div class="acts"><a class="btn wa" href="${wa}" target="_blank" rel="noopener">💬 ${t.ask}</a><a class="btn ghost" href="${D.ru.REG_URL}" target="_blank" rel="noopener">✨ ${t.reg}</a>${vid ? `<a class="btn vid" href="#video">▶ ${kk ? "Бейнені көру" : "Смотреть видео"}</a>` : ""}</div>
   </div>
 </article>
 ${vid ? `<section class="blk pvid" id="video"><h2>${kk ? "Өнім туралы бейне" : "Видео о продукте"}</h2><div class="vwrap"><video controls playsinline preload="none" poster="/${vid.poster}"><source src="/${vid.src}" type="video/mp4"></video></div><p class="vnote">${vid.mute ? (kk ? "Көрнекі көрсетілім, сөзсіз" : "Наглядная демонстрация, без слов") : (kk ? "Бейне орыс тілінде" : "Видео на русском языке")} · ${vid.dur}</p></section>` : ""}
-<section class="blk"><h2>${t.why}</h2><ul>${p.ben.map(b => `<li>${esc(b)}</li>`).join("")}</ul></section>
-<section class="blk"><h2>${t.comp}</h2><p>${esc(p.comp)}</p></section>
-<section class="blk"><h2>${t.use}</h2><p>${esc(p.use)}</p></section>
+${accHTML}
 ${relatedArticles(lang, p.id)}
 ${rel.length ? `<section class="blk"><h2>${t.related}</h2><div class="grid">${rel.map(cardHTML(lang)).join("")}</div></section>` : ""}
 <p class="back"><a href="${PBASE[lang]}">${t.back}</a></p>
@@ -174,11 +180,11 @@ const HUB_FAQ = {
   ru: [["Где найти каталог FitLine с ценами?", "Здесь: на этой странице собраны все продукты FitLine, которые продаются в Казахстане, с розничными ценами и ценами для партнёров в тенге. На странице каждого продукта — состав и способ приёма."],
     ["Какова цена FitLine в Казахстане?", "Розничные цены — от 18 870 до 68 850 ₸ за упаковку. Партнёры PM-International покупают все продукты на 30% дешевле."],
     ["Где можно купить FitLine?", "В официальном магазине FitLine — самостоятельно или через партнёра PM-International, с доставкой по Казахстану. Напишите в WhatsApp — помогу оформить заказ."],
-    ["Сколько стоит Оптимальный сет FitLine?", "Оптимальный сет (Basics + Activize + Restorate) стоит 86 700 ₸ в рознице или 60 690 ₸ для партнёров."]],
+    ["Сколько стоит Оптимальный сет FitLine?", "Оптимальный сет (Basics + Activize + Restorate) комплектом стоит 81 600 ₸ в рознице или 57 120 ₸ для партнёров — дешевле, чем три продукта по отдельности."]],
   kk: [["Бағалары бар FitLine каталогын қайдан табуға болады?", "Осында: бұл бетте Қазақстанда сатылатын FitLine-дың барлық өнімдері теңгедегі бөлшек және серіктес бағаларымен жинақталған. Әр өнім бетінде — құрамы мен қабылдау тәсілі."],
     ["Қазақстанда FitLine-дың бағасы қандай?", "Бөлшек бағалар — бір қаптама үшін 18 870-ден 68 850 ₸-ға дейін. PM-International серіктестері барлық өнімдерді 30% арзан сатып алады."],
     ["FitLine-ды қайдан сатып алуға болады?", "FitLine ресми дүкенінде — өз бетіңізше немесе PM-International серіктесі арқылы, Қазақстан бойынша жеткізумен. WhatsApp-қа жазыңыз — тапсырыс беруге көмектесемін."],
-    ["FitLine Оңтайлы жиынтығы қанша тұрады?", "Оңтайлы жиынтық (Basics + Activize + Restorate) бөлшек саудада 86 700 ₸ немесе серіктестерге 60 690 ₸ тұрады."]],
+    ["FitLine Оңтайлы жиынтығы қанша тұрады?", "Оңтайлы жиынтық (Basics + Activize + Restorate) жинақпен бөлшек саудада 81 600 ₸ немесе серіктестерге 57 120 ₸ тұрады — үш өнімді жеке-жеке алғаннан арзан."]],
 };
 function hubPage(lang) {
   const t = T[lang], d = D[lang], url = pUrl(lang);

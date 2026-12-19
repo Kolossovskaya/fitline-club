@@ -4,9 +4,12 @@ module.exports = ctx => {
   const P = id => cat + id + "/";
   const r = id => raw(id) || [0, 0, 0];
   const SET = ["basics", "activize", "restorate"];
-  const retail = SET.reduce((s, id) => s + r(id)[2], 0), partner = SET.reduce((s, id) => s + r(id)[0], 0);
+  const retailSep = SET.reduce((s, id) => s + r(id)[2], 0), partnerSep = SET.reduce((s, id) => s + r(id)[0], 0);
+  /* Официальная цена комплекта Optimal-Set (fitline.com/kz, артикул 97001079) — дешевле, чем три банки по отдельности */
+  const setP = (ctx.data.SETS.find(x => x.id === "optimal") || {}).price || [partnerSep, 0, retailSep];
+  const retail = setP[2], partner = setP[0], save = retailSep - retail;
   const PC = ["powercocktail", "restorate"];
-  const retailPC = PC.reduce((s, id) => s + r(id)[2], 0), partnerPC = PC.reduce((s, id) => s + r(id)[0], 0);
+  const retailPC = 81600, partnerPC = 57120; /* официальный набор PowerCocktail + Restorate (артикул 9700731) */
   const row = (id, name, what) => `<tr><td><a href="${P(id)}">${name}</a><br><small>${what}</small></td><td class="r">${fmt(r(id)[2])} ₸</td><td class="r"><b>${fmt(r(id)[0])} ₸</b></td></tr>`;
 
   return [
@@ -23,7 +26,8 @@ module.exports = ctx => {
 ${row("basics", "FitLine Basics", "утром — ферменты, пробиотики, клетчатка")}
 ${row("activize", "FitLine Activize Oxyplus", "утром — витамины группы B и C")}
 ${row("restorate", "FitLine Restorate", "вечером — минералы и витамин D3")}
-<tr><td><b>Оптимальный сет</b></td><td class="r"><b>${fmt(retail)} ₸</b></td><td class="r"><b>${fmt(partner)} ₸</b></td></tr>
+<tr><td>По отдельности</td><td class="r">${fmt(retailSep)} ₸</td><td class="r">${fmt(partnerSep)} ₸</td></tr>
+<tr><td><b>Оптимальный сет комплектом</b><br><small>выгоднее на ${fmt(save)} ₸</small></td><td class="r"><b>${fmt(retail)} ₸</b></td><td class="r"><b>${fmt(partner)} ₸</b></td></tr>
 </table></div>
 <p>Для дороги и работы Basics и Activize выпускаются вместе в порционных пакетиках — <a href="${P("powercocktail")}">PowerCocktail</a>. Вариант «PowerCocktail + Restorate» стоит ${fmt(retailPC)} ₸ в рознице или ${fmt(partnerPC)} ₸ для партнёров. Банки удобны дома, пакетики — в поездках.</p>
 <p class="note">Цены — по официальному прайсу FitLine для Казахстана, указаны на сайте в каталоге. Точную сумму с доставкой подскажу перед заказом.</p>
@@ -61,7 +65,7 @@ ${row("restorate", "FitLine Restorate", "вечером — минералы и 
 <p>На маркетплейсах сет продают перепродавцы — почему лучше покупать в официальном магазине, читайте в статье <a href="/blog/fitline-original/">«Где купить FitLine в Казахстане»</a>.</p>
 </section>`,
       faq: [
-        ["Сколько стоит Оптимальный сет FitLine в Казахстане?", `По официальным ценам: ${fmt(retail)} ₸ в рознице (Basics ${fmt(r("basics")[2])} ₸ + Activize ${fmt(r("activize")[2])} ₸ + Restorate ${fmt(r("restorate")[2])} ₸) или ${fmt(partner)} ₸ для партнёров. Вариант с пакетиками PowerCocktail — ${fmt(retailPC)} ₸.`],
+        ["Сколько стоит Оптимальный сет FitLine в Казахстане?", `Комплектом по официальной цене — ${fmt(retail)} ₸ в рознице или ${fmt(partner)} ₸ для партнёров. Это на ${fmt(save)} ₸ дешевле, чем покупать Basics, Activize и Restorate по отдельности (${fmt(retailSep)} ₸). Вариант с пакетиками PowerCocktail — ${fmt(retailPC)} ₸.`],
         ["Где купить Оптимальный сет FitLine?", "Оригинальный сет продаётся в официальном магазине FitLine. Заказать его с доставкой по Казахстану можно через партнёра PM-International — например, написав мне в WhatsApp."],
         ["Что входит в Оптимальный сет FitLine?", "Три продукта: Basics, Activize и Restorate. Для поездок Basics и Activize можно взять в порционных пакетиках PowerCocktail."],
         ["Как принимать Оптимальный сет?", "Basics и Activize — утром в одном стакане воды за 30 минут до еды, Restorate — вечером через 15–20 минут после ужина. Курс — не менее 3 месяцев."],
@@ -80,7 +84,8 @@ ${row("restorate", "FitLine Restorate", "вечером — минералы и 
 ${row("basics", "FitLine Basics", "таңертең — ферменттер, пробиотиктер, клетчатка")}
 ${row("activize", "FitLine Activize Oxyplus", "таңертең — B тобы мен C дәрумендері")}
 ${row("restorate", "FitLine Restorate", "кешке — минералдар және D3 дәрумені")}
-<tr><td><b>Оңтайлы жиынтық</b></td><td class="r"><b>${fmt(retail)} ₸</b></td><td class="r"><b>${fmt(partner)} ₸</b></td></tr>
+<tr><td>Жеке-жеке</td><td class="r">${fmt(retailSep)} ₸</td><td class="r">${fmt(partnerSep)} ₸</td></tr>
+<tr><td><b>Оңтайлы жиынтық жинақпен</b><br><small>${fmt(save)} ₸ тиімдірек</small></td><td class="r"><b>${fmt(retail)} ₸</b></td><td class="r"><b>${fmt(partner)} ₸</b></td></tr>
 </table></div>
 <p>Жолға және жұмысқа Basics пен Activize бірге порциялық пакеттерде шығарылады — <a href="${P("powercocktail")}">PowerCocktail</a>. «PowerCocktail + Restorate» нұсқасы бөлшек саудада ${fmt(retailPC)} ₸ немесе серіктестерге ${fmt(partnerPC)} ₸ тұрады. Банкалар үйде ыңғайлы, пакеттер — сапарда.</p>
 <p class="note">Бағалар — FitLine-дың Қазақстанға арналған ресми прайсы бойынша, сайттағы каталогта көрсетілген. Жеткізумен нақты соманы тапсырыс алдында айтамын.</p>
@@ -118,7 +123,7 @@ ${row("restorate", "FitLine Restorate", "кешке — минералдар ж�
 <p>Маркетплейстерде жиынтықты қайта сатушылар сатады — неге ресми дүкеннен алған дұрыс екенін <a href="/kk/blog/fitline-original/">«Қазақстанда FitLine-ды қайдан сатып алуға болады»</a> мақаласынан оқыңыз.</p>
 </section>`,
       faq: [
-        ["Қазақстанда FitLine Оңтайлы жиынтығы қанша тұрады?", `Ресми бағалар бойынша: бөлшек саудада ${fmt(retail)} ₸ (Basics ${fmt(r("basics")[2])} ₸ + Activize ${fmt(r("activize")[2])} ₸ + Restorate ${fmt(r("restorate")[2])} ₸) немесе серіктестерге ${fmt(partner)} ₸. PowerCocktail пакеттерімен нұсқасы — ${fmt(retailPC)} ₸.`],
+        ["Қазақстанда FitLine Оңтайлы жиынтығы қанша тұрады?", `Жинақпен ресми баға бойынша — бөлшек саудада ${fmt(retail)} ₸ немесе серіктестерге ${fmt(partner)} ₸. Бұл Basics, Activize және Restorate-ты жеке-жеке сатып алғаннан (${fmt(retailSep)} ₸) ${fmt(save)} ₸ арзан. PowerCocktail пакеттерімен нұсқасы — ${fmt(retailPC)} ₸.`],
         ["FitLine Оңтайлы жиынтығын қайдан сатып алуға болады?", "Түпнұсқа жиынтық FitLine ресми дүкенінде сатылады. Оны Қазақстан бойынша жеткізумен PM-International серіктесі арқылы тапсырыс беруге болады — мысалы, маған WhatsApp-қа жазып."],
         ["FitLine Оңтайлы жиынтығына не кіреді?", "Үш өнім: Basics, Activize және Restorate. Сапарға Basics пен Activize-ті PowerCocktail порциялық пакеттерінде алуға болады."],
         ["Оңтайлы жиынтықты қалай қабылдау керек?", "Basics пен Activize — таңертең бір стақан суда тамақтан 30 минут бұрын, Restorate — кешке кешкі астан 15–20 минуттан кейін. Курс — кемінде 3 ай."],
