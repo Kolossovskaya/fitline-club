@@ -29,7 +29,7 @@ sysTabs.innerHTML=SYSTEM.map((s,i)=>`<button class="tab ${i?"":"on"}" data-i="${
 function showSys(i){
   const s=SYSTEM[i];
   $("#sysPanel").innerHTML=`<div class="sys-img"><img src="img/${s.img}.jpg" alt="${esc(s.name)}"></div>
-   <div class="sys-body"><span class="k">${s.k}</span><h3>${s.title}</h3><p>${s.text}</p>${s.foot?`<p class="foot">${s.foot}</p>`:""}
+   <div class="sys-body"><span class="k">${s.k}</span><h3>${s.title}</h3><p>${s.text}</p>
    <h4 style="font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:18px">Продукты</h4>
    <div class="mini-row">${s.items.map(id=>`<button class="mini" data-open="${id}"><img src="img/${id}.jpg" alt="">${byId[id].name}</button>`).join("")}</div>
    ${s.go?`<p style="margin-top:20px"><a class="link" href="${s.go}" ${s.prog!=null?`data-prog="${s.prog}"`:""}>${s.goText}</a></p>`:""}</div>`;
@@ -64,14 +64,14 @@ function setSum(s){if(s.price)return s.price;let a=0,b=0,c=0;for(const id of s.i
 function setPrice(s){const q=setSum(s);return `<div class="kzp"><div class="kzp-main"><b>${fmt(q[0])}<sup>00</sup> <small>₸</small></b><span class="kzp-pt">${q[1]}<i>P</i></span></div><span class="kzp-rt">Розничная цена: ${fmt(q[2])} ₸</span>${s.price?`<span class="kzp-save">${SAVE_TXT} ${fmt(s.items.reduce((a,id)=>a+(PRICES[id]?PRICES[id][2]:0),0)-q[2])} ₸</span>`:""}</div>`}
 /* ---------- раскрывающиеся разделы карточки (как в официальном магазине) ---------- */
 function acc(rows){return `<div class="acc">${rows.filter(r=>r[1]).map(([t,h],i)=>`<details${i?"":" open"}><summary>${t}</summary><div class="acc-b">${h}</div></details>`).join("")}</div>`}
-const pp=s=>`<p>${esc(s)}</p>`;
+const pp=s=>s?`<p>${esc(s)}</p>`:"";
 function marksHTML(p){const I=INFO[p.id];const a=[...(p.diet||"")].map(d=>DIETS[d]).concat(I?[...I.marks].map(m=>MARKS[m]):[]);return a.length?`<ul class="marks">${a.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}
 function prodAcc(p){const I=INFO[p.id];
   if(!I)return acc([["Для чего",`<ul>${p.ben.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>`],["Состав",pp(p.comp)],["Применение",pp(p.use)]]);
-  return acc([["Описание",pp(I.desc)],["Преимущества",`<ul class="acc-ben">${I.ben.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>`],["С технологией NTC®",pp(NTC_TXT)],["Состав",pp(I.comp)],["Способ применения",pp(I.use)],["Производитель и дополнительная информация",pp(I.more)+pp(I.pack)+pp(MAKER)],["Артикул",pp("#"+I.art)]])+`<div class="acc-foot">${I.foot.map(pp).join("")}</div>`}
+  return acc([["Описание",pp(I.desc)],["Преимущества",`<ul class="acc-ben">${I.ben.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>`],["С технологией NTC®",I.cos?"":pp(NTC_TXT)],["Состав",pp(I.comp||p.comp)],["Способ применения",pp(I.use||p.use)],["Производитель и дополнительная информация",pp(I.more)+pp(I.pack)+pp(I.cos?MAKER_COS:MAKER)],["Артикул",pp("#"+I.art)]])+`<div class="acc-foot">${I.foot.map(pp).join("")}</div>`}
 function setAcc(s){const its=s.items.filter(i=>INFO[i]);if(!its.length)return "";
   const per=(f,wrap)=>its.map(i=>`<h5>FitLine ${esc(byId[i].name)}</h5>${wrap(INFO[i][f],i)}`).join("");
-  return acc([["Описание",per("desc",pp)],["Преимущества",per("ben",(b,i)=>`<ul class="acc-ben">${b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="acc-foot">${INFO[i].foot.map(pp).join("")}</div>`)],["С технологией NTC®",pp(NTC_TXT)],["Состав",per("comp",pp)],["Способ применения",per("use",pp)],["Производитель и дополнительная информация",its.map(i=>`<h5>FitLine ${esc(byId[i].name)}</h5>${pp(INFO[i].more)}${pp(INFO[i].pack)}`).join("")+pp(MAKER)],["Артикул",s.art?pp("#"+s.art):""]])}
+  return acc([["Описание",per("desc",pp)],["Преимущества",per("ben",(b,i)=>`<ul class="acc-ben">${b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="acc-foot">${INFO[i].foot.map(pp).join("")}</div>`)],["С технологией NTC®",pp(NTC_TXT)],["Состав",per("comp",(c,i)=>pp(c||byId[i].comp))],["Способ применения",per("use",(u,i)=>pp(u||byId[i].use))],["Производитель и дополнительная информация",its.map(i=>`<h5>FitLine ${esc(byId[i].name)}</h5>${pp(INFO[i].more)}${pp(INFO[i].pack)}`).join("")+pp(MAKER)],["Артикул",s.art?pp("#"+s.art):""]])}
 function setCard(s){
   const tags=[...s.diet].map(d=>`<i>${{v:"Vegan",g:"GF",l:"LF"}[d]}</i>`).join("");
   return `<article class="p-card p-set" data-set="${s.id}" tabindex="0" role="button" aria-label="${esc(s.name)}">
@@ -289,7 +289,7 @@ function quizCalc(){
   const ageI=QUIZ.findIndex(q=>q.age), age=+(quiz.ans[ageI]||0);
   if(age>=55){add("gen50",5,ageI);add("q10",2,ageI);add("omega",2,ageI);add("gelenk",1,ageI)}
   else if(age>=40){add("q10",2,ageI);add("omega",2,ageI)}
-  let extras=Object.keys(score).filter(id=>byId[id]&&!["powercocktail","restorate","basics"].includes(id)&&score[id]>=2).sort((x,y)=>score[y]-score[x]);
+  let extras=Object.keys(score).filter(id=>byId[id]&&!["basics","activize","restorate"].includes(id)&&score[id]>=2).sort((x,y)=>score[y]-score[x]);
   if(extras.includes("gen50")){ // Generation 50+ уже содержит омегу, Q10 и лютеин
     ["omega","q10","lutein"].forEach(id=>{(why[id]||[]).forEach(w=>why.gen50.add(w))});
     extras=["gen50",...extras.filter(id=>!["gen50","omega","q10","lutein"].includes(id))];
@@ -317,8 +317,8 @@ function showQuizResult(){
    <div class="areas">${r.areas.map(a=>`<div class="ar ${a.lv}"><span class="ic">${a.ic}</span><div>${a.n}<div class="tr"><i data-w="${a.lv==="ok"?100:a.lv==="mid"?55:25}"></i></div></div><span class="lv">${lvT[a.lv]}</span></div>`).join("")}</div>
    ${r.meds?`<p class="warn">⚠️ Вы принимаете лекарства — обсудите приём продуктов с вашим врачом и принимайте их отдельно от лекарств.</p>`:""}
    <h4>⭐ Ваша основа — Оптимальный сет</h4>
-   <div class="base">${card("powercocktail",0,QUIZ_WHY.powercocktail,"☀️ Утром")}${card("restorate",1,QUIZ_WHY.restorate,"🌙 Вечером")}</div>
-   ${r.extras.length?`<h4>➕ Дополнительно для вас</h4><div class="extras">${r.extras.map((id,i)=>card(id,i+2,QUIZ_WHY[id]||byId[id].tag,"Вы отметили: "+[...r.why[id]].join(", "))).join("")}</div>`:""}
+   <div class="base">${card("basics",0,QUIZ_WHY.basics,"☀️ Утром")}${card("activize",1,QUIZ_WHY.activize,"☀️ Утром")}${card("restorate",2,QUIZ_WHY.restorate,"🌙 Вечером")}</div>
+   ${r.extras.length?`<h4>➕ Дополнительно для вас</h4><div class="extras">${r.extras.map((id,i)=>card(id,i+3,QUIZ_WHY[id]||byId[id].tag,"Вы отметили: "+[...r.why[id]].join(", "))).join("")}</div>`:""}
    ${r.schemes.length?`<h4>🩺 Подробные схемы для вас</h4><div class="schemes">${r.schemes.map(id=>`<button data-qscheme="${id}">Схема: ${HEALTH.find(h=>h.id===id).name} →</button>`).join("")}</div>`:""}
    ${r.tips.length?`<h4>💚 Советы лично для вас</h4><ul class="tips-l">${r.tips.map(t=>`<li>${t}</li>`).join("")}</ul>`:""}
    <h4>🌟 6 простых правил здоровья</h4>
@@ -343,7 +343,7 @@ document.addEventListener("click",e=>{
   if(e.target.closest("[data-qrestart]")){openQuiz(true);return}
   if(e.target.closest("[data-qstart]")){renderQ(false);return}
   if(e.target.closest("[data-qreg]")){open(REG_URL,"_blank","noopener");return}
-  if(e.target.closest("[data-qall]")){["powercocktail","restorate",...quiz.last.extras].forEach(id=>{if(!list.includes(id))list.push(id)});syncList();toast("Рекомендации добавлены в список");return}
+  if(e.target.closest("[data-qall]")){["basics","activize","restorate",...quiz.last.extras].forEach(id=>{if(!list.includes(id))list.push(id)});syncList();toast("Рекомендации добавлены в список");return}
   const qs=e.target.closest("[data-qscheme]"); if(qs){openHealth(qs.dataset.qscheme);modal.insertAdjacentHTML("afterbegin",`<button class="back-res" data-quiz>← Вернуться к результату теста</button>`);return}
 });
 document.addEventListener("keydown",e=>{

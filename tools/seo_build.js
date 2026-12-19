@@ -148,10 +148,10 @@ function productPage(lang, p) {
   const I = d.INFO && d.INFO[p.id];
   const diets = [...(p.diet || "")].map(x => `<i>${esc(d.DIETS[x])}</i>`).join("");
   const marks = [...(p.diet || "")].map(x => d.DIETS[x]).concat(I ? [...I.marks].map(m => d.MARKS[m]) : []);
-  const A = t.acc, pp = x => `<p>${esc(x)}</p>`;
-  const accRows = I ? [[A[1], pp(I.desc)], [A[2], `<ul class="acc-ben">${I.ben.map(b => `<li>${esc(b)}</li>`).join("")}</ul>`], [A[3], pp(d.NTC_TXT)], [t.comp, pp(I.comp)], [A[4], pp(I.use)], [A[5], pp(I.more) + pp(I.pack) + pp(d.MAKER)], [A[6], pp("#" + I.art)]]
+  const A = t.acc, pp = x => x ? `<p>${esc(x)}</p>` : "";
+  const accRows = I ? [[A[1], pp(I.desc)], [A[2], `<ul class="acc-ben">${I.ben.map(b => `<li>${esc(b)}</li>`).join("")}</ul>`], [A[3], I.cos ? "" : pp(d.NTC_TXT)], [t.comp, pp(I.comp || p.comp)], [A[4], pp(I.use || p.use)], [A[5], pp(I.more) + pp(I.pack) + pp(I.cos ? d.MAKER_COS : d.MAKER)], [A[6], pp("#" + I.art)]]
     : [[t.why, `<ul>${p.ben.map(b => `<li>${esc(b)}</li>`).join("")}</ul>`], [t.comp, pp(p.comp)], [t.use, pp(p.use)]];
-  const accHTML = `<section class="blk pacc"><h2>${A[0]}</h2>${marks.length ? `<ul class="marks">${marks.map(m => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}<div class="acc">${accRows.map(([h, b], i) => `<details${i ? "" : " open"}><summary>${h}</summary><div class="acc-b">${b}</div></details>`).join("")}</div>${I ? `<div class="acc-foot">${I.foot.map(pp).join("")}</div>` : ""}</section>`;
+  const accHTML = `<section class="blk pacc"><h2>${A[0]}</h2>${marks.length ? `<ul class="marks">${marks.map(m => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}<div class="acc">${accRows.filter(r => r[1]).map(([h, b], i) => `<details${i ? "" : " open"}><summary>${h}</summary><div class="acc-b">${b}</div></details>`).join("")}</div>${I ? `<div class="acc-foot">${I.foot.map(pp).join("")}</div>` : ""}</section>`;
   return head(lang, { title: t.titleP(p.name), desc: t.descP(p, q), url, img, alt: { ru: pUrl("ru", p.id), kk: pUrl("kk", p.id) }, extra: ld(product) + "\n" + ld(crumbsLD(items)) }) + `
 ${crumbs(lang, items)}
 <article class="prod">

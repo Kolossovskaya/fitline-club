@@ -1426,3 +1426,10 @@ section#catalog{padding-top:44px}
 #modal .acc details:hover,#modal .acc details[open]{border-color:#e9e4e6;background:transparent}
 #modal .marks,#modal .acc-ben{display:flex;flex-wrap:wrap;gap:6px;grid-template-columns:none}
 #modal .marks li,#modal .acc-ben li{width:auto;margin:0}
+/* мобильное меню: единый стиль пунктов, плотнее */
+@media (max-width:1359px){
+  .menu{padding:8px 20px 16px}
+  .menu a,.menu a.menu-health,.menu a.menu-biz{padding:9px 4px;font-size:17px;font-weight:600;color:var(--ink);background:none;border-radius:0}
+  .menu a:hover,.menu a.active{color:var(--red);background:none}
+  .menu li+li a{border-top:1px solid #f0ecee}
+}
