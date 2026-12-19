@@ -150,7 +150,7 @@ function syncList(){
 }
 function toggle(id){if(list.includes(id)){list=list.filter(x=>x!==id);toast("Тізімнен алынды")}else{list.push(id);syncList();const t=totals();return toast(t.p?`Тізімге қосылды · барлығы ${fmt(t.p)} ₸`:"Тізімге қосылды")}syncList()}
 function openDrawer(){drawer.classList.add("on");overlay.classList.add("on");document.body.style.overflow="hidden"}
-$("#openList").onclick=openDrawer; $("#ctaList").onclick=openDrawer; $("#closeDrawer").onclick=closeAll;
+$("#openList").onclick=openDrawer; if($("#ctaList"))$("#ctaList").onclick=openDrawer; $("#closeDrawer").onclick=closeAll;
 $("#copyList").onclick=()=>{if(!list.length)return toast("Тізім бос");navigator.clipboard.writeText(msg()).then(()=>toast("Көшірілді"))};
 function noWa(e){if(!WHATSAPP){e.preventDefault();toast("WhatsApp нөмірі әлі көрсетілмеген")}}
 $("#sendList").addEventListener("click",e=>{if(!list.length){e.preventDefault();return toast("Алдымен өнімдерді қосыңыз")}noWa(e)});
