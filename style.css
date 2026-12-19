@@ -1433,3 +1433,6 @@ section#catalog{padding-top:44px}
   .menu a:hover,.menu a.active{color:var(--red);background:none}
   .menu li+li a{border-top:1px solid #f0ecee}
 }
+/* кнопка «Зарегистрироваться» в плашке гарантии — тот же золотой стиль */
+.g-go{background:linear-gradient(120deg,#e3a008,#f5c542 45%,#d97706);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25);box-shadow:0 8px 22px -8px rgba(217,119,6,.7)}
+a.guarantee:hover .g-go{background:linear-gradient(120deg,#d99706,#f0bb30 45%,#c96a05)}

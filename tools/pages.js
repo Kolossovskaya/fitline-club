@@ -58,7 +58,7 @@ module.exports = ctx => {
 <li><b>Напишите мне в WhatsApp</b> — помогу оформить первый заказ со скидкой и подобрать продукты.</li>
 <li><b>Учитесь и растите,</b> если хотите развивать дело: обучение компании, готовые материалы и поддержка наставника.</li>
 </ol>
-<div class="acts"><a class="btn red" href="${reg}" target="_blank" rel="noopener">✨ Зарегистрироваться</a><button type="button" class="btn help" data-rh2>🙋 Помощь в регистрации</button><a class="btn wa" href="${wa("Здравствуйте! Пишу с сайта FitLine-Club. Хочу стать партнёром FitLine — расскажите подробнее.")}" target="_blank" rel="noopener">💬 Задать вопрос</a></div>
+<div class="acts"><a class="btn reg" href="${reg}" target="_blank" rel="noopener">✨ Зарегистрироваться</a><button type="button" class="btn help" data-rh2>🙋 Помощь в регистрации</button><a class="btn wa" href="${wa("Здравствуйте! Пишу с сайта FitLine-Club. Хочу стать партнёром FitLine — расскажите подробнее.")}" target="_blank" rel="noopener">💬 Задать вопрос</a></div>
 ${regHelp(false)}
 </section>
 
@@ -103,7 +103,7 @@ ${regHelp(false)}
 <li><b>Маған WhatsApp-қа жазыңыз</b> — жеңілдікпен алғашқы тапсырысты рәсімдеуге және өнімдерді таңдауға көмектесемін.</li>
 <li><b>Оқып, өсіңіз,</b> егер ісіңізді дамытқыңыз келсе: компанияның оқуы, дайын материалдар және тәлімгердің қолдауы.</li>
 </ol>
-<div class="acts"><a class="btn red" href="${reg}" target="_blank" rel="noopener">✨ Тіркелу</a><button type="button" class="btn help" data-rh2>🙋 Тіркелуге көмек</button><a class="btn wa" href="${wa("Сәлеметсіз бе! FitLine-Club сайтынан жазып отырмын. FitLine серіктесі болғым келеді — толығырақ айтып беріңізші.")}" target="_blank" rel="noopener">💬 Сұрақ қою</a></div>
+<div class="acts"><a class="btn reg" href="${reg}" target="_blank" rel="noopener">✨ Тіркелу</a><button type="button" class="btn help" data-rh2>🙋 Тіркелуге көмек</button><a class="btn wa" href="${wa("Сәлеметсіз бе! FitLine-Club сайтынан жазып отырмын. FitLine серіктесі болғым келеді — толығырақ айтып беріңізші.")}" target="_blank" rel="noopener">💬 Сұрақ қою</a></div>
 ${regHelp(true)}
 </section>
 

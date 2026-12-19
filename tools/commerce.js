@@ -58,7 +58,7 @@ ${row("restorate", "FitLine Restorate", "вечером — минералы и 
 <li><b>Заказ оформляется в официальном магазине FitLine</b> с доставкой по Казахстану: Алматы, Астана, Шымкент и другие города.</li>
 <li><b>Хотите на 30% дешевле?</b> Зарегистрируйтесь партнёром — это бесплатно и ни к чему не обязывает. <a href="${ctx.partner}">Подробнее</a>.</li>
 </ol>
-<div class="acts"><a class="btn wa" href="${wa("Здравствуйте! Пишу с сайта FitLine-Club. Хочу купить Оптимальный сет FitLine.")}" target="_blank" rel="noopener">💬 Заказать в WhatsApp</a><a class="btn red" href="${reg}" target="_blank" rel="noopener" data-reg>Купить на 30% дешевле</a></div>
+<div class="acts"><a class="btn wa" href="${wa("Здравствуйте! Пишу с сайта FitLine-Club. Хочу купить Оптимальный сет FitLine.")}" target="_blank" rel="noopener">💬 Заказать в WhatsApp</a><a class="btn reg" href="${reg}" target="_blank" rel="noopener" data-reg>Купить на 30% дешевле</a></div>
 <p>На маркетплейсах сет продают перепродавцы — почему лучше покупать в официальном магазине, читайте в статье <a href="/blog/fitline-original/">«Где купить FitLine в Казахстане»</a>.</p>
 </section>`,
       faq: [
@@ -115,7 +115,7 @@ ${row("restorate", "FitLine Restorate", "кешке — минералдар ж�
 <li><b>Тапсырыс FitLine ресми дүкенінде</b> Қазақстан бойынша жеткізумен рәсімделеді: Алматы, Астана, Шымкент және басқа қалалар.</li>
 <li><b>30% арзан алғыңыз келе ме?</b> Серіктес ретінде тіркеліңіз — бұл тегін және ешқандай міндеттеме жүктемейді. <a href="${ctx.partner}">Толығырақ</a>.</li>
 </ol>
-<div class="acts"><a class="btn wa" href="${wa("Сәлеметсіз бе! FitLine-Club сайтынан жазып отырмын. FitLine Оңтайлы жиынтығын сатып алғым келеді.")}" target="_blank" rel="noopener">💬 WhatsApp арқылы тапсырыс</a><a class="btn red" href="${reg}" target="_blank" rel="noopener" data-reg>30% арзан сатып алу</a></div>
+<div class="acts"><a class="btn wa" href="${wa("Сәлеметсіз бе! FitLine-Club сайтынан жазып отырмын. FitLine Оңтайлы жиынтығын сатып алғым келеді.")}" target="_blank" rel="noopener">💬 WhatsApp арқылы тапсырыс</a><a class="btn reg" href="${reg}" target="_blank" rel="noopener" data-reg>30% арзан сатып алу</a></div>
 <p>Маркетплейстерде жиынтықты қайта сатушылар сатады — неге ресми дүкеннен алған дұрыс екенін <a href="/kk/blog/fitline-original/">«Қазақстанда FitLine-ды қайдан сатып алуға болады»</a> мақаласынан оқыңыз.</p>
 </section>`,
       faq: [
