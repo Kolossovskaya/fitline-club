@@ -1,0 +1,92 @@
+{
+ "time": "2026-12-19T19:42:40Z",
+ "ok": true,
+ "pages": {
+  "/": {
+   "code": 200,
+   "ms": 484,
+   "bytes": 70414
+  },
+  "/kk.html": {
+   "code": 200,
+   "ms": 243,
+   "bytes": 72285
+  },
+  "/admin/": {
+   "code": 200,
+   "ms": 562,
+   "bytes": 3372
+  },
+  "/data.js": {
+   "code": 200,
+   "ms": 312,
+   "bytes": 188876
+  },
+  "/img/activize.jpg": {
+   "code": 200,
+   "ms": 307,
+   "bytes": 45707
+  }
+ },
+ "cert": {
+  "ok": true,
+  "days_left": 79,
+  "until": "2027-03-09",
+  "issuer": "Let's Encrypt"
+ },
+ "links": {
+  "Регистрация PM-International": {
+   "url": "https://registration.pm-international.com/?TP=22638499&lang=ru&country=KZ",
+   "code": 200,
+   "ms": 173,
+   "bytes": 6085
+  },
+  "WhatsApp": {
+   "url": "https://wa.me/77013339333",
+   "code": 200,
+   "ms": 722,
+   "bytes": 211069
+  },
+  "Магазин FitLine KZ": {
+   "url": "https://www.fitline.com/kz/ru-ru",
+   "code": 200,
+   "ms": 626,
+   "bytes": 339463
+  }
+ },
+ "disk": {
+  "total": 121225342,
+  "files": 228,
+  "cats": {
+   "Фото товаров и сайта": 4241211,
+   "Страницы (HTML)": 1613582,
+   "Скрипты и данные (JS)": 530340,
+   "Стили (CSS)": 155197,
+   "Прочее": 114685012
+  }
+ },
+ "content": {
+  "products": 34,
+  "with_price": 25,
+  "with_photo": 33,
+  "no_price": [
+   "Isoflavon",
+   "med Active Gel",
+   "Pro B4 Yoghurt-Drink",
+   "TopShape",
+   "Creatine+",
+   "Women+",
+   "Men+",
+   "med Dental+",
+   "Оптимальный сет"
+  ]
+ },
+ "kk": {
+  "missing": 0,
+  "fresh": true
+ },
+ "run": {
+  "id": "50531293788",
+  "sha": "5560d1b"
+ }
+}
