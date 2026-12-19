@@ -141,7 +141,7 @@ function productPage(lang, p) {
     category: p.cats.map(c => d.CATS[c]).join(", "), url,
   };
   const vid = D.ru.VIDEOS && D.ru.VIDEOS[p.id], kk = lang === "kk";
-  if (vid) product.subjectOf = { "@type": "VideoObject", name: `FitLine ${p.name} — ${kk ? "өнім туралы бейне" : "видео о продукте"}`, description: p.tag, thumbnailUrl: `${SITE}/${vid.poster}`, contentUrl: `${SITE}/${vid.src}`, uploadDate: vid.date, duration: vid.iso, ...(vid.mute ? {} : { inLanguage: "ru" }) };
+  if (vid) product.subjectOf = { "@type": "VideoObject", name: `FitLine ${p.name} — ${kk ? "өнім туралы бейне" : "видео о продукте"}`, description: p.tag, thumbnailUrl: `${SITE}/${vid.poster}`, contentUrl: `${SITE}/${vid.src}`, uploadDate: /T/.test(vid.date) ? vid.date : vid.date + "T12:00:00+05:00", duration: vid.iso, ...(vid.mute ? {} : { inLanguage: "ru" }) };
   if (q) product.offers = { "@type": "Offer", price: q[2], priceCurrency: "KZT", availability: "https://schema.org/InStock", itemCondition: "https://schema.org/NewCondition", url, seller: ORG };
   const rel = d.P.filter(x => x.id !== p.id && x.cats.some(c => p.cats.includes(c))).slice(0, 4);
   const wa = `https://wa.me/${D.ru.WHATSAPP}?text=${encodeURIComponent(t.waText(p.name))}`;
@@ -152,7 +152,7 @@ function productPage(lang, p) {
   const accRows = I ? [[A[1], pp(I.desc)], [A[2], `<ul class="acc-ben">${I.ben.map(b => `<li>${esc(b)}</li>`).join("")}</ul>`], [A[3], I.cos ? "" : pp(d.NTC_TXT)], [t.comp, pp(I.comp || p.comp)], [A[4], pp(I.use || p.use)], [A[5], pp(I.more) + pp(I.pack) + pp(I.cos ? d.MAKER_COS : d.MAKER)], [A[6], pp("#" + I.art)]]
     : [[t.why, `<ul>${p.ben.map(b => `<li>${esc(b)}</li>`).join("")}</ul>`], [t.comp, pp(p.comp)], [t.use, pp(p.use)]];
   const accHTML = `<section class="blk pacc"><h2>${A[0]}</h2>${marks.length ? `<ul class="marks">${marks.map(m => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}<div class="acc">${accRows.filter(r => r[1]).map(([h, b], i) => `<details${i ? "" : " open"}><summary>${h}</summary><div class="acc-b">${b}</div></details>`).join("")}</div>${I ? `<div class="acc-foot">${I.foot.map(pp).join("")}</div>` : ""}</section>`;
-  return head(lang, { title: t.titleP(p.name), desc: t.descP(p, q), url, img, alt: { ru: pUrl("ru", p.id), kk: pUrl("kk", p.id) }, extra: ld(product) + "\n" + ld(crumbsLD(items)) }) + `
+  return head(lang, { title: t.titleP(p.name), desc: t.descP(p, q), url, img, alt: { ru: pUrl("ru", p.id), kk: pUrl("kk", p.id) }, extra: (q ? ld(product) : product.subjectOf ? ld({ "@context": "https://schema.org", ...product.subjectOf }) : "") + "\n" + ld(crumbsLD(items)) }) + `
 ${crumbs(lang, items)}
 <article class="prod">
   <div class="prod-img">${ruP.badge ? `<b class="badge">${esc(p.badge)}</b>` : ""}<img src="/img/${p.id}.jpg" alt="FitLine ${esc(p.name)}" width="600" height="600"></div>
