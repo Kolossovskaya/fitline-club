@@ -43,7 +43,7 @@ module.exports = ctx => {
   };
   const nav = lang => `<nav class="wv-nav">${G.map(g => `<a href="#g-${g[0]}">${lang === "kk" ? g[2] : g[1]}</a>`).join("")}</nav>`;
   const grid = lang => G.map(g => `<section class="blk" id="g-${g[0]}"><h2>${lang === "kk" ? g[2] : g[1]}</h2><div class="wv-grid">${g[3].map(w => card(lang, w)).join("")}</div></section>`).join("\n");
-  const script = `<script>document.addEventListener("click",e=>{const b=e.target.closest(".yt");if(!b||b.querySelector("iframe"))return;const f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.yt+"?autoplay=1&rel=0";f.allow="autoplay; encrypted-media; picture-in-picture";f.allowFullscreen=true;f.title=b.querySelector("img").alt;b.innerHTML="";b.appendChild(f);if(window.ym)ym(115043559,"reachGoal","workout_video")});</script>`;
+  const script = `<script>document.addEventListener("click",e=>{const b=e.target.closest(".yt");if(!b||b.querySelector("iframe"))return;const f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.yt+"?autoplay=1&rel=0&modestbranding=1&iv_load_policy=3";f.allow="autoplay; encrypted-media";f.allowFullscreen=true;f.title=b.querySelector("img").alt;b.innerHTML="";b.appendChild(f);if(window.ym)ym(115043559,"reachGoal","workout_video")});</script>`;
 
   return [{
     slug: "workouts", type: "page", date: "2026-12-13", products: ["activize", "proshape", "restorate"],

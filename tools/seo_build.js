@@ -165,7 +165,7 @@ ${crumbs(lang, items)}
     <div class="acts"><a class="btn wa" href="${wa}" target="_blank" rel="noopener">💬 ${t.ask}</a><a class="btn reg" href="${D.ru.REG_URL}" target="_blank" rel="noopener">✨ ${t.reg}</a>${vid ? `<a class="btn vid" href="#video">▶ ${kk ? "Бейнені көру" : "Смотреть видео"}</a>` : ""}</div>
   </div>
 </article>
-${vid ? `<section class="blk pvid" id="video"><h2>${kk ? "Өнім туралы бейне" : "Видео о продукте"}</h2><div class="vwrap"><video controls playsinline preload="none" poster="/${vid.poster}"><source src="/${vid.src}" type="video/mp4"></video></div><p class="vnote">${vid.mute ? (kk ? "Көрнекі көрсетілім, сөзсіз" : "Наглядная демонстрация, без слов") : (kk ? "Бейне орыс тілінде" : "Видео на русском языке")} · ${vid.dur}</p></section>` : ""}
+${vid ? `<section class="blk pvid" id="video"><h2>${kk ? "Өнім туралы бейне" : "Видео о продукте"}</h2><div class="vwrap"><video controlslist="nodownload noremoteplayback" disablepictureinpicture oncontextmenu="return false" controls playsinline preload="none" poster="/${vid.poster}"><source src="/${vid.src}" type="video/mp4"></video></div><p class="vnote">${vid.mute ? (kk ? "Көрнекі көрсетілім, сөзсіз" : "Наглядная демонстрация, без слов") : (kk ? "Бейне орыс тілінде" : "Видео на русском языке")} · ${vid.dur}</p></section>` : ""}
 ${accHTML}
 ${relatedArticles(lang, p.id)}
 ${rel.length ? `<section class="blk"><h2>${t.related}</h2><div class="grid">${rel.map(cardHTML(lang)).join("")}</div></section>` : ""}

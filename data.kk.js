@@ -784,9 +784,9 @@ const QUIZ_BASICS = [
    Чтобы привязать новое видео: файл — в папку video/, обложку — в img/,
    и добавить сюда одну строку с id продукта (как в списке P). */
 const VIDEOS={
-  zellschutz:{src:"video/zellschutz-ru.mp4",poster:"img/video-zellschutz.jpg",title:"Zellschutz (Antioxy) 1 минутта",dur:"1:01",iso:"PT1M1S",date:"2026-12-17"},
+  zellschutz:{src:"video/zellschutz-ru.mp4?v=2",poster:"img/video-zellschutz.jpg",title:"Zellschutz (Antioxy) 1 минутта",dur:"1:01",iso:"PT1M1S",date:"2026-12-17"},
   q10:{src:"video/q10-microsolve.mp4",poster:"img/video-q10.jpg",title:"microSolve⁺ Q10: microSolve бір стақан суда",dur:"0:49",iso:"PT49S",date:"2026-12-17",mute:true},
-  men:{src:"video/men-ru.mp4",poster:"img/video-men.jpg",title:"Men+: запыран, азот оксиді және мырыш",dur:"1:27",iso:"PT1M27S",date:"2026-12-17"},
+  men:{src:"video/men-ru.mp4?v=2",poster:"img/video-men.jpg",title:"Men+: запыран, азот оксиді және мырыш",dur:"1:27",iso:"PT1M27S",date:"2026-12-17"},
   junior:{src:"video/junior-ru.mp4",poster:"img/video-junior.jpg",title:"PowerCocktail Junior: мектеп күнінің жақсы басталуы",dur:"0:57",iso:"PT57S",date:"2026-12-18"},
 topshape:{src:"video/topshape-ru.mp4",poster:"img/video-topshape.jpg",title:"TopShape: тәбет пен салмақты бақылау",dur:"1:04",iso:"PT1M4S",date:"2026-12-19"},
 powercocktail:{src:"video/powercocktail-ru.mp4",poster:"img/video-powercocktail.jpg",title:"PowerCocktail: доктор Тобиас Кюнель құрамы мен пайдасы туралы",dur:"4:23",iso:"PT4M23S",date:"2026-12-19"},
@@ -797,7 +797,7 @@ restorate:{src:"video/restorate-ru.mp4",poster:"img/video-restorate.jpg",title:"
 proshape:{src:"video/proshape-ru.mp4",poster:"img/video-proshape.jpg",title:"ProShape Amino: жаттығуларға арналған 8 алмастырылмайтын амин қышқылы",dur:"1:00",iso:"PT60S",date:"2026-12-18"},
 activize:{src:"video/activize-ru.mp4",poster:"img/video-activize.jpg",title:"Activize Oxyplus: энергия, күш және зейін",dur:"1:11",iso:"PT1M11S",date:"2026-12-18"},
 beauty:{src:"video/beauty-ru.mp4",poster:"img/video-beauty.jpg",title:"Beauty: теріге, шашқа және тырнаққа арналған коллаген",dur:"1:27",iso:"PT1M27S",date:"2026-12-17"},
-  athletes:{src:"video/athletes-ru.mp4",poster:"img/video-athletes.jpg",title:"Спортшылар FitLine туралы",dur:"3:52",iso:"PT3M52S",date:"2026-12-17",name:"Спортшылар FitLine туралы",eyebrow:"Спорттағы FitLine",note:"Спортшылардың жеке тәжірибесі",link:"sport/",linkLabel:"FitLine-ның барлық спортшылары →"}
+  athletes:{src:"video/athletes-ru.mp4?v=2",poster:"img/video-athletes.jpg",title:"Спортшылар FitLine туралы",dur:"3:52",iso:"PT3M52S",date:"2026-12-17",name:"Спортшылар FitLine туралы",eyebrow:"Спорттағы FitLine",note:"Спортшылардың жеке тәжірибесі",link:"sport/",linkLabel:"FitLine-ның барлық спортшылары →"}
 };
 /* Наборы: отдельные карточки в начале каталога (items — что кладётся в список и считается в цену) */
 const SETS=[

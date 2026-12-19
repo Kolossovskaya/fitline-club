@@ -86,7 +86,7 @@ function openSet(id){
   const s=SETS.find(x=>x.id===id); if(!s) return; const v=VIDEOS[s.video];
   openModal(`<button class="close" data-close aria-label="Жабу">×</button>
    <div class="rh pv"><span class="eyebrow">FitLine жиынтығы</span><h3>${esc(s.name)}</h3><p class="rh-sub">${esc(s.tag)}</p>
-   ${v?`<div class="rh-video"><video controls playsinline preload="metadata" poster="${v.poster}"><source src="${v.src}" type="video/mp4"></video></div><p class="rh-lang">${vidLangLong(v)} · ${v.dur}</p>`:""}
+   ${v?`<div class="rh-video"><video controlslist="nodownload noremoteplayback" disablepictureinpicture oncontextmenu="return false" controls playsinline preload="metadata" poster="${v.poster}"><source src="${v.src}" type="video/mp4"></video></div><p class="rh-lang">${vidLangLong(v)} · ${v.dur}</p>`:""}
    <div class="set-items">${s.items.map(i=>`<button class="mini" data-open="${i}"><img src="img/${i}.jpg" alt="">${byId[i].name}</button>`).join("")}</div>
    <div class="m-pr">${setPrice(s)}</div>
    ${setAcc(s)}
@@ -521,7 +521,7 @@ function openVideo(id){
   const name=p?"FitLine "+p.name:s?s.name:v.name;
   openModal(`<button class="close" data-close aria-label="Жабу">×</button>
    <div class="rh pv"><span class="eyebrow">${vidEyebrow(v,p)}</span><h3>${esc(name)}</h3>
-   <div class="rh-video"><video controls playsinline autoplay preload="metadata" poster="${v.poster}"><source src="${v.src}" type="video/mp4"></video></div>
+   <div class="rh-video"><video controlslist="nodownload noremoteplayback" disablepictureinpicture oncontextmenu="return false" controls playsinline autoplay preload="metadata" poster="${v.poster}"><source src="${v.src}" type="video/mp4"></video></div>
    <p class="rh-lang">${vidNote(v)}${vidLangLong(v)} · ${v.dur}</p>
    <div class="m-actions">${p?prodDetailBtn(id):s?setDetailBtn(s):vidLinkBtn(v)}
    <a class="btn btn-ghost" href="${waLink("Сәлеметсіз бе! FitLine-Club сайтынан бейнені көрдім: "+name+". Толығырақ білгім келеді.")}" target="_blank" rel="noopener">💬 WhatsApp-та сұрау</a></div></div>`,true);
@@ -534,7 +534,7 @@ function openRegHelp(){
   openModal('<button class="close" data-close aria-label="Закрыть">×</button>'+
    '<div class="rh"><span class="eyebrow">Тіркелуге көмек</span><h3>PM-International-ға қалай тіркелуге болады</h3>'+
    '<p class="rh-sub">2 минуттық бейненұсқаулық: сілтемеден серіктестің жеке нөміріне дейінгі бүкіл жол.</p>'+
-   '<div class="rh-video"><video controls playsinline preload="none" poster="img/reg-video-poster.jpg"><source src="video/registration-ru.mp4?v=2" type="video/mp4"></video></div>'+
+   '<div class="rh-video"><video controlslist="nodownload noremoteplayback" disablepictureinpicture oncontextmenu="return false" controls playsinline preload="none" poster="img/reg-video-poster.jpg"><source src="video/registration-ru.mp4?v=2" type="video/mp4"></video></div>'+
    '<p class="rh-lang">Бейне орыс тілінде</p>'+
    '<ol class="rh-steps">'+REG_STEPS.map(t=>"<li>"+t+"</li>").join("")+'</ol>'+
    '<p class="rh-note">💬 Бірдеңе шықпай жатыр ма? Маған жазыңыз — тіркелуден қадам-қадаммен өтуге көмектесемін.</p>'+

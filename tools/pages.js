@@ -9,7 +9,7 @@ module.exports = ctx => {
       : ["Откройте ссылку «Регистрация» — она уже содержит номер вашего спонсора", "Выберите стартовый набор — например, Manager Quickstart", "Добавьте выбранные продукты в автозаказ (по желанию)", "Заполните личные данные: имя, адрес, телефон и e-mail", "Выберите способ доставки", "Проверьте сводку заказа", "Выберите способ оплаты и подтвердите заказ", "Готово: вы получите личный номер партнёра"];
     return `<div class="rh2" id="reg-help" hidden>
 <h3>${kk ? "PM-International-ға қалай тіркелуге болады — 2 минуттық бейне" : "Как зарегистрироваться в PM-International — видео на 2 минуты"}</h3>
-<div class="rh2-video"><video controls playsinline preload="none" poster="/img/reg-video-poster.jpg"><source src="/video/registration-ru.mp4" type="video/mp4"></video></div>
+<div class="rh2-video"><video controlslist="nodownload noremoteplayback" disablepictureinpicture oncontextmenu="return false" controls playsinline preload="none" poster="/img/reg-video-poster.jpg"><source src="/video/registration-ru.mp4" type="video/mp4"></video></div>
 <p class="rh2-lang">${kk ? "Бейне орыс тілінде" : "Видео на русском языке"}</p>
 <ol class="rh2-steps">${steps.map(t => `<li>${t}</li>`).join("")}</ol>
 <p class="rh2-note">${kk ? "💬 Бірдеңе шықпай жатыр ма? Маған жазыңыз — тіркелуден қадам-қадаммен өтуге көмектесемін." : "💬 Что-то не получается? Напишите мне — помогу пройти регистрацию шаг за шагом."}</p>

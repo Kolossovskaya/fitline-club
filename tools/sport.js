@@ -34,7 +34,7 @@ module.exports = ctx => {
     body: `
 ${statHTML}
 ${video}
-<section class="blk pvid" id="video"><h2>Спортсмены о FitLine</h2><div class="vwrap"><video controls playsinline preload="none" poster="/img/video-athletes.jpg"><source src="/video/athletes-ru.mp4" type="video/mp4"></video></div><p class="vnote">Личный опыт спортсменов · видео на русском языке · 3:52</p></section>
+<section class="blk pvid" id="video"><h2>Спортсмены о FitLine</h2><div class="vwrap"><video controlslist="nodownload noremoteplayback" disablepictureinpicture oncontextmenu="return false" controls playsinline preload="none" poster="/img/video-athletes.jpg"><source src="/video/athletes-ru.mp4?v=2" type="video/mp4"></video></div><p class="vnote">Личный опыт спортсменов · видео на русском языке · 3:52</p></section>
 
 <section class="blk"><h2>Спортсмены FitLine</h2>
 ${chips}
@@ -83,7 +83,7 @@ ${script}`,
     body: `
 ${statHTML}
 ${video}
-<section class="blk pvid" id="video"><h2>Спортшылар FitLine туралы</h2><div class="vwrap"><video controls playsinline preload="none" poster="/img/video-athletes.jpg"><source src="/video/athletes-ru.mp4" type="video/mp4"></video></div><p class="vnote">Спортшылардың жеке тәжірибесі · бейне орыс тілінде · 3:52</p></section>
+<section class="blk pvid" id="video"><h2>Спортшылар FitLine туралы</h2><div class="vwrap"><video controlslist="nodownload noremoteplayback" disablepictureinpicture oncontextmenu="return false" controls playsinline preload="none" poster="/img/video-athletes.jpg"><source src="/video/athletes-ru.mp4?v=2" type="video/mp4"></video></div><p class="vnote">Спортшылардың жеке тәжірибесі · бейне орыс тілінде · 3:52</p></section>
 
 <section class="blk"><h2>FitLine спортшылары</h2>
 ${chips}
