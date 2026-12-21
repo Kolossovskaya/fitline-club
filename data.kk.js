@@ -793,6 +793,7 @@ const VIDEOS={
   men:{src:"video/men-ru.mp4?v=2",poster:"img/video-men.jpg",title:"Men+: запыран, азот оксиді және мырыш",dur:"1:27",iso:"PT1M27S",date:"2026-12-17"},
   junior:{src:"video/junior-ru.mp4",poster:"img/video-junior.jpg",title:"PowerCocktail Junior: мектеп күнінің жақсы басталуы",dur:"0:57",iso:"PT57S",date:"2026-12-18"},
 skin4ever:{src:"video/skin4ever-ru.mp4",poster:"img/video-skin4ever.jpg",title:"FitLine 4ever: тері күтімі 24 сағат және AI-сканер",dur:"1:04",iso:"PT1M4S",date:"2026-12-21"},
+cbalance:{src:"video/cbalance-ru.mp4",poster:"img/video-cbalance.jpg",title:"C-Balance: доктор Тобиас Кюне құрамы және зерттеулер туралы",dur:"5:17",iso:"PT5M17S",date:"2026-12-22"},
 gelenk:{src:"video/gelenk-ru.mp4",poster:"img/video-gelenk.jpg",title:"Gelenk-Fit: доктор Тобиас Кюне құрамы және буындарды қолдау туралы",dur:"3:10",iso:"PT3M10S",date:"2026-12-21"},
 topshape:{src:"video/topshape-ru.mp4",poster:"img/video-topshape.jpg",title:"TopShape: тәбет пен салмақты бақылау",dur:"1:04",iso:"PT1M4S",date:"2026-12-19"},
 powercocktail:{src:"video/powercocktail-ru.mp4?v=2",poster:"img/video-powercocktail.jpg",title:"PowerCocktail: доктор Тобиас Кюне құрамы мен пайдасы туралы",dur:"4:23",iso:"PT4M23S",date:"2026-12-19"},
