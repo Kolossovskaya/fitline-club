@@ -92,13 +92,16 @@ function openSet(id){
    ${setAcc(s)}
    <div class="m-actions"><button class="btn btn-primary" data-addset="${s.id}">＋ Жиынтықты тізімге қосу</button><a class="btn btn-ghost" href="${(document.documentElement.lang==="kk"?"kk/":"")+s.page}">Жиынтық туралы толығырақ →</a></div></div>`,true);
 }
+/* кнопка «Тест для кожи» на карточках косметики */
+const SKIN_IDS=["cleansing","tonic","serum","skin4ever","ultimate"], SKIN_URL=(document.documentElement.lang==="kk"?"kk/":"")+"skin-test/";
+const skinBtn=id=>SKIN_IDS.includes(id)?`<a class="p-skin" href="${SKIN_URL}"><i aria-hidden="true">🌸</i>Тері тесті</a>`:"";
 function card(p){
   const inL=list.includes(p.id);
   const tags=[...p.diet].map(d=>`<i>${{v:"Vegan",g:"GF",l:"LF"}[d]}</i>`).join("");
   return `<article class="p-card" data-open="${p.id}" tabindex="0" role="button" aria-label="${esc(p.name)}">
     <div class="img">${p.badge?`<b class="p-badge${p.badge==="Шектеулі"?" lim":""}">${p.badge}</b>`:""}<img src="img/${p.id}.jpg" alt="${esc(p.name)}" loading="lazy"></div>
     <div class="body"><span class="cat">${CATS[p.cats[0]]}</span><div class="p-head"><h3><a class="p-link" href="${PROD}${p.id}/" tabindex="-1">${esc(p.name)}</a></h3>${vidBtn(p.id)}</div><p>${esc(p.tag)}</p>
-    ${priceBox(p.id)}<div class="row"><div class="diet-tags">${tags}</div></div></div></article>`;
+    ${priceBox(p.id)}<div class="row"><div class="diet-tags">${tags}</div></div>${skinBtn(p.id)}</div></article>`;
 }
 function render(){
   const res=P.filter(p=>(curCat==="all"||p.cats.includes(curCat))
@@ -447,7 +450,7 @@ document.addEventListener("click",e=>{
   const vd=e.target.closest("[data-video]"); if(vd){openVideo(vd.dataset.video);return}
   const ast=e.target.closest("[data-addset]"); if(ast){const s=SETS.find(x=>x.id===ast.dataset.addset);s.items.forEach(id=>{if(!list.includes(id))list.push(id)});syncList();toast("Жиынтық тізімге қосылды");return}
   const st=e.target.closest("[data-set]"); if(st){openSet(st.dataset.set);return}
-  const op=e.target.closest("[data-open]"); if(op){if(e.target.closest(".p-link")&&!(e.ctrlKey||e.metaKey||e.shiftKey))e.preventDefault();openP(op.dataset.open)}
+  const op=!e.target.closest(".p-skin")&&e.target.closest("[data-open]"); if(op){if(e.target.closest(".p-link")&&!(e.ctrlKey||e.metaKey||e.shiftKey))e.preventDefault();openP(op.dataset.open)}
 });
 
 /* ---------- horizontal scrollers: arrows, fades, wheel & drag ---------- */
@@ -501,7 +504,7 @@ document.querySelectorAll(".video-box[data-yt]").forEach(b=>b.onclick=()=>{if(b.
 /* ---------- nav ---------- */
 $("#burger").onclick=()=>$("#menu").classList.toggle("open");
 $("#menu").onclick=e=>{if(e.target.closest("a"))$("#menu").classList.remove("open")};
-const links=[...document.querySelectorAll(".menu a")];
+const links=[...document.querySelectorAll('.menu a[href^="#"]')]; // только разделы этой страницы, не ссылки на другие
 const secObs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+en.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
 links.forEach(a=>{const s=document.querySelector(a.getAttribute("href"));if(s)secObs.observe(s)});
 addEventListener("scroll",()=>document.querySelector("header").classList.toggle("scrolled",scrollY>10),{passive:true});
