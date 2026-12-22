@@ -793,6 +793,7 @@ const VIDEOS={
   men:{src:"video/men-ru.mp4?v=2",poster:"img/video-men.jpg",title:"Men+: шафран, оксид азота и цинк",dur:"1:27",iso:"PT1M27S",date:"2026-12-17"},
   junior:{src:"video/junior-ru.mp4",poster:"img/video-junior.jpg",title:"PowerCocktail Junior: хорошее начало школьного дня",dur:"0:57",iso:"PT57S",date:"2026-12-18"},
 skin4ever:{src:"video/skin4ever-ru.mp4",poster:"img/video-skin4ever.jpg",title:"FitLine 4ever: уход за кожей 24 часа и AI-сканер",dur:"1:04",iso:"PT1M4S",date:"2026-12-21"},
+omega:{src:"video/omega-ru.mp4",poster:"img/video-omega.jpg",title:"microSolve⁺ Omega 3: полный разбор в 5 частях и тест в воде",dur:"5:51",iso:"PT5M51S",date:"2026-12-22"},
 cbalance:{src:"video/cbalance-ru.mp4",poster:"img/video-cbalance.jpg",title:"C-Balance: доктор Тобиас Кюне о составе и исследованиях",dur:"5:17",iso:"PT5M17S",date:"2026-12-22"},
 gelenk:{src:"video/gelenk-ru.mp4",poster:"img/video-gelenk.jpg",title:"Gelenk-Fit: доктор Тобиас Кюне о составе и поддержке суставов",dur:"3:10",iso:"PT3M10S",date:"2026-12-21"},
 topshape:{src:"video/topshape-ru.mp4",poster:"img/video-topshape.jpg",title:"TopShape: контроль аппетита и веса",dur:"1:04",iso:"PT1M4S",date:"2026-12-19"},
