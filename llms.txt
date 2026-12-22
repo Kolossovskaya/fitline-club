@@ -6,10 +6,10 @@
 
 ## Каталог
 - [Все продукты FitLine с ценами в тенге](https://fitline-club.asia/products/)
-- [FitLine Activize Oxyplus](https://fitline-club.asia/products/activize/): Энергия, кислород и хорошее настроение на весь день.
-- [FitLine Basics](https://fitline-club.asia/products/basics/): Здоровый ЖКТ — основа хорошего самочувствия.
+- [FitLine Activize Oxyplus](https://fitline-club.asia/products/activize/): Энергия и концентрация для продуктивного дня.
+- [FitLine Basics](https://fitline-club.asia/products/basics/): Утренний напиток для защиты клеток и иммунитета.
 - [FitLine PowerCocktail](https://fitline-club.asia/products/powercocktail/): Basics + Activize в одном пакетике.
-- [FitLine Restorate](https://fitline-club.asia/products/restorate/): Восстановление организма во время сна.
+- [FitLine Restorate](https://fitline-club.asia/products/restorate/): Вечерний напиток с минералами и витамином D3.
 - [FitLine microSolve⁺ Omega 3](https://fitline-club.asia/products/omega/): Растительная омега-3 (ДГК из микроводорослей) для работы мозга — без рыбного привкуса.
 - [FitLine microSolve⁺ Lutein](https://fitline-club.asia/products/lutein/): Лютеин и витамин B2 для поддержки зрения — в технологии microSolve⁺.
 - [FitLine Isoflavon](https://fitline-club.asia/products/isoflavon/): Женский гормональный баланс и замедление старения.
@@ -27,7 +27,7 @@
 - [FitLine Munogen](https://fitline-club.asia/products/munogen/): Комплекс для сосудов — выработка оксида азота (NO).
 - [FitLine C-Balance](https://fitline-club.asia/products/cbalance/): Поддержка нормального уровня сахара в крови.
 - [FitLine Skin Activize Serum](https://fitline-club.asia/products/serum/): Активирующая сыворотка — энергия для кожи.
-- [FitLine Skin 4ever](https://fitline-club.asia/products/skin4ever/): Крем 3 в 1: дневной, ночной и для кожи вокруг глаз.
+- [FitLine Skin 4ever](https://fitline-club.asia/products/skin4ever/): Дневной крем для лица с интенсивным увлажнением.
 - [FitLine microSolve⁺ Heart Duo](https://fitline-club.asia/products/heartduo/): Омега-3 из микроводорослей + Q10 — для мозга и сердца.
 - [FitLine ProShape All-in-1](https://fitline-club.asia/products/proshape1/): Растительный белковый коктейль — полноценный приём пищи.
 - [FitLine TopShape](https://fitline-club.asia/products/topshape/): Капсулы для ежедневной поддержки обмена веществ: биотин, цинк, кальций и растительные экстракты.
