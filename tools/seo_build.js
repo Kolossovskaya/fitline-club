@@ -27,7 +27,7 @@ const cut = (s, n) => (s = s.replace(/\s+/g, " ")).length <= n ? s : s.slice(0, 
 const T = {
   ru: {
     home: "Главная", catalog: "Каталог", lang: "ҚАЗ", langTitle: "Қазақ тілі",
-    titleP: n => `FitLine ${n} — купить в Казахстане, цена, состав`,
+    titleP: n => n === "PowerCocktail" ? "FitLine PowerCocktail (Power Cocktail) — купить в Казахстане, цена" : `FitLine ${n} — купить в Казахстане, цена, состав`,
     descP: (p, q) => cut(`FitLine ${p.name}: ${lc(p.tag.replace(/\.$/, ""))}. ${q ? `Цена ${fmt(q[2])} ₸, для партнёров ${fmt(q[0])} ₸.` : ""} Состав и приём.`, 155),
     priceMain: "цена для партнёров", retail: "Розничная цена", none: "Цену уточняйте", soon: "Скоро в Казахстане",
     why: "Для чего", comp: "Состав", use: "Применение",
@@ -45,7 +45,7 @@ const T = {
   },
   kk: {
     home: "Басты бет", catalog: "Каталог", lang: "РУС", langTitle: "Русский язык",
-    titleP: n => `FitLine ${n} — Қазақстанда сатып алу, бағасы, құрамы`,
+    titleP: n => n === "PowerCocktail" ? "FitLine PowerCocktail (Power Cocktail) — Қазақстанда сатып алу, бағасы" : `FitLine ${n} — Қазақстанда сатып алу, бағасы, құрамы`,
     descP: (p, q) => cut(`FitLine ${p.name}: ${lc(p.tag.replace(/\.$/, ""))}. ${q ? `Бағасы ${fmt(q[2])} ₸, серіктестерге ${fmt(q[0])} ₸.` : ""} Құрамы және қолданылуы.`, 155),
     priceMain: "серіктестерге арналған баға", retail: "Бөлшек сауда бағасы", none: "Бағасын нақтылаңыз", soon: "Жақында Қазақстанда",
     why: "Не үшін", comp: "Құрамы", use: "Қолданылуы",
