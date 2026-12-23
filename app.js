@@ -82,7 +82,9 @@ function setCard(s){
 function setMatch(s){return (curCat==="all"||curCat==="base")&&[...diets].every(d=>s.diet.includes(d))&&(!query||(s.name+" "+s.tag+" "+s.items.map(i=>byId[i].name).join(" ")).toLowerCase().includes(query))}
 function setDetailBtn(s){return '<button class="btn btn-primary" data-set="'+s.id+'">Подробнее о наборе</button>'}
 function prodDetailBtn(id){return '<button class="btn btn-primary" data-open="'+id+'">Подробнее о продукте</button>'}
-function openSet(id){
+/* Метрика: какие карточки открывают (отчёт «Параметры визитов» + цель card_open) */
+function cardStat(id){if(window.ym){ym(115043559,"params",{card:id});ym(115043559,"reachGoal","card_open",{card:id})}}
+function openSet(id){cardStat(id);
   const s=SETS.find(x=>x.id===id); if(!s) return; const v=VIDEOS[s.video];
   openModal(`<button class="close" data-close aria-label="Закрыть">×</button>
    <div class="rh pv"><span class="eyebrow">Набор FitLine</span><h3>${esc(s.name)}</h3><p class="rh-sub">${esc(s.tag)}</p>
@@ -121,7 +123,7 @@ document.querySelector("[data-diet-go]").onclick=e=>setDiet(e.currentTarget.data
 /* ---------- product modal ---------- */
 const modal=$("#modal"), overlay=$("#overlay"), drawer=$("#drawer");
 function openModal(html,wide){modal.innerHTML=html;modal.classList.remove("health-m","quiz-m","big");modal.classList.toggle("wide",!!wide);modal.scrollTop=0;modal.classList.add("on");overlay.classList.add("on");document.body.style.overflow="hidden";modal.querySelector(".close").focus()}
-function openP(id){
+function openP(id){cardStat(id);
   const p=byId[id]; if(!p) return;
   const inL=list.includes(id);
   openModal(`<button class="close" data-close aria-label="Закрыть">×</button>

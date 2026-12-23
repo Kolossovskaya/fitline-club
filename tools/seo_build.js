@@ -270,8 +270,8 @@ function faqFrom(html) {
 }
 function seoBlock(lang, html) {
   const url = SITE + HOME[lang].replace(/^\/$/, "/");
-  const site = { "@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#site", url: SITE + "/", name: "FitLine-Club", inLanguage: ["ru", "kk"], publisher: { "@id": SITE + "/#org" } };
-  const org = { "@context": "https://schema.org", ...ORG, description: lang === "kk" ? "PM-International тәуелсіз серіктесінің сайты: Қазақстандағы FitLine өнімдері, бағалары және кеңес." : "Сайт независимого партнёра PM-International: продукты FitLine в Казахстане, цены и консультация.", contactPoint: { "@type": "ContactPoint", telephone: D.ru.PHONE, contactType: "customer support", areaServed: "KZ", availableLanguage: ["Russian", "Kazakh"] } };
+  const site = { "@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#site", url: SITE + "/", name: "FitLine-Club", alternateName: ["FitLine Club", "FitLine Club Казахстан", "fitline-club.asia"], inLanguage: ["ru", "kk"], publisher: { "@id": SITE + "/#org" } };
+  const org = { "@context": "https://schema.org", ...ORG, alternateName: "FitLine Club", sameAs: ["https://www.instagram.com/pro_fitline.kz/", "https://2gis.kz/almaty/firm/70000001120842414"], description: lang === "kk" ? "PM-International тәуелсіз серіктесінің сайты: Қазақстандағы FitLine өнімдері, бағалары және кеңес." : "Сайт независимого партнёра PM-International: продукты FitLine в Казахстане, цены и консультация.", contactPoint: { "@type": "ContactPoint", telephone: D.ru.PHONE, contactType: "customer support", areaServed: "KZ", availableLanguage: ["Russian", "Kazakh"] } };
   const list = { "@context": "https://schema.org", "@type": "ItemList", name: T[lang].all, itemListElement: D[lang].P.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: pUrl(lang, p.id), name: `FitLine ${p.name}` })) };
   const faq = faqFrom(html);
   return `<!--SEO-->
