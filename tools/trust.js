@@ -16,7 +16,7 @@ module.exports = ctx => {
   const maxP = all.reduce((a, p) => r(p.id)[2] > r(a.id)[2] ? p : a, all[0]);
   const TH = kk ? ["Өнім", "Бөлшек баға", "Серіктес бағасы"] : ["Продукт", "Розничная цена", "Цена партнёра"];
   const priceTables = groups.map(([c, ps]) => `<section class="blk"><h2>${CAT(c)}</h2>
-<div class="tbl-wrap"><table class="tbl"><tr><th>${TH[0]}</th><th class="r">${TH[1]}</th><th class="r">${TH[2]}</th></tr>${ps.map(p => `<tr><td><a href="${P(p.id)}">FitLine ${p.name}</a></td><td class="r">${cell(p.id, 2)}</td><td class="r"><b>${cell(p.id, 0)}</b></td></tr>`).join("")}</table></div></section>`).join("\n");
+<div class="tbl-wrap"><table class="tbl"><tr><th>${TH[0]}</th><th class="r">${TH[1]}</th><th class="r">${TH[2]}</th></tr>${ps.map(p => `<tr><td><a href="${P(p.id)}">FitLine ${p.name}</a></td><td class="r"><b>${cell(p.id, 2)}</b></td><td class="r">${cell(p.id, 0)}</td></tr>`).join("")}</table></div></section>`).join("\n");
   const waBtn = (txt, lbl) => `<div class="acts"><a class="btn wa" href="${wa(txt)}" target="_blank" rel="noopener">${lbl}</a><a class="btn reg" href="${reg}" target="_blank" rel="noopener">${kk ? "✨ 30% арзан сатып алу" : "✨ Купить на 30% дешевле"}</a></div>`;
   const D = "2026-12-19";
 

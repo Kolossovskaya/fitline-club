@@ -53,7 +53,7 @@ function setDiet(d){
 }
 const fmt=n=>n.toLocaleString("ru-RU").replace(/\s/g,"\u00a0");
 const priceBox=id=>{const q=PRICES[id]; if(!q) return `<div class="kzp"><span class="kzp-none">Бағасын нақтылаңыз</span></div>`;
-  return `<div class="kzp"><div class="kzp-main"><b>${fmt(q[0])}<sup>00</sup> <small>₸</small></b><span class="kzp-pt">${q[1]}<i>P</i></span></div><span class="kzp-rt">Бөлшек сауда бағасы: ${fmt(q[2])} ₸</span></div>`};
+  return `<div class="kzp"><div class="kzp-main"><b>${fmt(q[2])}<sup>00</sup> <small>₸</small></b></div><span class="kzp-rt">Серіктестерге: ${fmt(q[0])} ₸ · ${q[1]} P</span></div>`};
 const PROD=document.documentElement.lang==="kk"?"kk/products/":"products/";
 function vidLang(v){return v.mute?"сөзсіз":"орыс тілінде"}
 function vidLangLong(v){return v.mute?"Көрнекі көрсетілім, сөзсіз":"Бейне орыс тілінде"}
@@ -61,7 +61,7 @@ function vidBtn(id){if(!VIDEOS[id])return "";return `<button type="button" class
 function vidBig(id){if(!VIDEOS[id])return "";return `<button type="button" class="m-vid" data-video="${id}"><i>▶</i><span><b>Өнім туралы бейнені көру</b><small>${vidLang(VIDEOS[id])} · ${VIDEOS[id].dur}</small></span></button>`}
 const SAVE_TXT="Жинақпен үнемдеу:";
 function setSum(s){if(s.price)return s.price;let a=0,b=0,c=0;for(const id of s.items){const q=PRICES[id];if(q){a+=q[0];b+=q[1];c+=q[2]}}return [a,b,c]}
-function setPrice(s){const q=setSum(s);return `<div class="kzp"><div class="kzp-main"><b>${fmt(q[0])}<sup>00</sup> <small>₸</small></b><span class="kzp-pt">${q[1]}<i>P</i></span></div><span class="kzp-rt">Бөлшек сауда бағасы: ${fmt(q[2])} ₸</span>${s.price?`<span class="kzp-save">${SAVE_TXT} ${fmt(s.items.reduce((a,id)=>a+(PRICES[id]?PRICES[id][2]:0),0)-q[2])} ₸</span>`:""}</div>`}
+function setPrice(s){const q=setSum(s);return `<div class="kzp"><div class="kzp-main"><b>${fmt(q[2])}<sup>00</sup> <small>₸</small></b></div><span class="kzp-rt">Серіктестерге: ${fmt(q[0])} ₸ · ${q[1]} P</span>${s.price?`<span class="kzp-save">${SAVE_TXT} ${fmt(s.items.reduce((a,id)=>a+(PRICES[id]?PRICES[id][2]:0),0)-q[2])} ₸</span>`:""}</div>`}
 /* ---------- раскрывающиеся разделы карточки (как в официальном магазине) ---------- */
 function acc(rows){return `<div class="acc">${rows.filter(r=>r[1]).map(([t,h],i)=>`<details${i?"":" open"}><summary>${t}</summary><div class="acc-b">${h}</div></details>`).join("")}</div>`}
 const pp=s=>s?`<p>${esc(s)}</p>`:"";
@@ -139,17 +139,17 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll();if(e.key=
 
 /* ---------- my list ---------- */
 function totals(){let p=0,r=0,pt=0,miss=0;list.forEach(id=>{const q=PRICES[id],k=qn(id);if(q){p+=q[0]*k;r+=q[2]*k;pt+=q[1]*k}else miss++});return {p,r,pt,miss}}
-function msgLine(id,i){const q=PRICES[id],k=qn(id);return `${i+1}. ${byId[id].name} — ${k} дана`+(q?" — "+fmt(q[0]*k)+" ₸":"")}
-function msg(){const t=totals();return "Сәлеметсіз бе! FitLine-Club сайтынан жазып отырмын. FitLine өнімдері туралы толығырақ білгім келеді:\n"+list.map(msgLine).join("\n")+(t.p?"\n"+`Барлығы: ${fmt(t.p)} ₸ серіктестер бағасымен (бөлшек бағасы: ${fmt(t.r)} ₸), ${t.pt} P`:"")}
+function msgLine(id,i){const q=PRICES[id],k=qn(id);return `${i+1}. ${byId[id].name} — ${k} дана`+(q?" — "+fmt(q[2]*k)+" ₸":"")}
+function msg(){const t=totals();return "Сәлеметсіз бе! FitLine-Club сайтынан жазып отырмын. FitLine өнімдері туралы толығырақ білгім келеді:\n"+list.map(msgLine).join("\n")+(t.p?"\n"+`Барлығы: ${fmt(t.r)} ₸ бөлшек бағамен (серіктестерге: ${fmt(t.p)} ₸, ${t.pt} P)`:"")}
 function waLink(text){return WHATSAPP?`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`:"#"}
 function dItem(id){const q=PRICES[id],k=qn(id);
-  const unit=q?fmt(q[0])+" ₸ · "+q[1]+" P":"Бағасын нақтылаңыз";
-  const tot=q?fmt(q[0]*k)+" ₸":"—";
+  const unit=q?fmt(q[2])+" ₸":"Бағасын нақтылаңыз";
+  const tot=q?fmt(q[2]*k)+" ₸":"—";
   return `<div class="d-item"><img src="img/${id}.jpg" alt=""><div class="d-info"><b>${esc(byId[id].name)}</b><span>${unit}</span></div><div class="d-right"><strong>${tot}</strong><div class="d-qty"><button data-dec="${id}" aria-label="Азырақ">−</button><i>${k}</i><button data-inc="${id}" aria-label="Көбірек">+</button></div></div><button class="d-rm" data-rm="${id}" aria-label="Алып тастау">×</button></div>`}
 function dSum(){const t=totals();
   const save=t.r>t.p?`<a class="ds-save" href="${REG_URL}" target="_blank" rel="noopener">💡 Клубқа тіркелсеңіз, үнемдеу ${fmt(t.r-t.p)} ₸ →</a>`:"";
   const miss=t.miss?`<small class="ds-miss">Бағасын нақтылау керек тауарлар есептелмеген: ${t.miss}</small>`:"";
-  return `<div class="ds-row"><span>Бөлшек бағасы</span><span class="ds-r">${fmt(t.r)} ₸</span></div><div class="ds-row ds-main"><span>Серіктестер үшін барлығы</span><b>${fmt(t.p)} ₸</b></div><div class="ds-row ds-pt"><span>Ұпайлар</span><span>${t.pt} P</span></div>`+save+miss}
+  return `<div class="ds-row ds-main"><span>Барлығы</span><b>${fmt(t.r)} ₸</b></div><div class="ds-row"><span>Серіктестерге</span><span>${fmt(t.p)} ₸ · ${t.pt} P</span></div>`+save+miss}
 function syncList(){
   localStorage.setItem("fl-list",JSON.stringify(list));
   Object.keys(qty).forEach(k=>{if(!list.includes(k))delete qty[k]});
@@ -163,7 +163,7 @@ function syncList(){
   document.querySelectorAll("[data-add]").forEach(b=>{const on=list.includes(b.dataset.add);b.classList.toggle("in",on);
     b.textContent=b.classList.contains("btn")?(on?"✓ Тізімде":"＋ Тізімге қосу"):(on?"✓":"＋")});
 }
-function toggle(id){if(list.includes(id)){list=list.filter(x=>x!==id);toast("Тізімнен алынды")}else{list.push(id);syncList();const t=totals();return toast(t.p?`Тізімге қосылды · барлығы ${fmt(t.p)} ₸`:"Тізімге қосылды")}syncList()}
+function toggle(id){if(list.includes(id)){list=list.filter(x=>x!==id);toast("Тізімнен алынды")}else{list.push(id);syncList();const t=totals();return toast(t.p?`Тізімге қосылды · барлығы ${fmt(t.r)} ₸`:"Тізімге қосылды")}syncList()}
 function openDrawer(){drawer.classList.add("on");overlay.classList.add("on");document.body.style.overflow="hidden"}
 $("#openList").onclick=openDrawer; if($("#ctaList"))$("#ctaList").onclick=openDrawer; $("#closeDrawer").onclick=closeAll;
 $("#copyList").onclick=()=>{if(!list.length)return toast("Тізім бос");navigator.clipboard.writeText(msg()).then(()=>toast("Көшірілді"))};

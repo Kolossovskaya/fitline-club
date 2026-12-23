@@ -8,7 +8,7 @@ module.exports = ctx => {
   /* Официальная цена комплекта Optimal-Set (fitline.com/kz, артикул 97001079) — дешевле, чем три банки по отдельности */
   const setP = (ctx.data.SETS.find(x => x.id === "optimal") || {}).price || [partnerSep, 0, retailSep];
   const retail = setP[2], partner = setP[0], save = retailSep - retail;
-  const row = (id, name, what) => `<tr><td><a href="${P(id)}">${name}</a><br><small>${what}</small></td><td class="r">${fmt(r(id)[2])} ₸</td><td class="r"><b>${fmt(r(id)[0])} ₸</b></td></tr>`;
+  const row = (id, name, what) => `<tr><td><a href="${P(id)}">${name}</a><br><small>${what}</small></td><td class="r"><b>${fmt(r(id)[2])} ₸</b></td><td class="r">${fmt(r(id)[0])} ₸</td></tr>`;
 
   return [
   {
@@ -25,7 +25,7 @@ ${row("basics", "FitLine Basics", "утром — ферменты, пробио
 ${row("activize", "FitLine Activize Oxyplus", "утром — витамины группы B и C")}
 ${row("restorate", "FitLine Restorate", "вечером — минералы и витамин D3")}
 <tr><td>По отдельности</td><td class="r">${fmt(retailSep)} ₸</td><td class="r">${fmt(partnerSep)} ₸</td></tr>
-<tr><td><b>Оптимальный сет комплектом</b><br><small>выгоднее на ${fmt(save)} ₸</small></td><td class="r"><b>${fmt(retail)} ₸</b></td><td class="r"><b>${fmt(partner)} ₸</b></td></tr>
+<tr><td><b>Оптимальный сет комплектом</b><br><small>выгоднее на ${fmt(save)} ₸</small></td><td class="r"><b>${fmt(retail)} ₸</b></td><td class="r">${fmt(partner)} ₸</td></tr>
 </table></div>
 <p class="note">Цены — по официальному прайсу FitLine для Казахстана, указаны на сайте в каталоге. Точную сумму с доставкой подскажу перед заказом.</p>
 </section>
@@ -82,7 +82,7 @@ ${row("basics", "FitLine Basics", "таңертең — ферменттер, п
 ${row("activize", "FitLine Activize Oxyplus", "таңертең — B тобы мен C дәрумендері")}
 ${row("restorate", "FitLine Restorate", "кешке — минералдар және D3 дәрумені")}
 <tr><td>Жеке-жеке</td><td class="r">${fmt(retailSep)} ₸</td><td class="r">${fmt(partnerSep)} ₸</td></tr>
-<tr><td><b>Оңтайлы жиынтық жинақпен</b><br><small>${fmt(save)} ₸ тиімдірек</small></td><td class="r"><b>${fmt(retail)} ₸</b></td><td class="r"><b>${fmt(partner)} ₸</b></td></tr>
+<tr><td><b>Оңтайлы жиынтық жинақпен</b><br><small>${fmt(save)} ₸ тиімдірек</small></td><td class="r"><b>${fmt(retail)} ₸</b></td><td class="r">${fmt(partner)} ₸</td></tr>
 </table></div>
 <p class="note">Бағалар — FitLine-дың Қазақстанға арналған ресми прайсы бойынша, сайттағы каталогта көрсетілген. Жеткізумен нақты соманы тапсырыс алдында айтамын.</p>
 </section>
