@@ -302,6 +302,8 @@ ${PAGES.ru.map(pg => pair(pageUrl("ru", pg.slug), pageUrl("kk", pg.slug), "0.8")
 ${D.ru.P.map(p => pair(pUrl("ru", p.id), pUrl("kk", p.id), "0.8")).join("\n")}
 </urlset>
 `);
+// тот же список простым текстом: запасная карта для Google Search Console
+wr("sitemap.txt", [...rd("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]).join("\n") + "\n");
 wr("robots.txt", `# FitLine-Club — fitline-club.asia
 User-agent: *
 Allow: /
@@ -310,6 +312,7 @@ Disallow: /tools/
 Disallow: /test/
 
 Sitemap: ${SITE}/sitemap.xml
+Sitemap: ${SITE}/sitemap.txt
 `);
 wr("llms.txt", `# FitLine-Club
 
