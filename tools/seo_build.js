@@ -224,13 +224,15 @@ function contentPage(lang, pg) {
     ? { "@context": "https://schema.org", "@type": "Article", headline: c.h1, description: c.desc, inLanguage: lang, datePublished: pg.date, dateModified: pg.date, mainEntityOfPage: url, image: `${SITE}/img/bg-natural.jpg`, author: { "@id": SITE + "/#org", "@type": "Organization", name: "FitLine-Club", url: SITE + "/" }, publisher: { "@type": "Organization", name: "FitLine-Club", url: SITE + "/" } }
     : { "@context": "https://schema.org", "@type": "WebPage", name: c.h1, description: c.desc, inLanguage: lang, url, dateModified: pg.date };
   const dt = new Date(pg.date).toLocaleDateString(lang === "kk" ? "kk-KZ" : "ru-RU", { day: "numeric", month: "long", year: "numeric" });
-  return head(lang, { title: c.title, desc: c.desc, url, img: `${SITE}/img/bg-natural.jpg`, alt: { ru: pageUrl("ru", pg.slug), kk: pageUrl("kk", pg.slug) }, extra: [ld(main), ld(faq), ld(crumbsLD(items))].join("\n") }) + `
+  const v = pg.video, vld = v && { "@context": "https://schema.org", "@type": "VideoObject", name: v[lang].name, description: v[lang].desc, thumbnailUrl: `${SITE}/${v.poster}`, contentUrl: `${SITE}/${v.src}`, uploadDate: v.date + "T12:00:00+05:00", duration: v.iso, inLanguage: "ru" };
+  return head(lang, { title: c.title, desc: c.desc, url, img: `${SITE}/${v ? v.poster : "img/bg-natural.jpg"}`, alt: { ru: pageUrl("ru", pg.slug), kk: pageUrl("kk", pg.slug) }, extra: [ld(main), ld(faq), ld(crumbsLD(items)), ...(v ? [ld(vld)] : [])].join("\n") }) + `
 ${crumbs(lang, items)}
 <article class="page">
 <h1 class="hub-h">${esc(c.h1)}</h1>
 ${pg.type === "article" ? `<p class="art-meta">${L.by} · ${L.upd} ${dt}</p>` : ""}
 <p class="lead">${esc(c.lead)}</p>
-${c.body}
+${v ? `<section class="blk pvid" id="video"><h2>${v[lang].h}</h2><div class="vwrap"><video controlslist="nodownload noremoteplayback" disablepictureinpicture oncontextmenu="return false" controls playsinline preload="none" poster="/${v.poster}"><source src="/${v.src}" type="video/mp4"></video></div><p class="vnote">${lang === "kk" ? "Бейне орыс тілінде" : "Видео на русском языке, с субтитрами"} · ${v.dur}</p></section>
+` : ""}${c.body}
 <section class="blk faq"><h2>${L.faq}</h2>${c.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</section>
 </article>
 ` + foot(lang);
