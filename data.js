@@ -796,7 +796,7 @@ skin4ever:{src:"video/skin4ever-ru.mp4",poster:"img/video-skin4ever.jpg",title:"
 lutein:{src:"video/lutein-ru.mp4",poster:"img/video-lutein.jpg",title:"microSolve⁺ Lutein: защита глаз в цифровом мире",dur:"2:44",iso:"PT2M44S",date:"2026-12-23"},
 omega:{src:"video/omega-ru.mp4",poster:"img/video-omega.jpg",title:"microSolve⁺ Omega 3: полный разбор в 5 частях и тест в воде",dur:"5:51",iso:"PT5M51S",date:"2026-12-22"},
 cbalance:{src:"video/cbalance-ru.mp4",poster:"img/video-cbalance.jpg",title:"C-Balance: доктор Тобиас Кюне о составе и исследованиях",dur:"5:17",iso:"PT5M17S",date:"2026-12-22"},
-gelenk:{src:"video/gelenk-ru.mp4",poster:"img/video-gelenk.jpg",title:"Gelenk-Fit: доктор Тобиас Кюне о составе и поддержке суставов",dur:"3:10",iso:"PT3M10S",date:"2026-12-21"},
+gelenk:{src:"video/gelenk-ru.mp4?v=2",poster:"img/video-gelenk.jpg?v=2",title:"Gelenk-Fit: доктор Тобиас Кюне о составе и поддержке суставов",dur:"3:07",iso:"PT3M7S",date:"2026-12-25"},
 topshape:{src:"video/topshape-ru.mp4",poster:"img/video-topshape.jpg",title:"TopShape: контроль аппетита и веса",dur:"1:04",iso:"PT1M4S",date:"2026-12-19"},
 powercocktail:{src:"video/powercocktail-ru.mp4?v=2",poster:"img/video-powercocktail.jpg",title:"PowerCocktail: доктор Тобиас Кюне о составе и пользе",dur:"4:23",iso:"PT4M23S",date:"2026-12-19"},
 optimal:{src:"video/optimal-set-ru.mp4",poster:"img/video-optimal.jpg",title:"Оптимальный сет FitLine: Basics, Activize и Restorate",dur:"0:48",iso:"PT48S",date:"2026-12-18"},
