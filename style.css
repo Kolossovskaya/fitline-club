@@ -123,6 +123,7 @@ header.scrolled{border-color:var(--line)}
 .q-k{font-size:13px;font-weight:700;color:var(--red)}
 .q-card h3{font-size:18px;margin:6px 0 10px}
 .q-card p{font-size:15px;color:var(--ink-2)}
+.q-more{display:inline-block;margin-top:12px;font-size:15px;font-weight:700;color:var(--red)}
 .ntc{background:linear-gradient(135deg,#8e0b21,var(--red) 60%,#e0314e);color:#fff;border-radius:32px;padding:56px 48px;position:relative;overflow:hidden}
 .ntc::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;right:-160px;top:-200px;background:radial-gradient(circle,rgba(255,255,255,.18),transparent 65%)}
 .ntc .lead{color:#ffe0e5}
