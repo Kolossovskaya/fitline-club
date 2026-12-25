@@ -231,7 +231,7 @@ ${crumbs(lang, items)}
 <h1 class="hub-h">${esc(c.h1)}</h1>
 ${pg.type === "article" ? `<p class="art-meta">${L.by} · ${L.upd} ${dt}</p>` : ""}
 <p class="lead">${esc(c.lead)}</p>
-${v ? `<section class="blk pvid" id="video"><h2>${v[lang].h}</h2><div class="vwrap"><video controlslist="nodownload noremoteplayback" disablepictureinpicture oncontextmenu="return false" controls playsinline preload="none" poster="/${v.poster}"><source src="/${v.src}" type="video/mp4"></video></div><p class="vnote">${lang === "kk" ? "Бейне орыс тілінде" : "Видео на русском языке, с субтитрами"} · ${v.dur}</p></section>
+${v ? `<section class="blk pvid" id="video" style="scroll-margin-top:80px"><h2>${v[lang].h}</h2><div class="vwrap"><video controlslist="nodownload noremoteplayback" disablepictureinpicture oncontextmenu="return false" controls playsinline preload="none" poster="/${v.poster}"><source src="/${v.src}" type="video/mp4"></video></div><p class="vnote">${lang === "kk" ? "Бейне орыс тілінде" : "Видео на русском языке, с субтитрами"} · ${v.dur}</p></section>
 ` : ""}${c.body}
 <section class="blk faq"><h2>${L.faq}</h2>${c.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</section>
 </article>
