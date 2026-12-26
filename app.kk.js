@@ -21,7 +21,7 @@ document.querySelectorAll("[data-phone-txt]").forEach(e=>e.textContent=PHONE_TXT
 document.querySelectorAll("[data-wa]").forEach(a=>a.href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(a.dataset.waMsg||"Сәлеметсіз бе! FitLine-Club сайтынан жазып отырмын, FitLine өнімдері бойынша кеңес алғым келеді.")}`);
 
 /* ---------- 8 reasons ---------- */
-$("#reasons").innerHTML=REASONS.map(([t,d],i)=>`<div class="reason rv"><i>${String(i+1).padStart(2,"0")}</i><b>${t}</b><p>${d}</p></div>`).join("");
+$("#reasons").innerHTML=REASONS.map(([t,d,v],i)=>{const g=v?"a":"div",h=v?` href="${document.documentElement.lang==="kk"?"kk/":""}${v}"`:"";return `<${g} class="reason rv"${h}><i>${String(i+1).padStart(2,"0")}</i><b>${t}${v?`<span class="rs-v" role="img" title="Бейнені көру" aria-label="Бейнені көру"></span>`:""}</b><p>${d}</p></${g}>`}).join("");
 
 /* ---------- modular system ---------- */
 const sysTabs=$("#sysTabs");

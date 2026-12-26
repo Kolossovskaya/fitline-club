@@ -1552,3 +1552,9 @@ a.guarantee:hover .g-go{background:linear-gradient(120deg,#d99706,#f0bb30 45%,#c
 @media (min-width:1360px) and (max-width:1459px){html[lang=kk] .menu a{font-size:13px;padding:8px 6px}html[lang=kk] .wrap.nav{gap:8px}}
 /* меню на невысоких экранах прокручивается */
 @media (max-width:1359px){.menu{max-height:calc(100vh - 70px);max-height:calc(100dvh - 70px);overflow-y:auto;flex-wrap:nowrap}}
+/* карточка «8 причин» со ссылкой на видео */
+a.reason{text-decoration:none;color:inherit}
+.rs-v{display:inline-block;position:relative;top:-1px;width:20px;height:20px;margin-left:8px;border-radius:50%;background:var(--red);vertical-align:middle;transition:transform .2s}
+.rs-v::after{content:"";position:absolute;left:8px;top:6px;border-left:6px solid #fff;border-top:4px solid transparent;border-bottom:4px solid transparent}
+a.reason:hover .rs-v{transform:scale(1.12)}
+.reason{grid-template-rows:auto 1fr}
