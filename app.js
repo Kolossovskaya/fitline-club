@@ -85,11 +85,13 @@ function setDetailBtn(s){return '<button class="btn btn-primary" data-set="'+s.i
 function prodDetailBtn(id){return '<button class="btn btn-primary" data-open="'+id+'">Подробнее о продукте</button>'}
 /* Метрика: какие карточки открывают (отчёт «Параметры визитов» + цель card_open) */
 function cardStat(id){if(window.ym){ym(115043559,"params",{card:id});ym(115043559,"reachGoal","card_open",{card:id})}}
+function setVidBig(s){const v=VIDEOS[s.video];if(!v)return "";return `<button type="button" class="m-vid" data-video="${s.video}"><i>▶</i><span><b>Смотреть видео о наборе</b><small>${vidLang(v)} · ${v.dur}</small></span></button>`}
 function openSet(id){cardStat(id);
-  const s=SETS.find(x=>x.id===id); if(!s) return; const v=VIDEOS[s.video];
+  const s=SETS.find(x=>x.id===id); if(!s) return;
   openModal(`<button class="close" data-close aria-label="Закрыть">×</button>
    <div class="rh pv"><span class="eyebrow">Набор FitLine</span><h3>${esc(s.name)}</h3><p class="rh-sub">${esc(s.tag)}</p>
-   ${v?`<div class="rh-video"><video controlslist="nodownload noremoteplayback" disablepictureinpicture oncontextmenu="return false" controls playsinline preload="metadata" poster="${v.poster}"><source src="${v.src}" type="video/mp4"></video></div><p class="rh-lang">${vidLangLong(v)} · ${v.dur}</p>`:""}
+   <div class="set-photo"><img src="${s.img}" alt="${esc(s.name)}"></div>
+   ${setVidBig(s)}
    <div class="set-items">${s.items.map(i=>`<button class="mini" data-open="${i}"><img src="img/${i}.jpg" alt="">${byId[i].name}</button>`).join("")}</div>
    <div class="m-pr">${setPrice(s)}</div>
    ${setAcc(s)}
