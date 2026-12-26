@@ -93,7 +93,7 @@ function head(lang, { title, desc, url, alt, img, extra = "" }) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/products/products.css?v=${V}">
-<script src="/ym.js?v=1" async></script>
+<script src="/ym.js?v=2" async></script>
 ${extra}
 </head>
 <body>
