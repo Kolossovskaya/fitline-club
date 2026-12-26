@@ -267,3 +267,7 @@ h1,h2{font-family:var(--head);line-height:1.15;letter-spacing:-.02em}
 @media (max-width:620px){.ph .nav-partner{display:none}}
 .blk p+p{margin-top:12px}
 @media (max-width:480px){.tbl{font-size:13.5px}.tbl th{padding:8px 5px;font-size:12px}.tbl td{padding:9px 5px;overflow-wrap:break-word;hyphens:auto}}
+/* значок «Видео» на карточке статьи */
+.art-card i:has(.art-v){display:flex;align-items:center;justify-content:space-between;gap:10px}
+.art-v{display:inline-flex;align-items:center;gap:7px;font-style:normal;font-size:13px;font-weight:700;line-height:1;color:var(--red);background:rgba(200,16,46,.08);border-radius:999px;padding:4px 12px 4px 4px;white-space:nowrap}
+.art-v::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M8.5 6.5v9l7-4.5z' fill='%23fff'/%3E%3C/svg%3E") center/100% no-repeat}

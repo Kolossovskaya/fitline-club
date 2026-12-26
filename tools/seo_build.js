@@ -251,6 +251,8 @@ const BLOG_T = {
   ru: { title: "Статьи о FitLine — ответы на частые вопросы | FitLine-Club", h1: "Статьи о FitLine", desc: "Ответы на вопросы о продуктах FitLine в Казахстане: как принимать, что подходит кормящим мамам, как купить оригинал и чем FitLine отличается от аптечных витаминов.", lead: "Отвечаю на вопросы, которые мне чаще всего задают клиенты.", read: "Читать →", nav: "Статьи" },
   kk: { title: "FitLine туралы мақалалар — жиі қойылатын сұрақтарға жауаптар | FitLine-Club", h1: "FitLine туралы мақалалар", desc: "Қазақстандағы FitLine өнімдері туралы сұрақтарға жауаптар: қалай қабылдау керек, емізетін аналарға не қолайлы, түпнұсқаны қалай сатып алу керек және FitLine дәріханалық дәрумендерден немен ерекшеленеді.", lead: "Клиенттер маған жиі қоятын сұрақтарға жауап беремін.", read: "Оқу →", nav: "Мақалалар" },
 };
+/* значок видео на карточке: ролик статьи (pg.video) или ролик YouTube в тексте */
+const vidBadge = (pg, lang) => { const v = pg.video; return v || /data-yt=/.test(pg[lang].body) ? `<em class="art-v">${lang === "kk" ? "Бейне" : "Видео"}${v ? " " + v.dur : ""}</em>` : ""; };
 function blogPage(lang) {
   const t = BLOG_T[lang], url = pageUrl(lang, "blog"), arts = PAGES[lang].filter(pg => pg.type === "article");
   const items = [[T[lang].home, HOME[lang]], [t.h1, url]];
@@ -259,7 +261,7 @@ function blogPage(lang) {
 ${crumbs(lang, items)}
 <h1 class="hub-h">${t.h1}</h1>
 <p class="lead">${t.lead}</p>
-<div class="art-list">${arts.map(pg => `<a class="art-card" href="${(lang === "kk" ? "/kk/" : "/") + pg.slug + "/"}"><b>${esc(pg[lang].h1)}</b><span>${esc(pg[lang].desc)}</span><i>${t.read}</i></a>`).join("")}</div>
+<div class="art-list">${arts.map(pg => `<a class="art-card" href="${(lang === "kk" ? "/kk/" : "/") + pg.slug + "/"}"><b>${esc(pg[lang].h1)}</b><span>${esc(pg[lang].desc)}</span><i>${t.read}${vidBadge(pg, lang)}</i></a>`).join("")}</div>
 ` + foot(lang);
 }
 for (const lang of ["ru", "kk"]) wr((lang === "kk" ? "kk/" : "") + "blog/index.html", blogPage(lang));
