@@ -1550,3 +1550,5 @@ a.guarantee:hover .g-go{background:linear-gradient(120deg,#d99706,#f0bb30 45%,#c
 #modal .m-vid+.m-vid{margin-top:-2px}
 /* казахское меню длиннее: ужимаем на средних экранах */
 @media (min-width:1360px) and (max-width:1459px){html[lang=kk] .menu a{font-size:13px;padding:8px 6px}html[lang=kk] .wrap.nav{gap:8px}}
+/* меню на невысоких экранах прокручивается */
+@media (max-width:1359px){.menu{max-height:calc(100vh - 70px);max-height:calc(100dvh - 70px);overflow-y:auto;flex-wrap:nowrap}}

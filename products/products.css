@@ -266,3 +266,4 @@ h1,h2{font-family:var(--head);line-height:1.15;letter-spacing:-.02em}
 @media (max-width:760px){.ph nav{gap:4px}.ph nav a{padding:7px 8px;font-size:13px}}
 @media (max-width:620px){.ph .nav-partner{display:none}}
 .blk p+p{margin-top:12px}
+@media (max-width:480px){.tbl{font-size:13.5px}.tbl th{padding:8px 5px;font-size:12px}.tbl td{padding:9px 5px;overflow-wrap:break-word;hyphens:auto}}
