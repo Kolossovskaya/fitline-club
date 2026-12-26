@@ -27,10 +27,16 @@ module.exports = ctx => {
   const FAQ_VIT_KK = ["FitLine дәрумендерін қайдан сатып алуға болады?", "FitLine дәрумендері мен минералдарын (Activize, Restorate, PowerCocktail және т.б.) сол жерден — FitLine ресми дүкенінен сатып алады. Теңгедегі бағалар мен әр өнімнің құрамы — осы сайттағы каталогта, тапсырысқа көмек — WhatsApp-та."];
   const FAQ_MADE_KK = ["FitLine қай елде өндіріледі?", "FitLine Германияда фармацевтика саласының GMP стандарты бойынша өндіріледі. Өндіруші — PM-International компаниясы, 1993 жылдан бері жұмыс істейді, өнімдерінің 100-ден астам патенті бар."];
 
+  // Цена в день: только продукты, где производитель указал число порций в упаковке и 1 порцию в день (INFO.pack / INFO.use)
+  const DAYS = { basics: 30, restorate: 30, omega: 30, q10: 30, heartduo: 30, lutein: 30, beauty: 30, junior: 30, gelenk: 60, zellschutz: 60 };
+  const dayRows = Object.keys(DAYS).filter(raw).map(id => [id, r(id)[2] / DAYS[id]]).sort((a, b) => a[1] - b[1])
+    .map(([id, d]) => `<tr><td><a href="${P(id)}">${data.P.find(p => p.id === id).name}</a></td><td class="r">${DAYS[id]}</td><td class="r"><b>≈ ${fmt(Math.round(d / 10) * 10)} ₸</b></td></tr>`).join("");
+  const opt = (data.SETS.find(x => x.id === "optimal") || {}).price;
+
   return [
   /* ================= Прайс-лист ================= */
   {
-    slug: "prices", type: "page", date: D, products: ["basics", "activize", "restorate", "powercocktail"],
+    slug: "prices", type: "page", date: "2026-12-26", products: ["basics", "activize", "restorate", "powercocktail"],
     ru: {
       title: "Цены FitLine в Казахстане 2026 — прайс-лист в тенге",
       desc: `Актуальные цены FitLine в Казахстане: все продукты в одной таблице, розничная цена и цена партнёра (на 30% дешевле). От ${fmt(r(minP.id)[2])} ₸. Купить оригинал с доставкой по Казахстану.`,
@@ -39,6 +45,9 @@ module.exports = ctx => {
       body: `
 <p class="hub-set">⭐ <a href="${L("optimal-set")}">Оптимальный сет: Basics + Activize + Restorate — цена и состав →</a></p>
 ${priceTables}
+<section class="blk" id="per-day" style="scroll-margin-top:80px"><h2>Сколько стоит FitLine в день</h2><p>Упаковки рассчитаны на разный срок, поэтому сравнивать удобнее цену одного дня. В таблице продукты с одной порцией в день, расчёт по розничной цене.</p>
+<div class="tbl-wrap"><table class="tbl"><tr><th>Продукт</th><th class="r">Порций</th><th class="r">В день</th></tr>${dayRows}</table></div>
+<p>Оптимальный сет (Basics, Activize и Restorate) комплектом стоит ${fmt(opt[2])} ₸ в рознице, цена партнёра — ${fmt(opt[0])} ₸.</p></section>
 <section class="blk"><h2>Как купить по этим ценам</h2><ol class="steps">
 <li><b>Розница:</b> заказ в официальном магазине FitLine по розничной цене — помогу оформить.</li>
 <li><b>На 30% дешевле:</b> бесплатная регистрация партнёром PM-International — скидка действует с первого заказа и ни к чему не обязывает.</li>
@@ -62,6 +71,9 @@ ${waBtn("Здравствуйте! Пишу с сайта FitLine-Club. Хочу
       body: `
 <p class="hub-set">⭐ <a href="${L("optimal-set")}">Оңтайлы жиынтық: Basics + Activize + Restorate — бағасы және құрамы →</a></p>
 ${priceTables}
+<section class="blk" id="per-day" style="scroll-margin-top:80px"><h2>FitLine күніне қанша тұрады</h2><p>Қаптамалар әртүрлі мерзімге есептелген, сондықтан бір күннің бағасын салыстырған ыңғайлы. Кестеде күніне бір порция ішетін өнімдер, есеп бөлшек баға бойынша.</p>
+<div class="tbl-wrap"><table class="tbl"><tr><th>Өнім</th><th class="r">Порция</th><th class="r">Күніне</th></tr>${dayRows}</table></div>
+<p>Оңтайлы жиынтық (Basics, Activize және Restorate) жинақпен бөлшек саудада ${fmt(opt[2])} ₸ тұрады, серіктес бағасы — ${fmt(opt[0])} ₸.</p></section>
 <section class="blk"><h2>Осы бағалармен қалай сатып алуға болады</h2><ol class="steps">
 <li><b>Бөлшек сауда:</b> FitLine ресми дүкенінде бөлшек бағамен тапсырыс — рәсімдеуге көмектесемін.</li>
 <li><b>30% арзан:</b> PM-International серіктесі ретінде тегін тіркелу — жеңілдік алғашқы тапсырыстан бастап әрекет етеді және ешқандай міндеттеме жүктемейді.</li>
@@ -81,27 +93,34 @@ ${waBtn("Сәлеметсіз бе! FitLine-Club сайтынан жазып о�
 
   /* ================= Официальный сайт ================= */
   {
-    slug: "official-site", type: "page", date: D, products: ["powercocktail", "basics", "activize", "restorate"],
+    slug: "official-site", type: "page", date: "2026-12-26", products: ["powercocktail", "basics", "activize", "restorate"],
     ru: {
-      title: "Официальный сайт FitLine — магазин, вход в кабинет, заказ",
-      desc: "Официальный сайт FitLine — fitline.com: FitLine Shop и вход в личный кабинет. Как заказать оригинальный FitLine в Казахстане, цены в тенге и помощь партнёра.",
+      title: "Официальный сайт FitLine: вход в личный кабинет, магазин",
+      desc: "Официальный сайт FitLine (Фитлайн) — fitline.com. Как войти в личный кабинет, что делать, если забыли пароль, как заказать оригинальный FitLine в Казахстане, цены в тенге и помощь партнёра.",
       h1: "Официальный сайт FitLine и как заказать в Казахстане",
       lead: "Короткий ответ: официальный сайт бренда FitLine — fitline.com, производитель — немецкая компания PM-International. FitLine-Club — сайт независимого партнёра PM-International: здесь каталог с ценами в тенге и помощь с заказом, а сам заказ оформляется в официальном магазине FitLine.",
       body: `
+<p class="hub-set">🔑 <a href="#login">Вход в личный кабинет Фитлайн: пошагово →</a></p>
 <section class="blk"><h2>Официальные ресурсы FitLine</h2><ul>
 <li><b>fitline.com</b> — официальный сайт и интернет-магазин бренда FitLine.</li>
-<li><b>PM-International</b> — компания-производитель FitLine, работает с 1993 года. Регистрация клиентов и партнёров проходит в официальной форме PM-International.</li>
+<li><b>PM-International</b> — <a href="${L("blog/pm-international")}">компания-производитель FitLine</a>, работает с 1993 года. Регистрация клиентов и партнёров проходит в официальной форме PM-International.</li>
 <li><b>FitLine-Club (этот сайт)</b> — сайт независимого партнёра PM-International в Казахстане. Не является официальным сайтом компании.</li>
 </ul></section>
 
-<section class="blk" id="shop"><h2>FitLine Shop — официальный онлайн-магазин</h2><p>FitLine Shop — это интернет-магазин на официальном сайте fitline.com. Для Казахстана откройте <a href="https://www.fitline.com/kz/ru-ru" target="_blank" rel="noopener">fitline.com/kz/ru-ru</a>: там все продукты, корзина и оформление заказа с доставкой по Казахстану. Цены в тенге по каждому продукту удобно сравнить в нашем <a href="${L("prices")}">прайс-листе</a>. Если вы в первый раз, напишите мне: подскажу, что выбрать, и помогу оформить первый заказ.</p></section>
+<section class="blk" id="shop" style="scroll-margin-top:80px"><h2>FitLine Shop — официальный онлайн-магазин</h2><p>FitLine Shop — это интернет-магазин на официальном сайте fitline.com. Для Казахстана откройте <a href="https://www.fitline.com/kz/ru-ru" target="_blank" rel="noopener">fitline.com/kz/ru-ru</a>: там все продукты, корзина и оформление заказа с доставкой по Казахстану. Цены в тенге по каждому продукту удобно сравнить в нашем <a href="${L("prices")}">прайс-листе</a>. Если вы в первый раз, напишите мне: подскажу, что выбрать, и помогу оформить первый заказ.</p></section>
 
-<section class="blk" id="login"><h2>Вход в личный кабинет FitLine</h2><ol class="steps">
-<li>Откройте официальный сайт <a href="https://www.fitline.com/kz/ru-ru" target="_blank" rel="noopener">fitline.com/kz/ru-ru</a> и нажмите <b>Sign in</b> в правом верхнем углу.</li>
+<section class="blk" id="login" style="scroll-margin-top:80px"><h2>Вход в личный кабинет FitLine</h2><ol class="steps">
+<li>Откройте официальный сайт <a href="https://www.fitline.com/kz/ru-ru" target="_blank" rel="noopener">fitline.com/kz/ru-ru</a> и нажмите <b>Sign in</b> в правом верхнем углу. На телефоне вместо надписи — значок человечка.</li>
 <li>Откроется страница входа PM-International (адрес начинается с <b>account.pm-international.com</b>).</li>
 <li>Введите email или номер Team Partner ID и пароль.</li>
 <li>Забыли пароль — нажмите «Забыли пароль?» на той же странице.</li>
-</ol><p>Пароль вводите только на официальных страницах fitline.com и pm-international.com. На этом сайте формы входа нет, и пароль у вас никто не спросит. Не получается войти или ещё нет аккаунта — напишите мне в WhatsApp, помогу разобраться.</p></section>
+</ol><h3>Не получается войти: что проверить</h3><ul>
+<li><b>Адрес страницы.</b> Он должен начинаться с account.pm-international.com. Если адрес другой, закройте страницу и зайдите через fitline.com.</li>
+<li><b>Логин.</b> Подходит email или номер Team Partner ID. Если один вариант не сработал, попробуйте другой.</li>
+<li><b>Пароль.</b> Нажмите на значок глаза в поле пароля и проверьте раскладку и заглавные буквы.</li>
+<li><b>Язык.</b> Внизу страницы входа можно выбрать русский.</li>
+<li><b>Аккаунта ещё нет.</b> Сначала нужна регистрация: <a href="${L("partner")}">пошаговая инструкция</a>.</li>
+</ul><p>Пароль вводите только на официальных страницах fitline.com и pm-international.com. На этом сайте формы входа нет, и пароль у вас никто не спросит. Не получается войти или ещё нет аккаунта — напишите мне в WhatsApp, помогу разобраться.</p></section>
 
 <section class="blk"><h2>Зачем этот сайт, если есть официальный</h2><ul>
 <li><b>Цены в тенге</b> по каждому продукту — в <a href="${cat}">каталоге</a> и в <a href="${L("prices")}">прайс-листе</a>.</li>
@@ -128,25 +147,32 @@ ${waBtn("Здравствуйте! Пишу с сайта FitLine-Club. Хочу
       ],
     },
     kk: {
-      title: "FitLine ресми сайты — дүкен, кабинетке кіру, тапсырыс",
+      title: "FitLine ресми сайты: жеке кабинетке кіру, дүкен",
       desc: "FitLine ресми сайты — fitline.com: FitLine Shop және жеке кабинетке кіру. Қазақстанда түпнұсқа FitLine-ға қалай тапсырыс беруге болады, теңгедегі бағалар және серіктес көмегі.",
       h1: "FitLine ресми сайты және Қазақстанда қалай тапсырыс беруге болады",
       lead: "Қысқа жауап: FitLine брендінің ресми сайты — fitline.com, өндіруші — неміс PM-International компаниясы. FitLine-Club — PM-International тәуелсіз серіктесінің сайты: мұнда теңгедегі бағалары бар каталог және тапсырысқа көмек бар, ал тапсырыстың өзі FitLine ресми дүкенінде рәсімделеді.",
       body: `
+<p class="hub-set">🔑 <a href="#login">FitLine жеке кабинетіне кіру: қадам бойынша →</a></p>
 <section class="blk"><h2>FitLine ресми ресурстары</h2><ul>
 <li><b>fitline.com</b> — FitLine брендінің ресми сайты және интернет-дүкені.</li>
-<li><b>PM-International</b> — FitLine өндіруші компаниясы, 1993 жылдан бері жұмыс істейді. Клиенттер мен серіктестерді тіркеу PM-International ресми формасында өтеді.</li>
+<li><b>PM-International</b> — <a href="${L("blog/pm-international")}">FitLine өндіруші компаниясы</a>, 1993 жылдан бері жұмыс істейді. Клиенттер мен серіктестерді тіркеу PM-International ресми формасында өтеді.</li>
 <li><b>FitLine-Club (осы сайт)</b> — Қазақстандағы PM-International тәуелсіз серіктесінің сайты. Компанияның ресми сайты болып табылмайды.</li>
 </ul></section>
 
-<section class="blk" id="shop"><h2>FitLine Shop — ресми онлайн-дүкен</h2><p>FitLine Shop — fitline.com ресми сайтындағы интернет-дүкен. Қазақстан үшін <a href="https://www.fitline.com/kz/ru-ru" target="_blank" rel="noopener">fitline.com/kz/ru-ru</a> ашыңыз: онда барлық өнімдер, себет және Қазақстан бойынша жеткізумен тапсырыс рәсімдеу бар. Әр өнімнің теңгедегі бағасын біздің <a href="${L("prices")}">прайс-парақтан</a> салыстыру ыңғайлы. Алғаш рет болсаңыз, маған жазыңыз: не таңдау керегін айтып, алғашқы тапсырысты рәсімдеуге көмектесемін.</p></section>
+<section class="blk" id="shop" style="scroll-margin-top:80px"><h2>FitLine Shop — ресми онлайн-дүкен</h2><p>FitLine Shop — fitline.com ресми сайтындағы интернет-дүкен. Қазақстан үшін <a href="https://www.fitline.com/kz/ru-ru" target="_blank" rel="noopener">fitline.com/kz/ru-ru</a> ашыңыз: онда барлық өнімдер, себет және Қазақстан бойынша жеткізумен тапсырыс рәсімдеу бар. Әр өнімнің теңгедегі бағасын біздің <a href="${L("prices")}">прайс-парақтан</a> салыстыру ыңғайлы. Алғаш рет болсаңыз, маған жазыңыз: не таңдау керегін айтып, алғашқы тапсырысты рәсімдеуге көмектесемін.</p></section>
 
-<section class="blk" id="login"><h2>FitLine жеке кабинетіне кіру</h2><ol class="steps">
-<li><a href="https://www.fitline.com/kz/ru-ru" target="_blank" rel="noopener">fitline.com/kz/ru-ru</a> ресми сайтын ашып, оң жақ жоғарғы бұрыштағы <b>Sign in</b> батырмасын басыңыз.</li>
+<section class="blk" id="login" style="scroll-margin-top:80px"><h2>FitLine жеке кабинетіне кіру</h2><ol class="steps">
+<li><a href="https://www.fitline.com/kz/ru-ru" target="_blank" rel="noopener">fitline.com/kz/ru-ru</a> ресми сайтын ашып, оң жақ жоғарғы бұрыштағы <b>Sign in</b> батырмасын басыңыз. Телефонда жазудың орнында адам белгісі тұрады.</li>
 <li>PM-International кіру беті ашылады (мекенжайы <b>account.pm-international.com</b> деп басталады).</li>
 <li>Email немесе Team Partner ID нөмірін және құпиясөзді енгізіңіз.</li>
 <li>Құпиясөзді ұмытсаңыз — сол беттегі «Забыли пароль?» сілтемесін басыңыз.</li>
-</ol><p>Құпиясөзді тек fitline.com және pm-international.com ресми беттерінде енгізіңіз. Бұл сайтта кіру формасы жоқ, құпиясөзді сізден ешкім сұрамайды. Кіре алмасаңыз немесе әлі аккаунтыңыз болмаса — маған WhatsApp-қа жазыңыз, көмектесемін.</p></section>
+</ol><h3>Кіре алмасаңыз, нені тексеру керек</h3><ul>
+<li><b>Бет мекенжайы.</b> Ол account.pm-international.com деп басталуы керек. Мекенжай басқа болса, бетті жауып, fitline.com арқылы кіріңіз.</li>
+<li><b>Логин.</b> Email немесе Team Partner ID нөмірі жарайды. Бірі өтпесе, екіншісін енгізіп көріңіз.</li>
+<li><b>Құпиясөз.</b> Құпиясөз өрісіндегі көз белгісін басып, пернетақта тілі мен бас әріптерді тексеріңіз.</li>
+<li><b>Тіл.</b> Кіру бетінің төменгі жағында тілді ауыстыруға болады.</li>
+<li><b>Аккаунт әлі жоқ.</b> Алдымен тіркелу керек: <a href="${L("partner")}">қадамдық нұсқаулық</a>.</li>
+</ul><p>Құпиясөзді тек fitline.com және pm-international.com ресми беттерінде енгізіңіз. Бұл сайтта кіру формасы жоқ, құпиясөзді сізден ешкім сұрамайды. Кіре алмасаңыз немесе әлі аккаунтыңыз болмаса — маған WhatsApp-қа жазыңыз, көмектесемін.</p></section>
 
 <section class="blk"><h2>Ресми сайт болса, бұл сайт не үшін керек</h2><ul>
 <li><b>Теңгедегі бағалар</b> әр өнім бойынша — <a href="${cat}">каталогта</a> және <a href="${L("prices")}">прайс-парақта</a>.</li>

@@ -1544,3 +1544,4 @@ a.guarantee:hover .g-go{background:linear-gradient(120deg,#d99706,#f0bb30 45%,#c
 .p-skin i{font-style:normal;font-size:17px}
 .p-skin:hover,.p-skin:focus-visible{background:var(--red);color:#fff}
 @media(max-width:600px){.p-skin{font-size:13px;padding:6px 8px;gap:5px}}
+.h1-read .h1-top{display:block;font-family:Montserrat,sans-serif;font-size:.42em;font-weight:800;letter-spacing:0;line-height:1.2;color:var(--red);margin-bottom:.45em}

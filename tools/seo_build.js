@@ -104,10 +104,15 @@ ${extra}
 </div></header>
 <main class="pw">`;
 }
+const FOOT_LINKS = {
+  ru: [["blog/fitline-chto-eto", "Что такое FitLine"], ["prices", "Цены FitLine"], ["official-site", "Официальный сайт и вход"], ["blog/pm-international", "О компании PM-International"], ["blog/gmp", "Что такое GMP"], ["blog/ntc", "NTC концепция"], ["blog/omega-3", "Омега-3: польза и приём"]],
+  kk: [["blog/fitline-chto-eto", "FitLine деген не"], ["prices", "FitLine бағалары"], ["official-site", "Ресми сайт және кіру"], ["blog/pm-international", "PM-International компаниясы"], ["blog/gmp", "GMP деген не"], ["blog/ntc", "NTC тұжырымдамасы"], ["blog/omega-3", "Омега-3 пайдасы"]],
+};
 function foot(lang) {
   const t = T[lang];
   return `</main>
 <footer class="pf"><div class="pw">
+  <p>${FOOT_LINKS[lang].map(([s, n]) => `<a href="${(lang === "kk" ? "/kk/" : "/") + s}/">${n}</a>`).join(" · ")}</p>
   <p class="disc"><b>⚠</b> ${t.disc}</p>
   <p>${t.partner}</p>
   <p><a href="${HOME[lang]}">fitline-club.asia</a> · <a href="tel:${D.ru.PHONE}">${D.ru.PHONE_TXT}</a> · <a href="https://wa.me/${D.ru.WHATSAPP}" target="_blank" rel="noopener">WhatsApp</a> · <a href="${lang === "kk" ? "/kk/" : "/"}ethics/">${lang === "kk" ? "PM-International этика кодексі" : "Кодекс этики PM-International"}</a></p>

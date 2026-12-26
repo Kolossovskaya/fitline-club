@@ -412,7 +412,7 @@ document.addEventListener("keydown",e=>{
           frag.appendChild(w);
         });
         n.replaceWith(frag);
-      } else if(n.nodeType===1) wrap(n);
+      } else if(n.nodeType===1&&!n.classList.contains("h1-top")) wrap(n);
     });
   };
   wrap(t);
