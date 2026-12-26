@@ -58,6 +58,7 @@ const PROD=document.documentElement.lang==="kk"?"kk/products/":"products/";
 function vidLang(v){return v.mute?"без слов":"на русском"}
 function vidLangLong(v){return v.mute?"Наглядная демонстрация, без слов":"Видео на русском языке"}
 function vidBtn(id){if(!VIDEOS[id])return "";return `<button type="button" class="p-vid" data-video="${id}" title="Смотреть видео"><i>▶</i>Видео</button>`}
+function vidMore(id,big){return Object.keys(VIDEOS).filter(k=>VIDEOS[k].of===id).map(k=>{const v=VIDEOS[k];return big?`<button type="button" class="m-vid" data-video="${k}"><i>▶</i><span><b>${esc(v.big)}</b><small>${vidLang(v)} · ${v.dur}</small></span></button>`:`<button type="button" class="p-vid p-vid2" data-video="${k}" title="Смотреть видео"><i>▶</i>${esc(v.btn)}</button>`}).join("")}
 function vidBig(id){if(!VIDEOS[id])return "";return `<button type="button" class="m-vid" data-video="${id}"><i>▶</i><span><b>Смотреть видео о продукте</b><small>${vidLang(VIDEOS[id])} · ${VIDEOS[id].dur}</small></span></button>`}
 const SAVE_TXT="Комплектом выгоднее на";
 function setSum(s){if(s.price)return s.price;let a=0,b=0,c=0;for(const id of s.items){const q=PRICES[id];if(q){a+=q[0];b+=q[1];c+=q[2]}}return [a,b,c]}
@@ -102,7 +103,7 @@ function card(p){
   const tags=[...p.diet].map(d=>`<i>${{v:"Vegan",g:"GF",l:"LF"}[d]}</i>`).join("");
   return `<article class="p-card" data-open="${p.id}" tabindex="0" role="button" aria-label="${esc(p.name)}">
     <div class="img">${p.badge?`<b class="p-badge${p.badge==="Лимитировано"?" lim":""}">${p.badge}</b>`:""}<img src="img/${p.id}.jpg" alt="${esc(p.name)}" loading="lazy"></div>
-    <div class="body"><span class="cat">${CATS[p.cats[0]]}</span><div class="p-head"><h3><a class="p-link" href="${PROD}${p.id}/" tabindex="-1">${esc(p.name)}</a></h3>${vidBtn(p.id)}</div><p>${esc(p.tag)}</p>
+    <div class="body"><span class="cat">${CATS[p.cats[0]]}</span><div class="p-head"><h3><a class="p-link" href="${PROD}${p.id}/" tabindex="-1">${esc(p.name)}</a></h3>${vidBtn(p.id)}</div><p>${esc(p.tag)}</p>${vidMore(p.id)}
     ${priceBox(p.id)}<div class="row"><div class="diet-tags">${tags}</div></div>${skinBtn(p.id)}</div></article>`;
 }
 function render(){
@@ -128,7 +129,7 @@ function openP(id){cardStat(id);
   const inL=list.includes(id);
   openModal(`<button class="close" data-close aria-label="Закрыть">×</button>
    <div class="m-img"><img src="img/${p.id}.jpg" alt="${esc(p.name)}"></div>
-   <div class="m-body"><span class="eyebrow">${p.cats.map(c=>CATS[c]).join(" · ")}</span><h3>FitLine ${esc(p.name)}</h3><p class="tag">${esc(p.tag)}</p>${vidBig(id)}<div class="m-pr">${priceBox(p.id)}</div>
+   <div class="m-body"><span class="eyebrow">${p.cats.map(c=>CATS[c]).join(" · ")}</span><h3>FitLine ${esc(p.name)}</h3><p class="tag">${esc(p.tag)}</p>${vidBig(id)}${vidMore(id,1)}<div class="m-pr">${priceBox(p.id)}</div>
    ${marksHTML(p)}
    ${prodAcc(p)}
    <div class="m-actions"><button class="btn btn-primary" data-add="${p.id}">${inL?"✓ В списке":"＋ Добавить в список"}</button><a class="btn btn-ghost" href="${off("/products")}" target="_blank" rel="noopener">В магазин ↗</a><a class="btn btn-ghost" href="${PROD}${p.id}/">Страница продукта →</a></div></div>`);

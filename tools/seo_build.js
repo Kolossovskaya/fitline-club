@@ -146,6 +146,7 @@ function productPage(lang, p) {
     category: p.cats.map(c => d.CATS[c]).join(", "), url,
   };
   const vid = D.ru.VIDEOS && D.ru.VIDEOS[p.id], kk = lang === "kk";
+  const vid2k = D.ru.VIDEOS && Object.keys(D.ru.VIDEOS).find(k => D.ru.VIDEOS[k].of === p.id), vid2 = vid2k && D.ru.VIDEOS[vid2k];
   if (vid) product.subjectOf = { "@type": "VideoObject", name: `FitLine ${p.name} — ${kk ? "өнім туралы бейне" : "видео о продукте"}`, description: p.tag, thumbnailUrl: `${SITE}/${vid.poster}`, contentUrl: `${SITE}/${vid.src}`, uploadDate: /T/.test(vid.date) ? vid.date : vid.date + "T12:00:00+05:00", duration: vid.iso, ...(vid.mute ? {} : { inLanguage: "ru" }) };
   if (q) product.offers = { "@type": "Offer", price: q[2], priceCurrency: "KZT", availability: "https://schema.org/InStock", itemCondition: "https://schema.org/NewCondition", url, seller: ORG };
   const rel = d.P.filter(x => x.id !== p.id && x.cats.some(c => p.cats.includes(c))).slice(0, 4);
@@ -170,7 +171,8 @@ ${crumbs(lang, items)}
     <div class="acts"><a class="btn wa" href="${wa}" target="_blank" rel="noopener">💬 ${t.ask}</a><a class="btn reg" href="${D.ru.REG_URL}" target="_blank" rel="noopener">✨ ${t.reg}</a>${vid ? `<a class="btn vid" href="#video">▶ ${kk ? "Бейнені көру" : "Смотреть видео"}</a>` : ""}</div>
   </div>
 </article>
-${vid ? `<section class="blk pvid" id="video"><h2>${kk ? "Өнім туралы бейне" : "Видео о продукте"}</h2><div class="vwrap"><video controlslist="nodownload noremoteplayback" disablepictureinpicture oncontextmenu="return false" controls playsinline preload="none" poster="/${vid.poster}"><source src="/${vid.src}" type="video/mp4"></video></div><p class="vnote">${vid.mute ? (kk ? "Көрнекі көрсетілім, сөзсіз" : "Наглядная демонстрация, без слов") : (kk ? "Бейне орыс тілінде" : "Видео на русском языке")} · ${vid.dur}</p></section>` : ""}
+${vid ? `<section class="blk pvid" id="video"><h2>${kk ? "Өнім туралы бейне" : "Видео о продукте"}</h2><div class="vwrap"><video controlslist="nodownload noremoteplayback" disablepictureinpicture oncontextmenu="return false" controls playsinline preload="none" poster="/${vid.poster}"><source src="/${vid.src}" type="video/mp4"></video></div><p class="vnote">${vid.mute ? (kk ? "Көрнекі көрсетілім, сөзсіз" : "Наглядная демонстрация, без слов") : (kk ? "Бейне орыс тілінде" : "Видео на русском языке")} · ${vid.dur}</p></section>` : ""}${vid2 ? `
+<section class="blk pvid" id="video-flush"><h2>${esc(d.VIDEOS[vid2k].title)}</h2><div class="vwrap"><video controlslist="nodownload noremoteplayback" disablepictureinpicture oncontextmenu="return false" controls playsinline preload="none" poster="/${vid2.poster}"><source src="/${vid2.src}" type="video/mp4"></video></div><p class="vnote">${kk ? "Бейне орыс тілінде" : "Видео на русском языке, с субтитрами"} · ${vid2.dur} · <a href="${kk ? "/kk/" : "/"}${vid2.link}">${esc(d.VIDEOS[vid2k].linkLabel.replace(" →", ""))}</a></p></section>` : ""}
 ${accHTML}
 ${relatedArticles(lang, p.id)}
 ${rel.length ? `<section class="blk"><h2>${t.related}</h2><div class="grid">${rel.map(cardHTML(lang)).join("")}</div></section>` : ""}

@@ -806,6 +806,7 @@ restorate:{src:"video/restorate-ru.mp4",poster:"img/video-restorate.jpg",title:"
 proshape:{src:"video/proshape-ru.mp4",poster:"img/video-proshape.jpg",title:"ProShape Amino: 8 незаменимых аминокислот для тренировок",dur:"1:00",iso:"PT60S",date:"2026-12-18"},
 activize:{src:"video/activize-ru.mp4?v=2",poster:"img/video-activize.jpg",title:"Activize Oxyplus: энергия, сила и концентрация",dur:"1:11",iso:"PT1M11S",date:"2026-12-18"},
 beauty:{src:"video/beauty-ru.mp4",poster:"img/video-beauty.jpg",title:"Beauty: коллаген для кожи, волос и ногтей",dur:"1:27",iso:"PT1M27S",date:"2026-12-17"},
+  activizeflush:{src:"video/activize-flush-ru.mp4",poster:"img/video-activize-flush.jpg",title:"Флеш-эффект Activize: что происходит в коже",dur:"1:34",iso:"PT1M34S",date:"2026-12-26",name:"Флеш-эффект Activize",eyebrow:"Видео о продукте",note:"Почему краснеет кожа",link:"blog/activize-flush/",linkLabel:"Подробнее о флеш-эффекте →",of:"activize",btn:"Флеш-эффект",big:"Почему краснеет кожа: флеш-эффект"},
   athletes:{src:"video/athletes-ru.mp4?v=2",poster:"img/video-athletes.jpg",title:"Спортсмены о FitLine",dur:"3:52",iso:"PT3M52S",date:"2026-12-17",name:"Спортсмены о FitLine",eyebrow:"FitLine в спорте",note:"Личный опыт спортсменов",link:"sport/",linkLabel:"Все спортсмены FitLine →"}
 };
 /* Наборы: отдельные карточки в начале каталога (items — что кладётся в список и считается в цену) */
