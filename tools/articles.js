@@ -11,7 +11,7 @@ module.exports = ctx => {
   /* ================= Activize: покраснение и флеш-эффект ================= */
   {
     slug: "blog/activize-flush", type: "article", date: "2026-12-12", products: ["activize", "powercocktail"],
-    video: { src: "video/activize-flush-ru.mp4", poster: "img/video-activize-flush.jpg", dur: "1:34", iso: "PT1M34S", date: "2026-12-26",
+    video: { src: "video/activize-flush-ru.mp4?v=2", poster: "img/video-activize-flush.jpg", dur: "1:35", iso: "PT1M35S", date: "2026-12-26",
       ru: { h: "Флеш-эффект Activize: видео", name: "Флеш-эффект Activize: что происходит в коже", desc: "Почему после Activize краснеет лицо, как ниацин расширяет сосуды кожи, что говорят медицинские источники, как смягчить эффект и кому Activize не подходит." },
       kk: { h: "Activize флеш-әсері: бейне", name: "Activize флеш-әсері: теріде не болады", desc: "Activize-тен кейін бет неге қызарады, ниацин тері тамырларын қалай кеңейтеді, медициналық дереккөздер не дейді, әсерді қалай жеңілдетуге болады және Activize кімге жарамайды. Бейне орыс тілінде." } },
     ru: {
