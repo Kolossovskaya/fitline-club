@@ -1561,3 +1561,16 @@ a.reason:hover .rs-v{transform:scale(1.12)}
 /* фото набора в окне */
 .set-photo{margin:14px 0;border-radius:18px;overflow:hidden;background:#f3eeea}
 .set-photo img{display:block;width:100%;max-height:min(46vh,420px);object-fit:contain}
+
+/* блок «оригинал из официального магазина» */
+.orig-sec{padding:44px 0}
+.ob{display:grid;grid-template-columns:1.35fr 1fr;border-radius:28px;overflow:hidden;border:1.5px solid #cfe8d1;background:#fff}
+.ob-l{padding:38px 40px}.ob-l h2{font-size:clamp(26px,3vw,36px);margin-bottom:12px}.ob-l p{font-size:17px;color:var(--ink-2)}
+.ob-ok{list-style:none;padding:0;margin:22px 0 26px;display:grid;gap:14px}
+.ob-ok li{position:relative;padding-left:40px}.ob-ok li::before{content:"✓";position:absolute;left:0;top:2px;width:27px;height:27px;border-radius:50%;background:#e4f4e6;color:#1d5e2a;font-weight:800;display:grid;place-items:center;font-size:15px}
+.ob-ok b{display:block;font-size:17px}.ob-ok span{font-size:15.5px;color:var(--ink-2)}
+.ob-r{padding:38px 36px;background:#f1f8f2;display:flex;flex-direction:column;justify-content:center}
+.ob-r h3{font-size:22px;margin-bottom:6px}.ob-r p{color:var(--ink-2)}
+.ob-r ol{margin:14px 0 20px;padding-left:22px;display:grid;gap:10px;font-size:16.5px}.ob-r li::marker{color:#1d5e2a;font-weight:800}
+.hero-trust a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:820px){.orig-sec{padding:30px 0}.ob{grid-template-columns:1fr;border-radius:22px}.ob-l{padding:26px 20px}.ob-r{padding:24px 20px}.ob-act .btn{width:100%;white-space:normal}}

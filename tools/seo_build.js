@@ -169,6 +169,7 @@ ${crumbs(lang, items)}
     ${priceHTML(lang, p)}
     ${diets && !I ? `<div class="diets">${diets}</div>` : ""}
     <div class="acts"><a class="btn wa" href="${wa}" target="_blank" rel="noopener">💬 ${t.ask}</a><a class="btn reg" href="${D.ru.REG_URL}" target="_blank" rel="noopener">✨ ${t.reg}</a>${vid ? `<a class="btn vid" href="#video">▶ ${kk ? "Бейнені көру" : "Смотреть видео"}</a>` : ""}</div>
+    ${q ? `<p class="orig"><a href="${kk ? "/kk/" : "/"}blog/fitline-original/">🛡️ ${kk ? "Түпнұсқаны қалай ажыратып, қайдан алуға болады" : "Как отличить оригинал и где купить"}</a></p>` : ""}
   </div>
 </article>
 ${vid ? `<section class="blk pvid" id="video"><h2>${kk ? "Өнім туралы бейне" : "Видео о продукте"}</h2><div class="vwrap"><video controlslist="nodownload noremoteplayback" disablepictureinpicture oncontextmenu="return false" controls playsinline preload="none" poster="/${vid.poster}"><source src="/${vid.src}" type="video/mp4"></video></div><p class="vnote">${vid.mute ? (kk ? "Көрнекі көрсетілім, сөзсіз" : "Наглядная демонстрация, без слов") : (kk ? "Бейне орыс тілінде" : "Видео на русском языке")} · ${vid.dur}</p></section>` : ""}${vid2 ? `
@@ -228,7 +229,7 @@ function contentPage(lang, pg) {
   const items = [[T[lang].home, HOME[lang]], [c.h1, url]];
   const faq = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: c.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
   const main = pg.type === "article"
-    ? { "@context": "https://schema.org", "@type": "Article", headline: c.h1, description: c.desc, inLanguage: lang, datePublished: pg.date, dateModified: pg.date, mainEntityOfPage: url, image: `${SITE}/img/bg-natural.jpg`, author: { "@id": SITE + "/#org", "@type": "Organization", name: "FitLine-Club", url: SITE + "/" }, publisher: { "@type": "Organization", name: "FitLine-Club", url: SITE + "/" } }
+    ? { "@context": "https://schema.org", "@type": "Article", headline: c.h1, description: c.desc, inLanguage: lang, datePublished: pg.pub || pg.date, dateModified: pg.date, mainEntityOfPage: url, image: `${SITE}/img/bg-natural.jpg`, author: { "@id": SITE + "/#org", "@type": "Organization", name: "FitLine-Club", url: SITE + "/" }, publisher: { "@type": "Organization", name: "FitLine-Club", url: SITE + "/" } }
     : { "@context": "https://schema.org", "@type": "WebPage", name: c.h1, description: c.desc, inLanguage: lang, url, dateModified: pg.date };
   const dt = new Date(pg.date).toLocaleDateString(lang === "kk" ? "kk-KZ" : "ru-RU", { day: "numeric", month: "long", year: "numeric" });
   const v = pg.video, vld = v && { "@context": "https://schema.org", "@type": "VideoObject", name: v[lang].name, description: v[lang].desc, thumbnailUrl: `${SITE}/${v.poster}`, contentUrl: `${SITE}/${v.src}`, uploadDate: v.date + "T12:00:00+05:00", duration: v.iso, inLanguage: "ru" };
