@@ -4,10 +4,10 @@
 const WHATSAPP = "77013339333";
 const PHONE    = "+77013339333";
 const PHONE_TXT = "+7 701 333 9 333";
-const SPONSOR  = "20943362";
+const SPONSOR  = "22638499";
 /* REG_URL — ваша реферальная ссылка на регистрацию в PM-International (кнопки «Регистрация») */
 const REG_URL  = "https://registration.pm-international.com/?TP=22638499&lang=ru&country=KZ";
-const OFFICIAL = "https://www.fitline.com/int/en-us";
+const OFFICIAL = "https://www.fitline.com/kz/ru-ru";
 const off = path => `${OFFICIAL}${path}${path.includes("?") ? "&" : "?"}sponsor=${SPONSOR}`;
 
 /* ================= ПРОДУКТЫ ================= */

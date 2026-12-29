@@ -107,10 +107,10 @@ ${waBtn("Сәлеметсіз бе! FitLine-Club сайтынан жазып о�
 <li><b>FitLine-Club (этот сайт)</b> — сайт независимого партнёра PM-International в Казахстане. Не является официальным сайтом компании.</li>
 </ul></section>
 
-<section class="blk" id="shop" style="scroll-margin-top:80px"><h2>FitLine Shop — официальный онлайн-магазин</h2><p>FitLine Shop — это интернет-магазин на официальном сайте fitline.com. Для Казахстана откройте <a href="https://www.fitline.com/kz/ru-ru" target="_blank" rel="noopener">fitline.com/kz/ru-ru</a>: там все продукты, корзина и оформление заказа с доставкой магазина по Казахстану. Цены в тенге по каждому продукту удобно сравнить в нашем <a href="${L("prices")}">прайс-листе</a>. Если вы в первый раз, напишите мне: подскажу, что выбрать, и помогу оформить первый заказ.</p></section>
+<section class="blk" id="shop" style="scroll-margin-top:80px"><h2>FitLine Shop — официальный онлайн-магазин</h2><p>FitLine Shop — это интернет-магазин на официальном сайте fitline.com. Для Казахстана откройте <a href="https://www.fitline.com/kz/ru-ru?sponsor=22638499" target="_blank" rel="noopener">fitline.com/kz/ru-ru</a>: там все продукты, корзина и оформление заказа с доставкой магазина по Казахстану. Цены в тенге по каждому продукту удобно сравнить в нашем <a href="${L("prices")}">прайс-листе</a>. Если вы в первый раз, напишите мне: подскажу, что выбрать, и помогу оформить первый заказ.</p></section>
 
 <section class="blk" id="login" style="scroll-margin-top:80px"><h2>Вход в личный кабинет FitLine</h2><ol class="steps">
-<li>Откройте официальный сайт <a href="https://www.fitline.com/kz/ru-ru" target="_blank" rel="noopener">fitline.com/kz/ru-ru</a> и нажмите <b>Sign in</b> в правом верхнем углу. На телефоне вместо надписи — значок человечка.</li>
+<li>Откройте официальный сайт <a href="https://www.fitline.com/kz/ru-ru?sponsor=22638499" target="_blank" rel="noopener">fitline.com/kz/ru-ru</a> и нажмите <b>Sign in</b> в правом верхнем углу. На телефоне вместо надписи — значок человечка.</li>
 <li>Откроется страница входа PM-International (адрес начинается с <b>account.pm-international.com</b>).</li>
 <li>Введите email или номер Team Partner ID и пароль.</li>
 <li>Забыли пароль — нажмите «Забыли пароль?» на той же странице.</li>
@@ -159,10 +159,10 @@ ${waBtn("Здравствуйте! Пишу с сайта FitLine-Club. Хочу
 <li><b>FitLine-Club (осы сайт)</b> — Қазақстандағы PM-International тәуелсіз серіктесінің сайты. Компанияның ресми сайты болып табылмайды.</li>
 </ul></section>
 
-<section class="blk" id="shop" style="scroll-margin-top:80px"><h2>FitLine Shop — ресми онлайн-дүкен</h2><p>FitLine Shop — fitline.com ресми сайтындағы интернет-дүкен. Қазақстан үшін <a href="https://www.fitline.com/kz/ru-ru" target="_blank" rel="noopener">fitline.com/kz/ru-ru</a> ашыңыз: онда барлық өнімдер, себет және дүкеннің Қазақстан бойынша жеткізуімен тапсырыс рәсімдеу бар. Әр өнімнің теңгедегі бағасын біздің <a href="${L("prices")}">прайс-парақтан</a> салыстыру ыңғайлы. Алғаш рет болсаңыз, маған жазыңыз: не таңдау керегін айтып, алғашқы тапсырысты рәсімдеуге көмектесемін.</p></section>
+<section class="blk" id="shop" style="scroll-margin-top:80px"><h2>FitLine Shop — ресми онлайн-дүкен</h2><p>FitLine Shop — fitline.com ресми сайтындағы интернет-дүкен. Қазақстан үшін <a href="https://www.fitline.com/kz/ru-ru?sponsor=22638499" target="_blank" rel="noopener">fitline.com/kz/ru-ru</a> ашыңыз: онда барлық өнімдер, себет және дүкеннің Қазақстан бойынша жеткізуімен тапсырыс рәсімдеу бар. Әр өнімнің теңгедегі бағасын біздің <a href="${L("prices")}">прайс-парақтан</a> салыстыру ыңғайлы. Алғаш рет болсаңыз, маған жазыңыз: не таңдау керегін айтып, алғашқы тапсырысты рәсімдеуге көмектесемін.</p></section>
 
 <section class="blk" id="login" style="scroll-margin-top:80px"><h2>FitLine жеке кабинетіне кіру</h2><ol class="steps">
-<li><a href="https://www.fitline.com/kz/ru-ru" target="_blank" rel="noopener">fitline.com/kz/ru-ru</a> ресми сайтын ашып, оң жақ жоғарғы бұрыштағы <b>Sign in</b> батырмасын басыңыз. Телефонда жазудың орнында адам белгісі тұрады.</li>
+<li><a href="https://www.fitline.com/kz/ru-ru?sponsor=22638499" target="_blank" rel="noopener">fitline.com/kz/ru-ru</a> ресми сайтын ашып, оң жақ жоғарғы бұрыштағы <b>Sign in</b> батырмасын басыңыз. Телефонда жазудың орнында адам белгісі тұрады.</li>
 <li>PM-International кіру беті ашылады (мекенжайы <b>account.pm-international.com</b> деп басталады).</li>
 <li>Email немесе Team Partner ID нөмірін және құпиясөзді енгізіңіз.</li>
 <li>Құпиясөзді ұмытсаңыз — сол беттегі «Забыли пароль?» сілтемесін басыңыз.</li>

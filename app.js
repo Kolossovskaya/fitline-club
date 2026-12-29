@@ -12,7 +12,6 @@ const qn = id=>Math.max(1,parseInt(qty[id])||1);
 /* official links */
 document.querySelectorAll("[data-reg]").forEach(a=>a.href=REG_URL);
 document.querySelectorAll("[data-shop]").forEach(a=>a.href=off("/products"));
-document.querySelectorAll("[data-club]").forEach(a=>a.href=off("/fitline-club"));
 document.querySelectorAll("[data-official]").forEach(a=>a.href=off("/"+a.dataset.official));
 
 /* contacts */
