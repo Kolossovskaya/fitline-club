@@ -1577,6 +1577,44 @@ a.reason:hover .rs-v{transform:scale(1.12)}
 /* кнопки регистрации: на узких экранах переносятся, а не обрезаются */
 @media(max-width:640px){.club-btns .btn{flex:1 1 auto;min-width:max-content;padding-inline:18px}.cta2-more{flex-wrap:wrap}.cta2-more .btn{flex:1 1 auto;min-width:max-content;padding-inline:14px}}
 
+/* первый экран «Часы»: 12 продуктов по кругу, стрелки идут минуту, на кнопке отсчёт скидки */
+section.hero.hero-ck{min-height:0;padding:52px 0 56px}.hero-ck::before,.hero-ck::after{display:none}
+.hero-ck .hero-in{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);grid-template-areas:"h l" "a l";column-gap:40px;row-gap:26px;align-items:center}
+.hd-head{grid-area:h;align-self:end}.hd-act{grid-area:a;align-self:start}
+.hero-ck h1{font-size:clamp(31px,3.7vw,52px);line-height:1.1;letter-spacing:-.02em;margin-bottom:18px;color:#1d1416;text-wrap:balance}
+.hero-ck .h1-top{display:block;font-size:18px;letter-spacing:0;line-height:1.2;color:var(--red);margin-bottom:12px}
+.hero-ck .hero-lead{margin-bottom:0}
+.hero-ck .hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:470px}
+.hero-ck .hero-actions .btn,.of .of-b{box-sizing:border-box;min-height:0;height:46px;padding:0 10px;font-size:15px;white-space:nowrap}
+.hero-ck .hero-actions .btn{width:100%;min-width:0;display:inline-flex;align-items:center;justify-content:center}
+.shelf{grid-area:l;align-self:center;display:flex;flex-direction:column;align-items:center}
+.ck{position:relative;width:100%;max-width:590px;aspect-ratio:1}
+.ck-i{position:absolute;width:25.5%;transform:translate(-47%,-49%);transition:transform .45s ease;pointer-events:none}
+.ck-i::after{content:"";position:absolute;inset:14% 14% 18% 10%;pointer-events:auto}.ck-i img{display:block;width:100%;height:auto}
+.ck-i.on{transform:translate(-47%,-49%) scale(1.13);z-index:2}.ck-i:focus-visible{outline:2px solid var(--red);border-radius:12px}
+.ck-d,.ck-h{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.ck-d text{text-anchor:middle}
+.ck-t1{font:italic 600 15.5px "Playfair Display",serif;fill:#1d1416;letter-spacing:.35px}.ck-t2{font:500 4px Montserrat,sans-serif;fill:#5d5154;letter-spacing:.45px}.ck-t3{font:500 2.5px Montserrat,sans-serif;fill:#8f6425;letter-spacing:.7px}
+.ck-h{z-index:3;filter:drop-shadow(0 3px 3px rgba(60,20,20,.28));transition:transform .2s cubic-bezier(.3,1.6,.6,1)}
+.ck-cap{position:absolute;z-index:4;left:50%;top:50%;width:3.6%;height:3.6%;margin:-1.8%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff1cc,#c79745 55%,#7b5520);box-shadow:0 2px 4px rgba(60,30,10,.4)}
+.of{width:100%;text-align:center;margin-top:22px;overflow:hidden;max-height:240px;padding-bottom:6px;transition:max-height .6s ease,opacity .5s ease,margin .6s ease}.of[hidden]{display:none}.of.gone{max-height:0;opacity:0;margin:0;padding:0}
+.of .of-b{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:14px;padding:0 10px 0 24px;background:#8d0a20}
+.of-f{position:absolute;inset:0;background:#d3122f;transform-origin:left;transition:transform .25s linear}.of-b span,.of-b b{position:relative}
+.of-b b{flex:none;padding:3px 11px;border-radius:999px;background:#fff;color:#c8102e;font-size:1.08em;font-variant-numeric:tabular-nums}.of-b b[hidden]{display:none}.of-b.got{padding:0 24px!important}
+.of-b.last b{animation:ofp 1s infinite}@keyframes ofp{50%{transform:scale(1.12)}}.of-n{margin:8px 0 0;font-size:14px;line-height:1.35;color:#5d5154}
+@media (prefers-reduced-motion:reduce){.ck-i,.ck-h,.of,.of-f{transition:none}.of-b.last b{animation:none}}
+@media (max-width:900px){
+  section.hero.hero-ck{padding:30px 0 34px}
+  .hero-ck .hero-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "a" "l";row-gap:12px}
+  .hero-ck .h1-top{font-size:16px;margin-bottom:8px}.hero-ck h1{margin-bottom:10px}
+  .hero-ck .hero-actions{grid-template-columns:minmax(0,1fr);max-width:none}.hero-ck .hero-actions .btn[data-wa]{display:none}
+  .shelf{margin:0 -8px}.ck{max-width:372px}.of{order:-1;margin:0 0 12px}
+  .of .of-b{width:calc(100% - 16px);padding:0 9px 0 22px;gap:10px;line-height:1.2;white-space:normal;text-align:left;justify-content:space-between}.of .of-b.got{justify-content:center}.of-n{padding:0 12px}
+}
+/* «Миллионы людей уже выбрали FitLine» над цифрами */
+.stats-bar{padding:44px 0}
+.mil{text-align:center;margin-bottom:24px}.mil h2{font-size:clamp(25px,3vw,38px);line-height:1.15;margin-bottom:10px;text-wrap:balance}.mil p{color:var(--ink-2);font-size:17px;max-width:620px;margin-inline:auto}
+.mil-act{text-align:center;margin-top:22px}.mil-act .btn{background:#fff;color:var(--ink);border:1.5px solid var(--line)}.mil-act .btn:hover{border-color:var(--red)}
+@media (max-width:600px){.stats-bar{padding:32px 0}.mil{margin-bottom:18px}.mil p{font-size:16px}.mil-act .btn{width:100%}}
 /* компактная карточка здоровья */
 .modal.health-c{grid-template-columns:1fr;width:min(420px,100% - 24px);border-radius:24px}
 .hc{padding:16px 18px 18px;font-size:14.5px;line-height:1.4}

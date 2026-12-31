@@ -585,3 +585,25 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-mp]");if(!
   const t=+b.dataset.mp||0;v.parentNode.classList.add("on");const go=()=>{try{v.currentTime=t}catch(_){};v.play().catch(()=>{})};
   if(v.readyState>=1)go();else{v.preload="metadata";v.addEventListener("loadedmetadata",go,{once:true});v.load()}
   if(window.ym)ym(115043559,"reachGoal","marketing_plan",{t})});
+
+/* Часы на первом экране и скидка 10 % на одну минуту. Минута настоящая: даётся один раз, начало хранится в браузере. */
+(()=>{
+  const ck=$("#ck"),of=$("#of"),btn=$("#ofb"),num=$("#ofs"); if(!ck||!of) return;
+  const KEY="fl10",MIN=60000,items=[...ck.querySelectorAll(".ck-i")],p2=n=>("0"+n).slice(-2);
+  let mem=null,last=-1;
+  const get=()=>{try{return JSON.parse(localStorage.getItem(KEY))||mem}catch(e){return mem}}, put=v=>{mem=v;try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}};
+  const st=get()||{s:Date.now()}; put(st);
+  const code=()=>{const d=new Date();return "FL10-"+p2(d.getDate())+p2(d.getMonth()+1)+"-"+p2(d.getHours())+p2(d.getMinutes())+p2(d.getSeconds())};
+  const link=c=>"https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent("Здравствуйте! Хочу сделать заказ со скидкой 10 %. Мой код: "+c);
+  const taken=()=>{of.hidden=false;num.hidden=true;btn.classList.remove("last");btn.classList.add("got");$("#off").style.transform="none";$("#oft").textContent="Скидка 10 % ваша: открыть WhatsApp";btn.href=link(st.c);$("#ofn").textContent="Вы успели! Код "+st.c+" уже в сообщении, действует 24 часа"};
+  btn.addEventListener("click",e=>{if(st.c)return;if(Date.now()-st.s>=MIN){e.preventDefault();return}st.c=code();st.t=Date.now();put(st);btn.href=link(st.c);setTimeout(taken,50)});
+  if(st.c){if(Date.now()-st.t<864e5)taken()}else if(Date.now()-st.s<MIN)of.hidden=false;
+  const tick=()=>{
+    const el=Math.max(0,Date.now()-st.s),n=Math.floor(el/1000); if(n===last)return; last=n;
+    $("#ckh").style.transform="rotate("+6*n+"deg)"; const a=Math.round((n%60)/5)%12; items.forEach((x,i)=>x.classList.toggle("on",i===a));
+    if(st.c||of.hidden)return; const l=Math.ceil((MIN-el)/1000);
+    if(l<=0){of.classList.add("gone");setTimeout(()=>{of.hidden=true},650)}
+    else{num.textContent=l>=60?"1:00":"0:"+p2(l);$("#off").style.transform="scaleX("+l/60+")";btn.classList.toggle("last",l<=10)}
+  };
+  tick();setInterval(tick,200);
+})();
