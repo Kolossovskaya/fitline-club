@@ -33,7 +33,7 @@ module.exports = ctx => {
   /* ===== 1. FitLine: что это ===== */
   { slug: "blog/fitline-chto-eto", type: "article", date: "2026-12-26", products: ["basics", "activize", "restorate", "powercocktail"],
     ru: {
-      title: "FitLine: что это такое, для чего, польза и вред",
+      title: "FitLine (Фитлайн): что это такое, польза и вред",
       desc: "Что такое FitLine простыми словами: БАД или лекарство, для чего пьют Basics, Activize и Restorate, в чём польза, есть ли вред, кому нельзя и цены в Казахстане.",
       h1: "FitLine: что это такое, для чего нужен, польза и вред",
       lead: "Короткий ответ: FitLine — это витамины, минералы и другие добавки к питанию компании PM-International. Их производят в Германии. Это не лекарство: продукты помогают восполнить то, чего не хватает в рационе. Чаще всего начинают с трёх: Basics и Activize утром, Restorate вечером.",
