@@ -134,6 +134,9 @@ const crumbs = (lang, items) => `<nav class="crumbs" aria-label="breadcrumbs">${
 const crumbsLD = items => ({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items.map(([n, u], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: u.startsWith("http") ? u : SITE + u })) });
 const ORG = { "@type": "Organization", "@id": SITE + "/#org", name: "FitLine-Club", url: SITE + "/", telephone: D.ru.PHONE, areaServed: { "@type": "Country", name: "Kazakhstan" } };
 
+// Google product taxonomy: 525 vitamins & supplements (default), 5702 nutrition drinks & shakes, 567 skin care, 2526 facial cleansers, 543658 toners
+const GPC_URL = "https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt";
+const GPC = { proshape1: "5702", serum: "567", skin4ever: "567", ultimate: "567", cleansing: "2526", tonic: "543658" };
 function relatedArticles(lang, id) {
   const list = PAGES[lang].filter(pg => (pg.products || []).includes(id));
   if (!list.length) return "";
@@ -147,7 +150,7 @@ function productPage(lang, p) {
     "@context": "https://schema.org", "@type": "Product", "@id": url + "#product",
     name: `FitLine ${p.name}`, image: img, description: p.tag, sku: p.id,
     brand: { "@type": "Brand", name: "FitLine" }, manufacturer: { "@type": "Organization", name: "PM-International AG" },
-    category: p.cats.map(c => d.CATS[c]).join(", "), url,
+    category: { "@type": "CategoryCode", inCodeSet: GPC_URL, codeValue: GPC[p.id] || "525" }, url,
   };
   const vid = D.ru.VIDEOS && D.ru.VIDEOS[p.id], kk = lang === "kk";
   const vid2k = D.ru.VIDEOS && Object.keys(D.ru.VIDEOS).find(k => D.ru.VIDEOS[k].of === p.id), vid2 = vid2k && D.ru.VIDEOS[vid2k];
