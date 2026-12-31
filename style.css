@@ -1576,3 +1576,22 @@ a.reason:hover .rs-v{transform:scale(1.12)}
 @media(max-width:820px){.orig-sec{padding:30px 0}.ob{grid-template-columns:1fr;border-radius:22px}.ob-l{padding:26px 20px}.ob-r{padding:24px 20px}.ob-act .btn{width:100%;white-space:normal}}
 /* кнопки регистрации: на узких экранах переносятся, а не обрезаются */
 @media(max-width:640px){.club-btns .btn{flex:1 1 auto;min-width:max-content;padding-inline:18px}.cta2-more{flex-wrap:wrap}.cta2-more .btn{flex:1 1 auto;min-width:max-content;padding-inline:14px}}
+
+/* компактная карточка здоровья */
+.modal.health-c{grid-template-columns:1fr;width:min(420px,100% - 24px);border-radius:24px}
+.hc{padding:16px 18px 18px;font-size:14.5px;line-height:1.4}
+.hc-h{display:flex;gap:11px;align-items:center;margin:0 46px 12px 0}
+.hc-h i{font-style:normal;font-size:22px;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;flex:none}
+.hc-h h3{font-size:21px;line-height:1.15;margin:0}.hc-h small{color:var(--muted);font-size:13px}
+.hc-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hc-g button{background:#f3f8f3;border:0;border-radius:16px;padding:10px 8px;text-align:center;cursor:pointer;font:inherit;color:inherit;transition:background .2s}
+.hc-g button:hover{background:#e6f2e7}
+.hc-g img{width:84px;height:84px;object-fit:cover;border-radius:12px;display:block;margin:0 auto 6px}
+.hc-g b,.hc-g em,.hc-g span{display:block}.hc-g b{font-size:16px}
+.hc-g em{font-style:normal;color:#c8102e;font-weight:600;font-size:13px}.hc-g span{font-size:13px;color:var(--ink-2)}
+.hc p{margin:0}.hc .hc-a{font-size:13.5px;color:var(--ink-2);margin:9px 2px 0}
+.hc-a button{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--ink);text-decoration:underline;cursor:pointer}
+.hc .hc-w{background:#fbf7f1;border-radius:14px;padding:10px 12px;margin-top:10px}.hc-w b{color:#2f6b3c}
+.hc-t{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 8px;font-size:13.5px;margin:10px 2px}
+.hc .btn{display:flex;justify-content:center;width:100%;padding:12px}
+.hc .hc-s{font-size:12px;color:var(--muted);margin-top:9px;text-align:center}

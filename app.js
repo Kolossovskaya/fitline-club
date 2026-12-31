@@ -124,7 +124,7 @@ document.querySelector("[data-diet-go]").onclick=e=>setDiet(e.currentTarget.data
 
 /* ---------- product modal ---------- */
 const modal=$("#modal"), overlay=$("#overlay"), drawer=$("#drawer");
-function openModal(html,wide){modal.innerHTML=html;modal.classList.remove("health-m","quiz-m","big");modal.classList.toggle("wide",!!wide);modal.scrollTop=0;modal.classList.add("on");overlay.classList.add("on");document.body.style.overflow="hidden";modal.querySelector(".close").focus()}
+function openModal(html,wide){modal.innerHTML=html;modal.classList.remove("health-m","health-c","quiz-m","big");modal.classList.toggle("wide",!!wide);modal.scrollTop=0;modal.classList.add("on");overlay.classList.add("on");document.body.style.overflow="hidden";modal.querySelector(".close").focus()}
 function openP(id){cardStat(id);
   const p=byId[id]; if(!p) return;
   const inL=list.includes(id);
@@ -238,8 +238,21 @@ const prName=id=>id==="hd"?"Heart DUO":"FitLine "+byId[id].name;
 const prImg=id=>id==="hd"?`<span class="pi duo"><img src="img/omega.jpg" alt=""><img src="img/q10.jpg" alt=""></span>`:`<span class="pi"><img src="img/${id}.jpg" alt=""></span>`;
 const prRow=([id,dose])=>`<div class="pr">${prImg(id)}<div><b>${prName(id)}${id==="hd"?" <small style=\"font-weight:500;color:var(--muted)\">(Омега 3+E + Q10)</small>":""}</b><span>${dose}</span></div></div>`;
 function healthProducts(h){return [...new Set([...h.am,...h.noon,...h.pm,...(h.extra||[])].flatMap(([id])=>id==="hd"?["omega","q10"]:[id]))]}
+/* компактная карточка: продукт → почему → советы (для программ с полем card) */
+function openHealthCard(h){const c=h.card;
+  openModal(`<button class="close" data-close aria-label="Закрыть">×</button>
+   <div class="hc"><div class="hc-h"><i style="background:${h.c}">${h.ic}</i><div><h3>${h.name}</h3><small>${h.sub}</small></div></div>
+   <div class="hc-g">${c.items.map(([id,when,what])=>`<button data-open="${id}"><img src="img/${id}.jpg" alt=""><b>${byId[id].name}</b><em>${when}</em><span>${what}</span></button>`).join("")}</div>
+   ${c.alt?`<p class="hc-a">${c.alt[0]} <button data-open="${c.alt[1]}">${byId[c.alt[1]].name}</button>: ${c.alt[2]}</p>`:""}
+   <p class="hc-w"><b>Почему.</b> ${c.why}</p>
+   <div class="hc-t">${c.tips.map(t=>`<span>${t}</span>`).join("")}</div>
+   <a class="btn btn-primary" href="${waLink("Здравствуйте! Пишу с сайта FitLine-Club. Интересует схема: «"+h.name+"».")}" target="_blank" rel="noopener" data-wa-h>Подобрать в WhatsApp</a>
+   <p class="hc-s">${c.doc}</p></div>`,true);
+  modal.classList.add("health-c");
+}
 function openHealth(id){
   const h=HEALTH.find(x=>x.id===id);
+  if(h.card)return openHealthCard(h);
   const slot=(cls,ic,t,arr,i)=>`<div class="slot ${cls}" style="--i:${i}"><h4><i>${ic}</i>${t}</h4>${arr.map(prRow).join("")}</div>`;
   openModal(`<button class="close" data-close aria-label="Закрыть">×</button><button class="font-btn" data-bigfont aria-label="Крупнее шрифт">A+</button>
    <div class="hm-head" style="--hc:${h.c}"><span class="hic">${h.ic}</span><div><small>Схема на день</small><h3>${h.name}</h3></div></div>
