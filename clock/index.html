@@ -25,7 +25,7 @@ main{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align
 .hs{z-index:3;filter:drop-shadow(0 3px 3px rgba(60,20,20,.25))}#sh{transition:transform .18s cubic-bezier(.3,1.7,.6,1)}
 .now{text-align:center}.now b{display:block;font:700 clamp(34px,11vw,50px)/1.05 Montserrat,sans-serif;font-variant-numeric:tabular-nums}.now span{font-size:16px;color:#5d5154}
 .act{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:430px;padding:0 6px}.act>*{height:46px;border-radius:23px;border:0;font:700 14.5px Manrope,sans-serif;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}.act .r{background:#c8102e;color:#fff}.act .w{background:#fff;color:#1d1416;border:1px solid rgba(29,20,22,.12)}.act .w[aria-pressed=true]{background:#1d1416;color:#fff}.act .one{grid-column:1/-1}
-dialog{margin:auto auto 0;width:100%;max-width:480px;border:0;border-radius:26px 26px 0 0;padding:24px 22px calc(24px + env(safe-area-inset-bottom));color:#1d1416}dialog::backdrop{background:rgba(29,20,22,.45)}dialog h2{font:700 21px Montserrat,sans-serif;margin-bottom:12px}dialog ol{padding-left:22px;line-height:1.55;font-size:16px}dialog li+li{margin-top:8px}dialog button{margin-top:18px;width:100%;height:46px;border:0;border-radius:23px;background:#c8102e;color:#fff;font:700 15px Manrope,sans-serif}
+dialog{margin:auto auto 0;width:100%;max-width:480px;border:0;border-radius:26px 26px 0 0;padding:24px 22px calc(24px + env(safe-area-inset-bottom));color:#1d1416}dialog::backdrop{background:rgba(29,20,22,.45)}dialog h2{font:700 21px Montserrat,sans-serif;margin-bottom:12px}dialog h3{font:700 17px Montserrat,sans-serif;color:#c8102e;margin:16px 0 6px}dialog ol{padding-left:22px;line-height:1.45;font-size:15.5px}dialog li+li{margin-top:5px}dialog button{margin-top:18px;width:100%;height:46px;border:0;border-radius:23px;background:#c8102e;color:#fff;font:700 15px Manrope,sans-serif}
 @media (orientation:landscape) and (max-height:560px){main{display:grid;grid-template-columns:auto minmax(0,340px);grid-template-rows:auto 1fr auto;align-items:center;justify-content:center;column-gap:26px}.ck{grid-row:1/4;width:min(88vh,55vw)}.top{grid-column:2}}
 @media (prefers-reduced-motion:reduce){.ck-i,#sh{transition:none}}
 </style>
@@ -38,7 +38,7 @@ dialog{margin:auto auto 0;width:100%;max-width:480px;border:0;border-radius:26px
 <div class="now"><b id="tm">00:00</b><span id="dt"></span></div>
 <div class="act"><button class="r one" id="inst" type="button" data-t="i">Установить на телефон</button><a class="w" id="cat" href="/products/" data-t="c">Каталог FitLine</a><button class="w" id="wake" type="button" aria-pressed="false" data-t="w">Не гасить экран</button></div>
 </main>
-<dialog id="how"><h2 data-t="h"></h2><ol id="steps"></ol><button type="button" id="ok" data-t="o"></button></dialog>
-<script src="/clock/clock.js?v=1"></script>
+<dialog id="how"><h2 data-t="h"></h2><div id="steps"></div><button type="button" id="ok" data-t="o"></button></dialog>
+<script src="/clock/clock.js?v=2"></script>
 </body>
 </html>
